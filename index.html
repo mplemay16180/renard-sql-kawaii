@@ -297,7 +297,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
   <div class="xptxt" id="xptxt">0 XP</div>
  </div>
  <div class="stats">
-  <div class="stat"><b id="sGl">0</b><small>🌰 glands</small></div>
+  <div class="stat"><b id="sGl">0</b><small>🌰 noix</small></div>
   <div class="stat"><b id="sStreak">0</b><small>🔥 série</small></div>
   <div class="stat"><b id="sPow">0</b><small>✦ puissance</small></div>
   <div class="stat"><b id="sDone">0</b><small>✓ missions</small></div>
@@ -367,7 +367,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
   <div class="pane" id="p-shop" role="tabpanel" hidden>
    <h2>Sac et boutique de Mamie Hérisson</h2>
    <p>Chaque objet rend Roux plus fort. Un seul objet par emplacement : choisis ta stratégie !</p>
-   <div class="purse"><span>Tu as</span><b id="shopGl">0 🌰</b><span class="kbd">Gagne des glands en réussissant des missions. Les défis des gardiens en donnent le double, et un objet rare.</span></div>
+   <div class="purse"><span>Tu as</span><b id="shopGl">0 🌰</b><span class="kbd">Gagne des noix en réussissant des missions. Les défis des gardiens en donnent le double, et un objet rare.</span></div>
    <div id="shop"></div>
   </div>
 
@@ -983,7 +983,7 @@ const REG = {
   avance: ['Le Palais du Tableau de Bord', '🏰', 'Pirate Doublon', '🏴‍☠️', 'Arrr ! Mes doublons sèment le chaos dans les tableaux de bord du royaume !', 'couronne']
 };
 const SLOTS = [['tete', 'Tête'], ['yeux', 'Yeux'], ['cou', 'Cou'], ['dos', 'Dos'], ['comp', 'Compagnon']];
-// fx : xp = % d'XP en plus, ch = % de glands en plus, fl = flair (indice moins pénalisé), co = courage (erreurs pardonnées)
+// fx : xp = % d'XP en plus, ch = % de noix en plus, fl = flair (indice moins pénalisé), co = courage (erreurs pardonnées)
 const ITEMS = [
   {id:'pompon', sl:'tete', n:'Bandeau Pom-Pom-SELECT', e:'🎀', fx:{xp:5}, d:'Pour les pom-pom renards qui encouragent chaque colonne.'},
   {id:'beret', sl:'tete', n:'Béret Agrégé', e:'🎨', fx:{xp:10}, p:120, d:'Très chic pour faire des SUM-mités.'},
@@ -1009,7 +1009,7 @@ const ITEMS = [
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 const FXN = {xp: ['🧠', 'Sagesse'], fl: ['👃', 'Flair'], ch: ['🍀', 'Chance'], co: ['🛡️', 'Courage']};
-const fxText = fx => Object.entries(fx).map(([k, v]) => k === 'xp' ? '+' + v + ' % XP' : k === 'ch' ? '+' + v + ' % glands' : k === 'fl' ? 'Flair +' + v : 'Courage +' + v).join(' · ');
+const fxText = fx => Object.entries(fx).map(([k, v]) => k === 'xp' ? '+' + v + ' % XP' : k === 'ch' ? '+' + v + ' % noix' : k === 'fl' ? 'Flair +' + v : 'Courage +' + v).join(' · ');
 const WIN = ['Requête validée : SÉLECTion officielle !', 'Bien JOINt !', 'Pas un NULL à l\'horizon !', 'Tu es au TOP !', 'C\'est COUNT-ant comme progrès !', 'Renard rusé, requête futée !', 'Clé primaire du succès !', 'Tu GROUP BY-es tout le monde !', 'Propre comme un TRIM !', 'Ça, c\'est du résultat bien ORDER-donné !', 'WHERE vas-tu comme ça ? Vers la victoire !', 'Mission ACCOMPLIE, transaction COMMIT-ée !', 'Tu as le flair d\'un renard et la rigueur d\'un index !'];
 const FAIL = ['Presque ! Les données font des chichis.', 'Pas tout à fait… mais tu es sur la bonne PISTE.', 'Oups, petit ROLLBACK et on recommence !', 'Le résultat boude un peu.', 'Hmm, Roux renifle une petite erreur.'];
 const JOKES = ['Pourquoi le renard aime SQL ? Parce qu\'il a du FLAIR pour les données !', 'Une requête entre dans un bar, va voir deux tables et demande : « Je peux vous JOIN-dre ? »', 'Mon plat préféré ? Les pâtes à la sauce SELECT.', 'Le NULL est mon ami imaginaire : il est là sans être là.', 'Un DELETE sans WHERE, c\'est comme un ménage avec un lance-flammes.', 'Psst… Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider !', 'Pourquoi le DBA ne joue jamais à cache-cache ? On le trouve toujours avec un index.', 'J\'ai demandé une augmentation au patron. Il m\'a répondu : UPDATE refusé.', 'Mon régime ? Je fais attention aux GROUP BY… surtout aux gros.', 'Pourquoi la CTE est zen ? Elle prend les choses WITH calme.', 'Un analyste ne pleure jamais : il fait juste un LAG émotionnel.', 'Les doublons, c\'est comme les chaussettes : il en manque toujours un DISTINCT.'];
@@ -1024,7 +1024,7 @@ const BADGES = [
   ['serie10', 'Inarrêtable', 'Série de 10 réussites du premier coup', '☄️'],
   ['explo', 'Château de sable', 'Lancer une requête dans le bac à sable', '🏖️'],
   ['habit', 'Fashion-renard', 'Équiper les 5 emplacements', '👗'],
-  ['riche', 'Écureuil prévoyant', 'Gagner 500 glands au total', '🌰'],
+  ['riche', 'Écureuil prévoyant', 'Gagner 500 noix au total', '🌰'],
   ['jointure', 'Tisseur de liens', 'Libérer le Pont des JOINtures', '🌉'],
   ['texte', 'Chaîne en or', 'Libérer le Bazar des Belles Chaînes', '🧵'],
   ['temps', 'Maître du temps', 'Libérer l\'Horloge du Temps Libre', '⏰'],
@@ -1149,7 +1149,7 @@ function renderRoux() {
   $('rStats').innerHTML = [
     ['xp', '+' + t.xp + ' %', 'd\'XP à chaque mission'],
     ['fl', t.fl, hintCut() ? 'indice : −' + hintCut() + ' % d\'XP' : 'indices gratuits !'],
-    ['ch', '+' + t.ch + ' %', 'de glands gagnés'],
+    ['ch', '+' + t.ch + ' %', 'de noix gagnées'],
     ['co', t.co, t.co ? (t.co > 1 ? t.co + ' erreurs pardonnées' : '1 erreur pardonnée') + ' par mission' : 'aucune erreur pardonnée']
   ].map(([k, v, d]) => `<div class="st"><span class="e">${FXN[k][0]}</span><span>${FXN[k][1]}<small>${esc(d)}</small></span><b>${esc(v)}</b></div>`).join('');
   $('rSlots').innerHTML = SLOTS.map(([sl, n]) => { const id = eq[sl]; return `<button class="slot${id ? ' full' : ''}" data-sl="${sl}" title="${esc(n + ' : ' + (id ? ITEM[id].n : 'vide'))}">${id ? ITEM[id].e : ''}</button>`; }).join('');
@@ -1187,7 +1187,7 @@ $('mOk').onclick = () => { $('modal').hidden = true; const n = modalNext; modalN
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mOk').click(); });
 const FOXART = '<svg class="mfox" viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
 function prologue() {
-  story(FOXART, 'Le royaume de Datalune a besoin de toi !', 'Roux, petit renard apprenti analyste', 'Le Brouillard des Données Mal Rangées a tout mélangé : doublons, NULL perdus, dates en pagaille. Aide Roux à libérer les 15 régions, une requête à la fois. Gagne des glands, habille Roux d\'objets magiques et rends-le plus fort !', '', 'En route, petite patte !', () => { S.prologue = 1; save(); introRegion(curEx.s); });
+  story(FOXART, 'Le royaume de Datalune a besoin de toi !', 'Roux, petit renard apprenti analyste', 'Le Brouillard des Données Mal Rangées a tout mélangé : doublons, NULL perdus, dates en pagaille. Aide Roux à libérer les 15 régions, une requête à la fois. Gagne des noix, habille Roux d\'objets magiques et rends-le plus fort !', '', 'En route, petite patte !', () => { S.prologue = 1; save(); introRegion(curEx.s); });
 }
 function introRegion(id) {
   if (S.intro[id]) return; const R = REG[id], sk = SKILLS.find(s => s.id === id);
@@ -1221,7 +1221,7 @@ function openEx(id) {
   $('chips').innerHTML = list.map((e, i) => `<button class="chip${S.done[e.id] ? ' ok' : ''}${e === ex ? ' cur' : ''}${isBoss(e) ? ' boss' : ''}" data-ex="${e.id}" aria-label="Mission ${i + 1}${isBoss(e) ? ', défi du gardien' : ''}">${isBoss(e) ? '👑' : i + 1}</button>`).join('');
   $('mTitle').textContent = ex.t;
   $('boss').hidden = !boss;
-  if (boss) { $('bossE').textContent = R[3]; $('bossN').textContent = 'Défi du gardien : ' + R[2]; $('bossHp').style.width = S.done[ex.id] ? '0%' : '100%'; $('bossT').textContent = S.done[ex.id] ? 'Vaincu ! Il est devenu ton ami.' : 'Récompense : glands ×2 et ' + ITEM[R[5]].e + ' ' + ITEM[R[5]].n; }
+  if (boss) { $('bossE').textContent = R[3]; $('bossN').textContent = 'Défi du gardien : ' + R[2]; $('bossHp').style.width = S.done[ex.id] ? '0%' : '100%'; $('bossT').textContent = S.done[ex.id] ? 'Vaincu ! Il est devenu ton ami.' : 'Récompense : noix ×2 et ' + ITEM[R[5]].e + ' ' + ITEM[R[5]].n; }
   $('sayAv').innerHTML = boss ? R[3] : '<svg viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
   $('sayWho').textContent = boss ? R[2] : 'Roux';
   $('mStory').textContent = ex.b;
@@ -1531,7 +1531,7 @@ function awardBadges() {
 function renderBadges() {
   $('badges').innerHTML = BADGES.map(([id, n, d, ic]) => `<div class="card badge${S.badges[id] ? ' got' : ''}"><div class="ic">${ic}</div><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`).join('');
   const ms = SKILLS.filter(s => mastered(s.id)).length;
-  $('summary').textContent = `${doneCount()} missions sur ${EX.length}, ${ms} régions libérées sur ${SKILLS.length}, meilleure série : ${S.best}, ${S.glTot || 0} glands gagnés en tout, ${ITEMS.filter(i => owned(i.id)).length} objets sur ${ITEMS.length}.`;
+  $('summary').textContent = `${doneCount()} missions sur ${EX.length}, ${ms} régions libérées sur ${SKILLS.length}, meilleure série : ${S.best}, ${S.glTot || 0} noix gagnées en tout, ${ITEMS.filter(i => owned(i.id)).length} objets sur ${ITEMS.length}.`;
 }
 $('bReset').onclick = () => { $('resetAsk').innerHTML = '<span class="kbd">Tout effacer ?</span> <button class="btn" id="rsYes" style="background:var(--bad);color:#fff">Oui, effacer</button> <button class="btn ghost" id="rsNo">Non</button>'; $('rsNo').onclick = () => $('resetAsk').innerHTML = ''; $('rsYes').onclick = () => { S = fresh(); save(); $('resetAsk').innerHTML = ''; renderAll(); openEx(EX[0].id); tab('p-mission'); }; };
 
@@ -1550,7 +1550,7 @@ function importCode(code) {
   for (const [k, v] of Object.entries(o.d || {})) if (EX.some(e => e.id === k)) n.done[k] = v < 0 ? {xp: 0, q: '', sol: 1} : {xp: v, q: ''};
   for (const k of o.bg || []) if (BADGES.some(b => b[0] === k)) n.badges[k] = Date.now();
   n.seen = Object.fromEntries((o.sn || []).map(k => [k, 1])); n.seenInit = 1;
-  if (old) { // ancien jeu : on offre des glands pour les missions déjà réussies
+  if (old) { // ancien jeu : on offre des noix pour les missions déjà réussies
     n.gl = n.glTot = Object.keys(n.done).reduce((a, k) => a + Math.round((EX.find(e => e.id === k).xp) / 2), 0);
     n.prologue = 0;
   } else {
@@ -1564,7 +1564,7 @@ $('bExport').onclick = async () => {
   catch (e) { $('xCode').select(); $('xMsg').textContent = 'Le code est dans la boîte ci-dessus : sélectionne-le et copie-le.'; }
 };
 $('bImport').onclick = () => {
-  try { const n = importCode($('xCode').value); S = n; save(); renderAll(); openEx(S.cur); $('xMsg').textContent = 'Progression importée : ' + Object.keys(S.done).length + ' missions, ' + S.xp + ' XP, ' + S.gl + ' glands.'; mood('happy'); }
+  try { const n = importCode($('xCode').value); S = n; save(); renderAll(); openEx(S.cur); $('xMsg').textContent = 'Progression importée : ' + Object.keys(S.done).length + ' missions, ' + S.xp + ' XP, ' + S.gl + ' noix.'; mood('happy'); }
   catch (e) { $('xMsg').textContent = 'Ce code ne fonctionne pas. Vérifie qu\'il commence par RENARDK1: (ou RENARD1: pour l\'ancien jeu) et qu\'il est complet.'; }
 };
 

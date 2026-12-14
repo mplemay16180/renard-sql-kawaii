@@ -59,13 +59,13 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 ### Récompenses
 
 - **XP** : font monter de niveau, de « Renardeau en herbe » à « Légende de Datalune » (12 niveaux).
-- **Glands 🌰** : la moitié des XP de base de la mission, doublés pour un défi de gardien. Ils servent à la boutique.
+- **Noix 🌰** : la moitié des XP de base de la mission, doublées pour un défi de gardien. Elles servent à la boutique.
 - **Série 🔥** : nombre de missions réussies du premier coup d'affilée. Elle donne +5 XP par réussite du premier coup, plus un bonus qui grandit avec la série.
 - **Puissance ✦** : la force de Roux, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Roux brille.
 
 ## La carte de Datalune
 
-Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de glands et un objet rare.
+Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
 
 | # | Région | Compétence SQL | Gardien | Missions | Débloquée après | Récompense du défi |
 |---|---|---|---|---|---|---|
@@ -93,32 +93,32 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 |---|---|
 | 🧠 Sagesse | Pourcentage d'XP en plus à chaque mission réussie |
 | 👃 Flair | Chaque point retire 10 points à la pénalité d'indice (30 % au départ). À 3, les indices sont gratuits |
-| 🍀 Chance | Pourcentage de glands en plus |
+| 🍀 Chance | Pourcentage de noix en plus |
 | 🛡️ Courage | Nombre d'erreurs pardonnées par mission : elles ne cassent pas la série ni le bonus du premier coup |
 
 | Emplacement | Objet | Effet | Comment l'obtenir |
 |---|---|---|---|
 | Tête | 🎀 Bandeau Pom-Pom-SELECT | +5 % XP | Défi de Lapin Pompon|
-| Tête | 🎨 Béret Agrégé | +10 % XP | Boutique, 120 glands|
-| Tête | 🌼 Couronne de Fleurs TRIM-ées | +15 % glands | Défi de Chenille Trim-Trim|
-| Tête | 🌙 Bonnet de Nuit ROLLBACK | Courage +1 | Boutique, 110 glands|
+| Tête | 🎨 Béret Agrégé | +10 % XP | Boutique, 120 noix|
+| Tête | 🌼 Couronne de Fleurs TRIM-ées | +15 % noix | Défi de Chenille Trim-Trim|
+| Tête | 🌙 Bonnet de Nuit ROLLBACK | Courage +1 | Boutique, 110 noix|
 | Tête | 🧙 Chapeau WITH-ch | +15 % XP, Flair +1 | Défi de Mouton Cumulus|
-| Tête | 👑 Couronne du Roi des Doublons | +20 % XP, +20 % glands | Défi de Pirate Doublon|
+| Tête | 👑 Couronne du Roi des Doublons | +20 % XP, +20 % noix | Défi de Pirate Doublon|
 | Yeux | 👓 Lunettes Où-Est-WHERE | Flair +1 | Défi de Mage Castor|
-| Yeux | 💗 Lunettes Cœur-rélées | Flair +1, +10 % glands | Boutique, 150 glands|
+| Yeux | 💗 Lunettes Cœur-rélées | Flair +1, +10 % noix | Boutique, 150 noix|
 | Yeux | 🧐 Monocle Sous-Entendu | Flair +2 | Défi de Chauve-souris Écho|
 | Cou | 🧣 Foulard COUNT-re le Froid | Courage +1 | Défi de Professeure Hamster|
-| Cou | 🎀 Nœud Papillon ASC-endant | +10 % glands | Défi de Pingouin Rangé|
-| Cou | 📿 Collier de Perles de Données | +15 % glands, +5 % XP | Boutique, 130 glands|
-| Cou | 🔔 Grelot Index-pensable | +25 % glands | Défi de Ours Index|
-| Dos | 🎒 Sac à DATEs | +10 % glands, +5 % XP | Défi de Tortue Datelente|
+| Cou | 🎀 Nœud Papillon ASC-endant | +10 % noix | Défi de Pingouin Rangé|
+| Cou | 📿 Collier de Perles de Données | +15 % noix, +5 % XP | Boutique, 130 noix|
+| Cou | 🔔 Grelot Index-pensable | +25 % noix | Défi de Ours Index|
+| Dos | 🎒 Sac à DATEs | +10 % noix, +5 % XP | Défi de Tortue Datelente|
 | Dos | 🦸 Cape de Super-JOIN | Courage +1, +10 % XP | Défi de Les Grenouilles Jumelles|
-| Dos | 🧚 Ailes de Fée-nêtre | +15 % XP, +15 % glands | Défi de Chouette Partition|
-| Compagnon | 🐣 Poussin Clé Primaire | +10 % glands | Défi de Hibou Ouhou|
-| Compagnon | ⭐ Petite Étoile TOP 1 | +10 % XP | Boutique, 140 glands|
+| Dos | 🧚 Ailes de Fée-nêtre | +15 % XP, +15 % noix | Défi de Chouette Partition|
+| Compagnon | 🐣 Poussin Clé Primaire | +10 % noix | Défi de Hibou Ouhou|
+| Compagnon | ⭐ Petite Étoile TOP 1 | +10 % XP | Boutique, 140 noix|
 | Compagnon | 🐇 Lapin INSERT-ain | Flair +1, Courage +1 | Défi de Taupe Jardinière|
 | Compagnon | 🐉 Mini-Dragon Rapporteur | +10 % XP, Courage +1 | Défi de Pie Rapporteuse|
-| Compagnon | 🐱 Chat de Schrödin-NULL | Flair +2 | Boutique, 220 glands|
+| Compagnon | 🐱 Chat de Schrödin-NULL | Flair +2 | Boutique, 220 noix|
 
 ## Les autres onglets
 
@@ -163,7 +163,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 - Elle est gardée dans le navigateur de l'appareil (stockage local) et n'est envoyée nulle part.
 - Elle disparaît si on efface les données du site dans le navigateur. Pour la garder en lieu sûr ou la déplacer : onglet **Trophées**, **Copier mon code de progression** (un code qui commence par `RENARDK1:`), puis **Importer ce code** sur l'autre appareil.
-- Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en glands.
+- Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en noix.
 - **Recommencer à zéro** (onglet Trophées) efface tout, après confirmation.
 
 ## Comment il est fait
