@@ -145,13 +145,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cols span{font-size:12px;font-weight:800;color:var(--mute);margin-right:2px}
 .cols code{font:600 13px "JetBrains Mono",monospace;background:var(--lavbg);color:var(--lav2);padding:2px 9px;border-radius:8px}
 .cols[hidden]{display:none}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:470px;background:var(--pinkbg);border-radius:18px;padding:4px;gap:4px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;background:var(--pinkbg);border-radius:18px;padding:4px;gap:4px}
 .modes button{border:0;background:none;font-weight:800;font-size:15px;padding:8px 6px;border-radius:14px;min-height:40px;color:var(--mute)}
 .modes button[aria-checked=true]{background:var(--panel);color:var(--pink2);box-shadow:0 2px 0 var(--line2)}
 #modeTip{margin:6px 0 10px}
 .kbd{font-size:13px;color:var(--mute);font-weight:600}
 .work{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@container (min-width:880px){.work{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.work .res{margin-top:0}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}
+.fold{border:2px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.fold:hover{border-color:var(--pink)}
+.qprev{display:none;width:100%;text-align:left;background:var(--code);color:var(--codeink);border:2px solid var(--line2);border-radius:16px;padding:10px 14px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-variant-ligatures:none}
+.qprev:empty::before{content:"(requête vide)";opacity:.6}
+.qbox.folded .zone{display:none!important}.qbox.folded .qprev{display:block}
 .zone[hidden]{display:none}
 .ed{width:100%;min-height:190px;resize:vertical;background:var(--code);color:var(--codeink);border:3px solid var(--rim);outline:2px solid var(--line2);border-radius:20px;padding:14px 16px;font:15px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:4}
 .ed:focus{outline-color:var(--pink)}
@@ -328,19 +333,22 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="cols" id="cols"></div>
     <div class="newwords" id="newWords" hidden></div>
     <div class="modes" id="modes" role="radiogroup" aria-label="Mode de jeu">
-     <button type="button" role="radio" data-m="puzzle">🧩 Puzzle</button>
      <button type="button" role="radio" data-m="ordre">🔀 Réordonner</button>
      <button type="button" role="radio" data-m="libre">⌨️ Écriture libre</button>
     </div>
     <p class="kbd" id="modeTip"></p>
     <div class="work">
-     <div>
+     <div class="qbox" id="qbox">
+      <div class="qhead"><span>✏️ Ta requête</span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
+      <button type="button" class="qprev" id="qprev" title="Clique pour agrandir"></button>
       <div id="zPuzzle" class="zone"><pre class="pz" id="pz"></pre><div class="opts" id="opts"></div></div>
       <div id="zOrder" class="zone"><div class="oans" id="oAns"></div><div class="obank" id="oBank"></div></div>
       <div id="zFree" class="zone">
        <div class="edwrap"><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="-- Écris ta requête ici (Ctrl+Entrée pour essayer)"></textarea></div>
        <details class="help" id="help"><summary>Aide à la saisie : symboles, tables et mots-clés</summary><div class="blocks" id="blk"></div></details>
       </div>
+     </div>
+     <div>
       <p class="gloss" id="gloss" hidden aria-live="polite"></p>
       <div class="row">
        <button class="btn alt" id="bTry">Essayer</button>
@@ -1026,7 +1034,7 @@ const BADGES = [
   ['dba', 'Légende de Datalune', 'Terminer toutes les missions', '👑']
 ];
 const KEY = 'renard-sql-kawaii-v1';
-const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'puzzle', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0});
+const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0});
 let S = fresh();
 try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = Object.assign(fresh(), l); } catch (e) {}
 const tries = {}, hinted = {}, shield = {};
@@ -1222,7 +1230,7 @@ function openEx(id) {
   $('cols').hidden = !cols; $('cols').innerHTML = cols ? '<span>Colonnes attendues</span>' + cols.map(c => '<code>' + esc(c) + '</code>').join('') : '';
   $('ed').value = S.drafts[ex.id] ?? (S.done[ex.id] && S.done[ex.id].q) ?? '';
   PZ = null; OR = null; setMode(S.mode); $('gloss').hidden = true; newWords(ex);
-  clearFb(); $('res').innerHTML = ''; try { edA.reset(); } catch (e) {}
+  clearFb(); $('res').innerHTML = ''; foldQ(false); try { edA.reset(); } catch (e) {}
   $('bPrev').disabled = EX.indexOf(ex) === 0; $('bNext').disabled = EX.indexOf(ex) === EX.length - 1;
   renderMap(); save();
   if (!S.prologue) prologue(); else introRegion(ex.s);
@@ -1231,6 +1239,19 @@ $('chips').addEventListener('click', e => { const b = e.target.closest('[data-ex
 $('bPrev').onclick = () => openEx(EX[EX.indexOf(curEx) - 1].id);
 $('bNext').onclick = () => openEx(EX[EX.indexOf(curEx) + 1].id);
 
+function curText() {
+  if (S.mode === 'ordre' && OR) return OR.placed.map(k => OR.bank[k].t).join(' ');
+  return $('ed').value.replace(/\s+/g, ' ').trim();
+}
+// Reduit ou agrandit la zone de la requete (le tableau reste en dessous)
+function foldQ(on) {
+  $('qbox').classList.toggle('folded', on);
+  $('bFold').textContent = on ? 'Agrandir ▾' : 'Réduire ▴';
+  $('bFold').setAttribute('aria-expanded', String(!on));
+  if (on) $('qprev').textContent = curText();
+}
+$('bFold').onclick = () => foldQ(!$('qbox').classList.contains('folded'));
+$('qprev').onclick = () => { foldQ(false); if (S.mode === 'libre') $('ed').focus(); };
 function tryRun() {
   if (!ready) return;
   const q = getQuery(); if (q === null) return; if (!CORE.mask(q).trim()) { fb('info', '', 'Écris une requête d\'abord !'); return; }
@@ -1240,13 +1261,14 @@ function tryRun() {
     clearFb();
     table(r.res, 'res', (r.res ? '' : r.nonSelect + ' instruction(s) exécutée(s), aucun tableau renvoyé. ') + 'essai, non validé');
     $('res').insertAdjacentHTML('beforeend', trNote(r.tr));
+    if (r.res) foldQ(true);
   } catch (e) { fb('bad', 'Oups', esc(CORE.friendly(e.message))); $('res').innerHTML = ''; mood('sad'); }
 }
 function validate() {
   if (!ready) return;
   const ex = curEx, q = getQuery(); if (q === null) return;
   const r = CORE.check(mk, ex, q);
-  if (r.run) { table(r.run.res, 'res'); $('res').insertAdjacentHTML('beforeend', trNote(r.run.tr)); } else $('res').innerHTML = '';
+  if (r.run) { table(r.run.res, 'res'); $('res').insertAdjacentHTML('beforeend', trNote(r.run.tr)); if (r.run.res) foldQ(true); } else $('res').innerHTML = '';
   const boss = isBoss(ex), R = REG[ex.s];
   if (!r.ok) {
     let saved = '';
@@ -1288,7 +1310,7 @@ function validate() {
   }
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
-const MULT = {puzzle: .6, ordre: .8, libre: 1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
+const MULT = {ordre: .8, libre: 1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
 const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Clique les morceaux dans le bon ordre. Clique un morceau placé pour le retirer. Rapporte 80 % des XP.', libre: 'Écris toute la requête, avec l\'autocomplétion. Rapporte 100 % des XP. Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
@@ -1441,7 +1463,8 @@ document.addEventListener('click', e => { const g = e.target.closest('.gw'); if 
 
 let PZ = null, OR = null;
 function setMode(m) {
-  S.mode = MULT[m] ? m : 'puzzle';
+  foldQ(false);
+  S.mode = MULT[m] ? m : 'ordre';
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === S.mode));
   $('modeTip').textContent = TIPS[S.mode];
   $('zPuzzle').hidden = S.mode !== 'puzzle'; $('zOrder').hidden = S.mode !== 'ordre'; $('zFree').hidden = S.mode !== 'libre';
@@ -1523,7 +1546,7 @@ function importCode(code) {
   const o = JSON.parse(decodeURIComponent(escape(atob(m[2]))));
   if (o.v !== 1 || typeof o.xp !== 'number') throw new Error('code');
   const n = fresh(), old = m[1] === 'RENARD1';
-  n.xp = o.xp; n.streak = o.st || 0; n.best = o.b || 0; n.clean = o.c || 0; n.cur = EX.some(e => e.id === o.cur) ? o.cur : EX[0].id; n.mode = o.m || 'puzzle';
+  n.xp = o.xp; n.streak = o.st || 0; n.best = o.b || 0; n.clean = o.c || 0; n.cur = EX.some(e => e.id === o.cur) ? o.cur : EX[0].id; n.mode = MULT[o.m] ? o.m : 'ordre';
   for (const [k, v] of Object.entries(o.d || {})) if (EX.some(e => e.id === k)) n.done[k] = v < 0 ? {xp: 0, q: '', sol: 1} : {xp: v, q: ''};
   for (const k of o.bg || []) if (BADGES.some(b => b[0] === k)) n.badges[k] = Date.now();
   n.seen = Object.fromEntries((o.sn || []).map(k => [k, 1])); n.seenInit = 1;

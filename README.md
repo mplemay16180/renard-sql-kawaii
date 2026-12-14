@@ -34,13 +34,14 @@ Sur un téléphone Android : menu **⋮** de Chrome, puis **Installer l'applicat
 
 Chaque mission est une demande courte d'un personnage, par exemple « Le prénom et le salaire des gens des Ventes qui gagnent au moins 60 000 $ ». On écrit la requête, on l'essaie, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
 
-### Les trois modes
+### Les deux modes
 
 | Mode | Principe | XP |
 |---|---|---|
-| 🧩 Puzzle | La requête est écrite ; on remplit les cases jaunes avec le bon morceau | 60 % |
 | 🔀 Réordonner | On place les morceaux de la requête dans le bon ordre | 80 % |
 | ⌨️ Écriture libre | On écrit toute la requête, avec l'autocomplétion et des blocs à cliquer | 100 % |
+
+La zone de la requête est au-dessus du tableau de résultats. Quand on essaie ou valide une requête qui renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.
 
 ### Les boutons
 
@@ -177,7 +178,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
-Les solutions des 89 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que les modes puzzle et réordonner.
+Les solutions des 89 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
 
 ## Mettre le jeu à jour
 
