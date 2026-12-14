@@ -1,21 +1,186 @@
-# Renard SQL Kawaii
+# 🦊 Renard SQL Kawaii
 
-Un jeu d'aventure pour apprendre le SQL à la façon SQL Server (T-SQL), surtout pour les rapports et l'analyse. On aide Roux, un petit renard, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
+Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Roux, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
 
 **Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
 
-## Ce qu'il fait
+- 89 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
+- Une histoire, des gardiens à battre et des objets qui rendent Roux plus fort
+- Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
+- Interface large pour ordinateur, thème clair ou sombre
 
-- **Aventure** : 89 missions réparties en 15 régions, de `SELECT` jusqu'aux tableaux de bord (Pareto, année contre année, médiane, cohortes). Chaque région se termine par le défi de son gardien.
-- **Trois façons de jouer** : puzzle (cases à remplir), réordonner (morceaux à placer) ou écriture libre avec autocomplétion.
-- **Objets** : les glands gagnés achètent des objets qui rendent Roux plus fort (plus d'XP, indices moins chers, erreurs pardonnées).
-- **Bac à sable, schéma et aide-mémoire T-SQL** pour explorer librement.
-- **Thème clair ou sombre**, au choix.
+## Sommaire
+
+- [Installer l'application](#installer-lapplication)
+- [Comment jouer](#comment-jouer)
+- [La carte de Datalune](#la-carte-de-datalune)
+- [Les objets et les statistiques](#les-objets-et-les-statistiques)
+- [Les autres onglets](#les-autres-onglets)
+- [La base de données du jeu](#la-base-de-données-du-jeu)
+- [Le T-SQL dans le jeu](#le-t-sql-dans-le-jeu)
+- [Ma progression](#ma-progression)
+- [Comment il est fait](#comment-il-est-fait)
+- [Mettre le jeu à jour](#mettre-le-jeu-à-jour)
+
+## Installer l'application
+
+1. Ouvrir https://mplemay16180.github.io/renard-sql-kawaii/ dans **Chrome** ou **Edge**.
+2. Cliquer l'icône **Installer** à droite de la barre d'adresse (ou menu **⋮** puis **Installer Renard SQL Kawaii**).
+3. Le jeu s'ouvre dans sa propre fenêtre et a son icône. Après la première visite, il marche sans Internet.
+
+Sur un téléphone Android : menu **⋮** de Chrome, puis **Installer l'application**.
+
+## Comment jouer
+
+Chaque mission est une demande courte d'un personnage, par exemple « Le prénom et le salaire des gens des Ventes qui gagnent au moins 60 000 $ ». On écrit la requête, on l'essaie, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
+
+### Les trois modes
+
+| Mode | Principe | XP |
+|---|---|---|
+| 🧩 Puzzle | La requête est écrite ; on remplit les cases jaunes avec le bon morceau | 60 % |
+| 🔀 Réordonner | On place les morceaux de la requête dans le bon ordre | 80 % |
+| ⌨️ Écriture libre | On écrit toute la requête, avec l'autocomplétion et des blocs à cliquer | 100 % |
+
+### Les boutons
+
+- **Essayer** (`Ctrl+Entrée`) : exécute la requête et montre le résultat, sans valider.
+- **Valider la mission** (`Ctrl+Maj+Entrée`) : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution.
+- **💡 Indice** : un coup de patte, qui réduit les XP de la mission (moins avec du Flair).
+- **Voir la solution** : débloque la suite, mais sans XP et en remettant la série à zéro.
+
+### Aides
+
+- **Colonnes attendues** : sous la consigne, les colonnes que le résultat doit contenir.
+- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Roux l'explique avec un exemple. Les mots soulignés en pointillé s'expliquent d'un clic.
+- **Aide à la saisie** (mode écriture libre) : tables, colonnes, mots-clés et symboles à cliquer, débloqués au fil des régions.
+
+### Récompenses
+
+- **XP** : font monter de niveau, de « Renardeau en herbe » à « Légende de Datalune » (12 niveaux).
+- **Glands 🌰** : la moitié des XP de base de la mission, doublés pour un défi de gardien. Ils servent à la boutique.
+- **Série 🔥** : nombre de missions réussies du premier coup d'affilée. Elle donne +5 XP par réussite du premier coup, plus un bonus qui grandit avec la série.
+- **Puissance ✦** : la force de Roux, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Roux brille.
+
+## La carte de Datalune
+
+Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de glands et un objet rare.
+
+| # | Région | Compétence SQL | Gardien | Missions | Débloquée après | Récompense du défi |
+|---|---|---|---|---|---|---|
+| 1 | 🌸 Les Champs SÉLECTs | SELECT de base : Lire une table, choisir ses colonnes, renommer. | 🐰 Lapin Pompon | 4 | Départ | 🎀 Bandeau Pom-Pom-SELECT |
+| 2 | 🍄 Le Bois d'OÙ ? | Filtrer avec WHERE : AND, OR, IN, BETWEEN, LIKE, IS NULL. | 🦉 Hibou Ouhou | 6 | Les Champs SÉLECTs | 🐣 Poussin Clé Primaire |
+| 3 | 🌈 La Colline Tri-Couleur | Trier et paginer : ORDER BY, TOP, OFFSET… FETCH. | 🐧 Pingouin Rangé | 4 | Le Bois d'OÙ ? | 🎀 Nœud Papillon ASC-endant |
+| 4 | ⚗️ L'Atelier des Potions Fonctionnelles | Fonctions et CASE : Texte, dates, ISNULL, CASE, IIF. | 🦫 Mage Castor | 6 | Le Bois d'OÙ ? | 👓 Lunettes Où-Est-WHERE |
+| 5 | 🌾 Le Moulin Agrégé | Agrégats : COUNT, SUM, AVG, GROUP BY, HAVING. | 🐹 Professeure Hamster | 6 | La Colline Tri-Couleur, L'Atelier des Potions Fonctionnelles | 🧣 Foulard COUNT-re le Froid |
+| 6 | 🧵 Le Bazar des Belles Chaînes | Texte et nettoyage : TRIM, CHARINDEX, SUBSTRING, REPLACE, STRING_AGG. | 🐛 Chenille Trim-Trim | 8 | Le Moulin Agrégé | 🌼 Couronne de Fleurs TRIM-ées |
+| 7 | 🌉 Le Pont des JOINtures | Jointures : INNER, LEFT, auto-jointure. | 🐸 Les Grenouilles Jumelles | 6 | Le Moulin Agrégé | 🦸 Cape de Super-JOIN |
+| 8 | ⏰ L'Horloge du Temps Libre | Dates et variables : DATEPART, EOMONTH, DATEFROMPARTS, DECLARE @var. | 🐢 Tortue Datelente | 7 | Le Pont des JOINtures | 🎒 Sac à DATEs |
+| 9 | 🦇 La Grotte aux Sous-Entendus | Sous-requêtes : Scalaires, IN, EXISTS, corrélées. | 🦇 Chauve-souris Écho | 5 | Le Pont des JOINtures | 🧐 Monocle Sous-Entendu |
+| 10 | 🌱 Le Jardin d'INSERTitude | Modifier les données : INSERT, UPDATE, DELETE, transactions. | 🐀 Taupe Jardinière | 4 | Le Pont des JOINtures | 🐇 Lapin INSERT-ain |
+| 11 | ☁️ La Bibliothèque des Nuages | CTE : WITH, CTE chaînées et récursives. | 🐑 Mouton Cumulus | 4 | La Grotte aux Sous-Entendus | 🧙 Chapeau WITH-ch |
+| 12 | 🔭 L'Observatoire Fenêtre sur Cour | Fonctions de fenêtrage : ROW_NUMBER, RANK, SUM OVER, LAG. | 🦉 Chouette Partition | 5 | La Bibliothèque des Nuages | 🧚 Ailes de Fée-nêtre |
+| 13 | 📊 La Tour Rapporteuse | Rapports d'analyse : Pivots, % du total, croissance, cohortes, quartiles. | 🐦 Pie Rapporteuse | 8 | L'Observatoire Fenêtre sur Cour | 🐉 Mini-Dragon Rapporteur |
+| 14 | ⚒️ La Forge de l'Index Pointé | Index et performance : CREATE INDEX, requêtes SARGables. | 🐻 Ours Index | 3 | L'Observatoire Fenêtre sur Cour, Le Jardin d'INSERTitude | 🔔 Grelot Index-pensable |
+| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 13 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
+
+## Les objets et les statistiques
+
+Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par emplacement ; les objets se voient sur Roux. On les gère dans l'onglet **🎒 Sac et boutique** ou en cliquant les cases sous Roux.
+
+| Statistique | Effet |
+|---|---|
+| 🧠 Sagesse | Pourcentage d'XP en plus à chaque mission réussie |
+| 👃 Flair | Chaque point retire 10 points à la pénalité d'indice (30 % au départ). À 3, les indices sont gratuits |
+| 🍀 Chance | Pourcentage de glands en plus |
+| 🛡️ Courage | Nombre d'erreurs pardonnées par mission : elles ne cassent pas la série ni le bonus du premier coup |
+
+| Emplacement | Objet | Effet | Comment l'obtenir |
+|---|---|---|---|
+| Tête | 🎀 Bandeau Pom-Pom-SELECT | +5 % XP | Défi de Lapin Pompon|
+| Tête | 🎨 Béret Agrégé | +10 % XP | Boutique, 120 glands|
+| Tête | 🌼 Couronne de Fleurs TRIM-ées | +15 % glands | Défi de Chenille Trim-Trim|
+| Tête | 🌙 Bonnet de Nuit ROLLBACK | Courage +1 | Boutique, 110 glands|
+| Tête | 🧙 Chapeau WITH-ch | +15 % XP, Flair +1 | Défi de Mouton Cumulus|
+| Tête | 👑 Couronne du Roi des Doublons | +20 % XP, +20 % glands | Défi de Pirate Doublon|
+| Yeux | 👓 Lunettes Où-Est-WHERE | Flair +1 | Défi de Mage Castor|
+| Yeux | 💗 Lunettes Cœur-rélées | Flair +1, +10 % glands | Boutique, 150 glands|
+| Yeux | 🧐 Monocle Sous-Entendu | Flair +2 | Défi de Chauve-souris Écho|
+| Cou | 🧣 Foulard COUNT-re le Froid | Courage +1 | Défi de Professeure Hamster|
+| Cou | 🎀 Nœud Papillon ASC-endant | +10 % glands | Défi de Pingouin Rangé|
+| Cou | 📿 Collier de Perles de Données | +15 % glands, +5 % XP | Boutique, 130 glands|
+| Cou | 🔔 Grelot Index-pensable | +25 % glands | Défi de Ours Index|
+| Dos | 🎒 Sac à DATEs | +10 % glands, +5 % XP | Défi de Tortue Datelente|
+| Dos | 🦸 Cape de Super-JOIN | Courage +1, +10 % XP | Défi de Les Grenouilles Jumelles|
+| Dos | 🧚 Ailes de Fée-nêtre | +15 % XP, +15 % glands | Défi de Chouette Partition|
+| Compagnon | 🐣 Poussin Clé Primaire | +10 % glands | Défi de Hibou Ouhou|
+| Compagnon | ⭐ Petite Étoile TOP 1 | +10 % XP | Boutique, 140 glands|
+| Compagnon | 🐇 Lapin INSERT-ain | Flair +1, Courage +1 | Défi de Taupe Jardinière|
+| Compagnon | 🐉 Mini-Dragon Rapporteur | +10 % XP, Courage +1 | Défi de Pie Rapporteuse|
+| Compagnon | 🐱 Chat de Schrödin-NULL | Flair +2 | Boutique, 220 glands|
+
+## Les autres onglets
+
+- **🏖️ Bac à sable** : une copie de la base pour essayer n'importe quoi, même créer ou supprimer des tables. Option pour voir le plan d'exécution. Rien n'y compte pour les missions.
+- **📚 Schéma** : les tables et leurs colonnes, avec un bouton Aperçu.
+- **📝 Aide-mémoire** : ce que le jeu traduit de SQL Server et les différences à connaître.
+- **🏆 Trophées** : 14 trophées, le résumé de la progression et le transfert de progression.
+- **🌙 / ☀️** (en haut à droite) : thème clair ou sombre. Par défaut, le jeu suit le thème de l'ordinateur.
+
+## La base de données du jeu
+
+La « Coopérative du Renard », une petite entreprise québécoise de produits de la forêt, sur 2024 à 2026. Les données sont fictives.
+
+| Table | Colonnes |
+|---|---|
+| `employes` | `id`, `prenom`, `nom`, `poste`, `departement`, `salaire`, `date_embauche`, `gestionnaire_id` |
+| `clients` | `id`, `nom`, `ville`, `province`, `date_inscription` |
+| `produits` | `id`, `nom`, `categorie`, `prix`, `stock` |
+| `commandes` | `id`, `client_id`, `employe_id`, `date_commande`, `statut` |
+| `lignes_commande` | `commande_id`, `produit_id`, `quantite`, `prix_unitaire` |
+| `objectifs` | `employe_id`, `annee`, `objectif` |
+| `retours` | `id`, `commande_id`, `produit_id`, `quantite`, `date_retour`, `motif` |
+| `avis` | `id`, `produit_id`, `client_id`, `note`, `date_avis`, `commentaire` |
+| `infolettre` | `id`, `courriel`, `nom_complet`, `telephone`, `date_inscription` |
+
+## Le T-SQL dans le jeu
+
+Le jeu tourne avec SQLite dans le navigateur. Pour qu'on prenne les réflexes de SQL Server, il traduit au vol la syntaxe T-SQL la plus courante :
+
+- `TOP n`, `OFFSET … FETCH NEXT … ROWS ONLY`
+- `ISNULL`, `IIF`, `LEN`, `CHARINDEX`, `LEFT`, `RIGHT`, `TRANSLATE`, `+` pour coller du texte
+- `GETDATE`, `YEAR`, `MONTH`, `DAY`, `DATEPART`, `DATENAME` (en français), `DATEDIFF`, `DATEADD`, `EOMONTH`, `DATEFROMPARTS`, `DATETRUNC`
+- `STRING_AGG(…) WITHIN GROUP (ORDER BY …)`
+- `DECLARE @variable TYPE = valeur;` et `SET @variable = valeur;`
+- `SELECT … INTO #table_temporaire`
+- `BEGIN TRAN`, `COMMIT`, `ROLLBACK`, `CREATE [NON]CLUSTERED INDEX`
+- CTE (même récursives) et fonctions de fenêtrage, qui sont natives
+
+Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, `MERGE`, `TRY…CATCH`, les procédures stockées et `CONVERT`/`FORMAT`. Les missions montrent l'équivalent qui marche partout, et le message de réussite donne la version SQL Server. Autre différence : SQLite garde les décimales d'une moyenne d'entiers, alors que SQL Server les tronque (d'où l'habitude `AVG(colonne * 1.0)`).
+
+## Ma progression
+
+- Elle est gardée dans le navigateur de l'appareil (stockage local) et n'est envoyée nulle part.
+- Elle disparaît si on efface les données du site dans le navigateur. Pour la garder en lieu sûr ou la déplacer : onglet **Trophées**, **Copier mon code de progression** (un code qui commence par `RENARDK1:`), puis **Importer ce code** sur l'autre appareil.
+- Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en glands.
+- **Recommencer à zéro** (onglet Trophées) efface tout, après confirmation.
 
 ## Comment il est fait
 
-`index.html` contient tout le jeu (HTML, CSS et JavaScript). Le moteur SQL est SQLite compilé pour le navigateur (`sql-wasm.js` et `sql-wasm.wasm`, projet sql.js) ; le jeu traduit au vol la syntaxe SQL Server la plus courante. `sw.js` et `manifest.webmanifest` permettent de l'installer comme application et de jouer sans Internet.
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Tout le jeu : HTML, CSS et JavaScript, missions et données comprises |
+| `sql-wasm.js`, `sql-wasm.wasm` | Le moteur SQLite compilé pour le navigateur ([sql.js](https://github.com/sql-js/sql.js) 1.13, licence MIT) |
+| `sw.js` | Le service worker qui garde une copie des fichiers pour jouer hors ligne |
+| `manifest.webmanifest` | Le nom, les couleurs et les icônes de l'application installée |
+| `icon-192.png`, `icon-512.png` | Les icônes |
 
-La progression est gardée dans le navigateur de l'appareil et n'est envoyée nulle part. Pour la déplacer : onglet Trophées, copier le code de progression, puis l'importer de l'autre côté.
+Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
-Hébergé gratuitement par GitHub Pages.
+Les solutions des 89 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que les modes puzzle et réordonner.
+
+## Mettre le jeu à jour
+
+1. Remplacer `index.html` (et les autres fichiers modifiés) dans le dépôt.
+2. Dans `sw.js`, changer la ligne `const VERSION = 'renard-sql-kawaii-v…'` pour un nouveau numéro, sinon l'application installée garde l'ancienne copie.
+3. Publier (dans PowerShell, depuis le dossier du dépôt : `publier "message"`). GitHub Pages se met à jour en 1 à 2 minutes ; l'application installée prend la nouvelle version à la réouverture suivante.
