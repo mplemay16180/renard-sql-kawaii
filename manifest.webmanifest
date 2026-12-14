@@ -1,0 +1,17 @@
+{
+  "name": "Renard SQL Kawaii",
+  "short_name": "Renard SQL",
+  "description": "Les aventures de Roux à Datalune : apprends le SQL (style SQL Server) en t'amusant.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6f9",
+  "theme_color": "#ff8fb1",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
