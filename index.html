@@ -965,10 +965,9 @@ function puzzle(ex, ok) {
 const BREAK = /^(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|JOIN|LEFT JOIN|INNER JOIN|CROSS JOIN|LEFT OUTER JOIN|ON|AND|OR|UNION ALL|WITH|SET|VALUES|OVER|WHEN|ELSE|END|THEN|CASE|LIMIT|OFFSET|FETCH NEXT|BEGIN TRAN|COMMIT|UPDATE|DELETE FROM|INSERT INTO)$/i;
 // Morceaux du mode Reordonner : un mot ou un signe par morceau (ponctuation separee).
 // Les longues requetes sont regroupees en morceaux plus gros, sans depasser MAX_TILES.
-const MAX_TILES = 32, PUNCT = /^[(),;]$/, OWN_P = /^[(),]$/;
+const MAX_TILES = 32, PUNCT = /^[(),;]$/, OWN_P = /^[(),;]$/;
 function tiles(ex) {
   let toks = sqlTokens(ex.sol);
-  if (toks[toks.length - 1] === ';') toks = toks.slice(0, -1);
   let parts = toks.map(t => [t]);
   const len = p => p.join(' ').length;
   // 1) d'abord les appels de fonction les plus courts, entiers : COUNT(*), AVG(a.note * 1.0)…
@@ -999,7 +998,7 @@ function tiles(ex) {
   }
   parts = parts.map(joinToks);
   const r = rng(ex.id + 'o');
-  // la ponctuation seule (, ( )) ne fait pas partie des morceaux : on l'ajoute avec le petit clavier
+  // la ponctuation seule (, ( ) ;) ne fait pas partie des morceaux : on l'ajoute avec le petit clavier
   let bank = shuffle(parts.map((t, i) => ({t, i})).filter(x => !OWN_P.test(x.t)), r);
   const plain = parts.filter(t => !OWN_P.test(t));
   for (let k = 0; k < 5 && plain.length > 2 && bank.every((b, j) => b.t === plain[j]); k++) bank = shuffle(bank, r);
@@ -1059,6 +1058,7 @@ const PRO = {
   notIn: ['NOT EXISTS plutôt que NOT IN', "Si la sous-requête contient un seul NULL, NOT IN ne renvoie plus aucune ligne, sans prévenir. NOT EXISTS n'a pas ce piège.", "WHERE NOT EXISTS (SELECT 1 FROM commandes c WHERE c.client_id = cl.id)"],
   tie: ['Ajouter un départage au tri', "Quand deux lignes sont à égalité, leur ordre peut changer d'une exécution à l'autre. Un départage par id rend le rapport stable, surtout avec TOP ou OFFSET.", "ORDER BY total DESC, id"],
   cte: ['Découper en CTE', "Des sous-requêtes empilées se lisent de l'intérieur vers l'extérieur. Une CTE nomme chaque étape et se lit de haut en bas, comme une recette.", "WITH ventes AS (…), top AS (…) SELECT … FROM top"],
+  semi: ['Le ; avant un WITH', "Le ; termine une instruction. SQL Server le tolère souvent absent, mais il est obligatoire avant un WITH qui suit une autre instruction (et après un MERGE). Microsoft recommande de toujours le mettre : prends le réflexe.", "DECLARE @annee INT = 2025;\nWITH v AS (…) SELECT … ;"],
   alias: ['Des alias courts dans les jointures', "Avec plusieurs tables, un alias (c, p, cmd) et un préfixe sur chaque colonne évitent les ambiguïtés et rendent la requête lisible d'un coup d'œil.", "FROM commandes cmd JOIN clients c ON c.id = cmd.client_id"]
 };
 const PRO_MAIN = ['star', 'dateFn', 'intDiv', 'nullif', 'notIn'];
@@ -1075,6 +1075,7 @@ function proFlags(sql) {
   f.notIn = /\bNOT\s+IN\s*\(\s*SELECT\b/i.test(m);
   f.cte = /^\s*(?:DECLARE[^;]*;\s*)*WITH\b/i.test(m) || /;\s*WITH\b/i.test(m);
   f.subs = (m.match(/\(\s*SELECT\b/gi) || []).length;
+  f.semiEnd = /;\s*$/.test(m);
   f.join = /\bJOIN\b/i.test(m);
   f.noAlias = f.join && (!/[a-z_]\.[a-z_]/i.test(m) || new RegExp('\\b(' + TABLES.join('|') + ')\\.\\w', 'i').test(m));
   const ob = m.match(/\bORDER\s+BY\s+((?:(?!\b(?:OFFSET|FETCH)\b)[^;)])*)\s*(?:\)?\s*;?\s*)$/i);
@@ -1092,9 +1093,10 @@ function proTips(userSql, solSql) {
   if (s.order && u.order && /,\s*(?:\w+\.)?\w*id\s*(?:ASC)?$/i.test(s.order) && !/\bid\b|\w_id\b|\.id\b/i.test(u.order)) out.push('tie');
   if (u.subs >= 2 && !u.cte && s.cte) out.push('cte');
   if (u.join && u.noAlias && s.join && !s.noAlias) out.push('alias');
+  if (!u.semiEnd && s.cte) out.push('semi');
   const keep = out.slice(0, 1);
   if (out[1] && PRO_MAIN.includes(out[0]) && PRO_MAIN.includes(out[1])) keep.push(out[1]);
-  return keep.map(k => ({k, t: PRO[k][0], why: PRO[k][1], ex: PRO[k][2]}));
+  return keep.map(k => ({k, t: PRO[k][0], why: PRO[k][1], ex: PRO[k][2]})).concat(!u.semiEnd && !keep.includes('semi') ? [{k: 'semiMini'}] : []);
 }
 
 function check(mk, ex, userSql) {
@@ -1799,7 +1801,7 @@ function validate() {
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
 const MULT = {ordre: .8, libre: 1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
-const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux pour remettre la requête dans l\'ordre, ou touche un morceau puis celui devant lequel le placer. La ponctuation s\'ajoute avec le petit clavier (✕ pour l\'enlever). Rapporte 80 % des XP.', libre: 'Écris toute la requête, avec l\'autocomplétion. Rapporte 100 % des XP. Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
+const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux pour remettre la requête dans l\'ordre, ou touche un morceau puis celui devant lequel le placer. La ponctuation (, ( ) ;) s\'ajoute avec le petit clavier (✕ pour l\'enlever). Rapporte 80 % des XP.', libre: 'Écris toute la requête, avec l\'autocomplétion. Rapporte 100 % des XP. Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
 /* ---------- sac et boutique ---------- */
@@ -2013,7 +2015,7 @@ $('opts').addEventListener('click', e => {
 const orderText = () => CORE.joinToks(OR.ord.map(k => OR.bank[k].t));
 function drawOrder() {
   $('oAns').innerHTML = OR.ord.map((k, j) => { const pt = OR.bank[k].p; return `<button type="button" class="tile${pt ? ' pt' : ''}${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="${pt ? 'Ponctuation' : 'Morceau'} ${j + 1} : ${esc(OR.bank[k].t)}">${esc(OR.bank[k].t)}${pt ? '<span class="px" data-del="' + j + '" aria-label="Supprimer">✕</span>' : ''}</button>`; }).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
-  $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div><button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>';
+  $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')', ';'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div><button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>';
   finRefresh();
 }
 function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); const m = OR.bank[k].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
@@ -2217,7 +2219,7 @@ $('cheat').innerHTML = CH.map(([a, t, b]) => `<tr><td><code>${esc(a)}</code></td
 
 // Trucs de pro : la mission est reussie quand meme, Roux signale une habitude a ameliorer (1, ou 2 si les deux comptent)
 function proHtml(q, ex) {
-  return CORE.proTips(q, ex.sol).map(p => `<div class="pro"><b>🦊 Truc de pro : ${esc(p.t)}</b><div>${esc(p.why)}</div><div class="kbd">Ex. <code>${esc(p.ex)}</code></div></div>`).join('');
+  return CORE.proTips(q, ex.sol).map(p => p.k === 'semiMini' ? '<div class="kbd">🦊 Petit réflexe de pro : termine ta requête par un <code>;</code></div>' : `<div class="pro"><b>🦊 Truc de pro : ${esc(p.t)}</b><div>${esc(p.why)}</div><div class="kbd">Ex. <code>${esc(p.ex)}</code></div></div>`).join('');
 }
 const PRO_EXTRA = [
   ['Vérifier les doublons avant un SUM', "Une jointure vers une table « plusieurs » (lignes, retours) répète les lignes de l'autre table. Fais le SUM au bon niveau (dans une CTE) avant de joindre, sinon les totaux gonflent.", 'WITH m AS (SELECT commande_id, SUM(…) AS montant FROM lignes_commande GROUP BY commande_id) …'],
