@@ -4,7 +4,7 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 
 **Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
 
-- 89 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
+- 108 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
 - Une histoire, des gardiens à battre et des objets qui rendent Roux plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
 - Interface large pour ordinateur, thème clair ou sombre
@@ -54,6 +54,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 
 - **Colonnes attendues** : sous la consigne, les colonnes que le résultat doit contenir.
 - **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Roux l'explique avec un exemple. Les mots soulignés en pointillé s'expliquent d'un clic.
+- **Définitions** : toucher un mot-clé montre sa définition, un exemple et la région où on l'a appris.
 - **Aide à la saisie** (mode écriture libre) : tables, colonnes, mots-clés et symboles à cliquer, débloqués au fil des régions.
 
 ### Récompenses
@@ -65,25 +66,27 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 
 ## La carte de Datalune
 
-Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
+Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées.
+
+À partir de la 3e région, certaines missions reprennent discrètement des mots appris plus tôt (un CASE ou un TOP au milieu des CTE, par exemple), pour ne rien oublier en chemin. Elles ne bloquent pas l'ouverture des régions suivantes. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
 
 | # | Région | Compétence SQL | Gardien | Missions | Débloquée après | Récompense du défi |
 |---|---|---|---|---|---|---|
 | 1 | 🌸 Les Champs SÉLECTs | SELECT de base : Lire une table, choisir ses colonnes, renommer. | 🐰 Lapin Pompon | 4 | Départ | 🎀 Bandeau Pom-Pom-SELECT |
 | 2 | 🍄 Le Bois d'OÙ ? | Filtrer avec WHERE : AND, OR, IN, BETWEEN, LIKE, IS NULL. | 🦉 Hibou Ouhou | 6 | Les Champs SÉLECTs | 🐣 Poussin Clé Primaire |
-| 3 | 🌈 La Colline Tri-Couleur | Trier et paginer : ORDER BY, TOP, OFFSET… FETCH. | 🐧 Pingouin Rangé | 4 | Le Bois d'OÙ ? | 🎀 Nœud Papillon ASC-endant |
-| 4 | ⚗️ L'Atelier des Potions Fonctionnelles | Fonctions et CASE : Texte, dates, ISNULL, CASE, IIF. | 🦫 Mage Castor | 6 | Le Bois d'OÙ ? | 👓 Lunettes Où-Est-WHERE |
-| 5 | 🌾 Le Moulin Agrégé | Agrégats : COUNT, SUM, AVG, GROUP BY, HAVING. | 🐹 Professeure Hamster | 6 | La Colline Tri-Couleur, L'Atelier des Potions Fonctionnelles | 🧣 Foulard COUNT-re le Froid |
-| 6 | 🧵 Le Bazar des Belles Chaînes | Texte et nettoyage : TRIM, CHARINDEX, SUBSTRING, REPLACE, STRING_AGG. | 🐛 Chenille Trim-Trim | 8 | Le Moulin Agrégé | 🌼 Couronne de Fleurs TRIM-ées |
-| 7 | 🌉 Le Pont des JOINtures | Jointures : INNER, LEFT, auto-jointure. | 🐸 Les Grenouilles Jumelles | 6 | Le Moulin Agrégé | 🦸 Cape de Super-JOIN |
-| 8 | ⏰ L'Horloge du Temps Libre | Dates et variables : DATEPART, EOMONTH, DATEFROMPARTS, DECLARE @var. | 🐢 Tortue Datelente | 7 | Le Pont des JOINtures | 🎒 Sac à DATEs |
-| 9 | 🦇 La Grotte aux Sous-Entendus | Sous-requêtes : Scalaires, IN, EXISTS, corrélées. | 🦇 Chauve-souris Écho | 5 | Le Pont des JOINtures | 🧐 Monocle Sous-Entendu |
+| 3 | 🌈 La Colline Tri-Couleur | Trier et paginer : ORDER BY, TOP, OFFSET… FETCH. | 🐧 Pingouin Rangé | 5 | Le Bois d'OÙ ? | 🎀 Nœud Papillon ASC-endant |
+| 4 | ⚗️ L'Atelier des Potions Fonctionnelles | Fonctions et CASE : Texte, dates, ISNULL, CASE, IIF. | 🦫 Mage Castor | 7 | Le Bois d'OÙ ? | 👓 Lunettes Où-Est-WHERE |
+| 5 | 🌾 Le Moulin Agrégé | Agrégats : COUNT, SUM, AVG, GROUP BY, HAVING. | 🐹 Professeure Hamster | 8 | La Colline Tri-Couleur, L'Atelier des Potions Fonctionnelles | 🧣 Foulard COUNT-re le Froid |
+| 6 | 🧵 Le Bazar des Belles Chaînes | Texte et nettoyage : TRIM, CHARINDEX, SUBSTRING, REPLACE, STRING_AGG. | 🐛 Chenille Trim-Trim | 9 | Le Moulin Agrégé | 🌼 Couronne de Fleurs TRIM-ées |
+| 7 | 🌉 Le Pont des JOINtures | Jointures : INNER, LEFT, auto-jointure. | 🐸 Les Grenouilles Jumelles | 8 | Le Moulin Agrégé | 🦸 Cape de Super-JOIN |
+| 8 | ⏰ L'Horloge du Temps Libre | Dates et variables : DATEPART, EOMONTH, DATEFROMPARTS, DECLARE @var. | 🐢 Tortue Datelente | 9 | Le Pont des JOINtures | 🎒 Sac à DATEs |
+| 9 | 🦇 La Grotte aux Sous-Entendus | Sous-requêtes : Scalaires, IN, EXISTS, corrélées. | 🦇 Chauve-souris Écho | 7 | Le Pont des JOINtures | 🧐 Monocle Sous-Entendu |
 | 10 | 🌱 Le Jardin d'INSERTitude | Modifier les données : INSERT, UPDATE, DELETE, transactions. | 🐀 Taupe Jardinière | 4 | Le Pont des JOINtures | 🐇 Lapin INSERT-ain |
-| 11 | ☁️ La Bibliothèque des Nuages | CTE : WITH, CTE chaînées et récursives. | 🐑 Mouton Cumulus | 4 | La Grotte aux Sous-Entendus | 🧙 Chapeau WITH-ch |
-| 12 | 🔭 L'Observatoire Fenêtre sur Cour | Fonctions de fenêtrage : ROW_NUMBER, RANK, SUM OVER, LAG. | 🦉 Chouette Partition | 5 | La Bibliothèque des Nuages | 🧚 Ailes de Fée-nêtre |
-| 13 | 📊 La Tour Rapporteuse | Rapports d'analyse : Pivots, % du total, croissance, cohortes, quartiles. | 🐦 Pie Rapporteuse | 8 | L'Observatoire Fenêtre sur Cour | 🐉 Mini-Dragon Rapporteur |
+| 11 | ☁️ La Bibliothèque des Nuages | CTE : WITH, CTE chaînées et récursives. | 🐑 Mouton Cumulus | 6 | La Grotte aux Sous-Entendus | 🧙 Chapeau WITH-ch |
+| 12 | 🔭 L'Observatoire Fenêtre sur Cour | Fonctions de fenêtrage : ROW_NUMBER, RANK, SUM OVER, LAG. | 🦉 Chouette Partition | 7 | La Bibliothèque des Nuages | 🧚 Ailes de Fée-nêtre |
+| 13 | 📊 La Tour Rapporteuse | Rapports d'analyse : Pivots, % du total, croissance, cohortes, quartiles. | 🐦 Pie Rapporteuse | 10 | L'Observatoire Fenêtre sur Cour | 🐉 Mini-Dragon Rapporteur |
 | 14 | ⚒️ La Forge de l'Index Pointé | Index et performance : CREATE INDEX, requêtes SARGables. | 🐻 Ours Index | 3 | L'Observatoire Fenêtre sur Cour, Le Jardin d'INSERTitude | 🔔 Grelot Index-pensable |
-| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 13 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
+| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 15 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
 
 ## Les objets et les statistiques
 
@@ -122,6 +125,7 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 
 ## Les autres onglets
 
+- **✨ Capacités** : chaque mot SQL est une capacité de Roux. Elle gagne une étoile (jusqu'à 5) à 1, 3, 6, 10 et 15 utilisations dans des missions réussies. C'est de la révision espacée : plus une capacité a d'étoiles, plus Roux s'en souvient longtemps (8, 16, 32, puis 64 missions). Passé ce délai, elle se met à briller (3 au maximum à la fois) pour rappeler de la réutiliser, et Roux le souligne quand on le fait.
 - **🏖️ Bac à sable** : une copie de la base pour essayer n'importe quoi, même créer ou supprimer des tables. Option pour voir le plan d'exécution. Rien n'y compte pour les missions.
 - **📚 Schéma** : les tables et leurs colonnes, avec un bouton Aperçu.
 - **📝 Aide-mémoire** : ce que le jeu traduit de SQL Server et les différences à connaître.
@@ -178,7 +182,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
-Les solutions des 89 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
+Les solutions des 108 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
 
 ## Mettre le jeu à jour
 
