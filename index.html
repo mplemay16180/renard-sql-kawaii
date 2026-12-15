@@ -262,6 +262,8 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 /* fenêtre d'histoire */
 .modal{position:fixed;inset:0;background:rgba(30,20,40,.5);display:grid;place-items:center;z-index:20;padding:16px;backdrop-filter:blur(2px)}
 .modal[hidden]{display:none}
+.modal .mbox{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+@media(max-width:600px){.modal{padding:10px}.modal .mbox{max-height:calc(100dvh - 20px);padding:16px 16px;border-radius:24px}.mbox .scene{max-height:28vh}.mbox h2{font-size:22px}.mbox p{font-size:16px;margin:8px 0 12px}}
 .mbox{max-width:520px;width:100%;background:var(--panel);border-radius:30px;padding:24px 26px;text-align:center;box-shadow:0 10px 0 var(--line2);border:3px solid var(--pinkbg);animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 .mbox .big{font-size:64px;line-height:1}
