@@ -14,6 +14,7 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 - [Installer l'application](#installer-lapplication)
 - [Comment jouer](#comment-jouer)
 - [L'histoire](#lhistoire)
+- [Les trucs de pro](#les-trucs-de-pro)
 - [La carte de Datalune](#la-carte-de-datalune)
 - [Les objets et les statistiques](#les-objets-et-les-statistiques)
 - [Les autres onglets](#les-autres-onglets)
@@ -80,6 +81,10 @@ Au-dessus de Datalune, une Lune veille sur la **Trame**, le grand réseau qui ga
 - Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie, Boris, Plume, Noctis…).
 - Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
 - L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
+
+## Les trucs de pro
+
+Une mission est réussie dès que le résultat est juste. Ensuite, Roux relit la requête : s'il y voit une habitude à améliorer, il ajoute un « 🦊 Truc de pro » au message de réussite (un seul, deux au plus). Il repère `SELECT *`, `YEAR(date) = …` dans un WHERE, la division entière, la division sans `NULLIF`, `NOT IN (SELECT …)`, le tri sans départage, les sous-requêtes empilées et les jointures sans alias. Toutes les bonnes pratiques sont résumées en haut de l'onglet **Aide-mémoire**.
 
 ## La carte de Datalune
 
