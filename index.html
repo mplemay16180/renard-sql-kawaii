@@ -288,6 +288,27 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .fincaps div{display:flex;flex-wrap:wrap;gap:5px}
 .fc{font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:10px;background:var(--line);color:var(--mute)}
 .fc.on{background:var(--sunbg);color:var(--ink);box-shadow:0 0 0 2px var(--sun)}
+.mbox{max-width:600px}
+.mbox .scene{display:block;width:100%;max-height:min(38vh,330px);object-fit:cover;border-radius:20px;margin:0 0 6px;box-shadow:0 4px 0 var(--line2)}
+.mbox div.scene svg{display:block;width:100%;height:auto;border-radius:20px}
+.mbox div.scene{overflow:hidden;max-height:none}
+.mbox p{text-align:left}
+.dl{display:block;margin:6px 0;line-height:1.45}.dl b{font-family:Fredoka;font-weight:600;color:var(--pink2);margin-right:4px}
+.dl.recit{font-style:italic;color:var(--mute)}
+.mbox .who:empty{display:none}
+.carnet{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cscene{display:grid;gap:6px;padding:8px;border:2px solid var(--line);background:var(--panel);border-radius:18px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.cscene:hover{border-color:var(--pink)}
+.cscene .scene{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;overflow:hidden}
+.cscene div.scene svg{width:100%;height:100%;display:block}
+.cscene small{display:block;color:var(--mute);font-size:12px}.cscene b{font-family:Fredoka;font-weight:600}
+.clues{padding-left:20px}.clues li{margin:6px 0}
+.say .avatar{font-size:32px;display:grid;place-items:center}
+#fox .glow{filter:drop-shadow(0 0 4px #ffe27a)}
+@media (prefers-reduced-motion:no-preference){#fox .flap{transform-origin:66px 150px;animation:flap 2.6s ease-in-out infinite}@keyframes flap{50%{transform:rotate(-8deg)}}}
+#fox .mote{filter:drop-shadow(0 0 4px #fff3a0)}
+@media (prefers-reduced-motion:no-preference){#fox .mote{animation:mote 3.2s ease-in-out infinite alternate}#fox .m2{animation-delay:-1.1s}#fox .m3{animation-delay:-2s}@keyframes mote{from{transform:translateY(0);opacity:.55}to{transform:translateY(-8px);opacity:1}}}
+@media(min-width:861px){.tabs{flex-wrap:wrap;overflow-x:visible}}
 </style>
 </head>
 <body>
@@ -334,6 +355,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
    <button class="tab" role="tab" aria-selected="true" data-p="p-mission">🗺️ Aventure</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-shop">🎒 Sac et boutique</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-caps">✨ Capacités</button>
+   <button class="tab" role="tab" aria-selected="false" data-p="p-carnet">📔 Carnet</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-sandbox">🏖️ Bac à sable</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-schema">📚 Schéma</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-cheat">📝 Aide-mémoire</button>
@@ -425,6 +447,13 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <p>Chaque mot SQL que Roux utilise dans une mission réussie gagne des étoiles. Une capacité qui brille, c'est que Roux commence à l'oublier : glisse-la dans une prochaine requête ! Touche un mot pour revoir sa définition.</p>
    <p class="gloss" id="capInfo" hidden></p>
    <div id="caps"></div>
+  </div>
+  <div class="pane" id="p-carnet" role="tabpanel" hidden>
+   <h2>Le carnet de Roux</h2>
+   <p>Les scènes de l'aventure et les indices de l'enquête. Touche une scène pour la revoir.</p>
+   <div class="carnet" id="carnet"></div>
+   <h3 style="margin-top:22px;font-size:20px">Indices de l'enquête</h3>
+   <ul class="clues" id="clues"></ul>
   </div>
   <div class="pane" id="p-badges" role="tabpanel" hidden>
    <h2>Trophées</h2>
@@ -706,20 +735,20 @@ const FIN_PREP = "DECLARE @annee INT = 2025; SELECT c.id AS commande_id, c.clien
 (() => {
   const old = EX.find(e => e.id === 'avance-13'), i = EX.indexOf(old);
   const tb = Object.assign({}, old, {id: 'avance-tb', t: 'Le tableau de bord trimestriel', b: "Par trimestre de 2025 : les ventes, les clients actifs, le taux de retour et la croissance vs le trimestre d'avant (sans les annulées)."});
-  const p1 = {id: 'avance-p1', s: 'avance', ph: 1, xp: 60, o: 1, t: 'Défi final 1/3 : Préparer le butin',
-    b: "Le Pirate a caché ses ventes : range celles de 2024 et 2025 (livrées ou expédiées) dans #ventes grâce à une variable @annee, puis montre les rayons à 100 $ et plus chaque année.",
+  const p1 = {id: 'avance-p1', s: 'avance', ph: 1, xp: 60, o: 1, t: 'Défi final 1/3 : Rassembler les preuves',
+    b: "Noctis a isolé les registres de ventes : rassemble ceux de 2024 et 2025 (livrées ou expédiées) dans #ventes grâce à une variable @annee, puis montre les rayons à 100 $ et plus chaque année.",
     a: "Déclare @annee = 2025 ; mets dans #ventes (SELECT … INTO) commande_id, client_id, categorie, annee et montant (quantite × prix_unitaire) des commandes livrées ou expédiées de @annee − 1 et @annee. Puis affiche annee, categorie et ventes (≥ 100), triés par année puis ventes décroissantes.",
     sol: FIN_PREP + " SELECT annee, categorie, SUM(montant) AS ventes FROM #ventes GROUP BY annee, categorie HAVING SUM(montant) >= 100 ORDER BY annee, ventes DESC;",
     h: "DECLARE @annee INT = 2025; puis SELECT … INTO #ventes FROM … WHERE date_commande >= DATEFROMPARTS(@annee - 1, 1, 1) AND … AND statut IN (…). Ensuite, un GROUP BY … HAVING sur #ventes.",
     n: "SELECT … INTO #table crée la table temporaire d'un coup. Elle vit tant que ta session est ouverte : les deux prochaines phases vont s'en servir. Et borner la date avec >= et < garde la requête SARGable."};
-  const p2 = {id: 'avance-p2', s: 'avance', ph: 2, xp: 60, o: 1, setup: FIN_PREP, t: 'Défi final 2/3 : Analyser la carte',
+  const p2 = {id: 'avance-p2', s: 'avance', ph: 2, xp: 60, o: 1, setup: FIN_PREP, t: 'Défi final 2/3 : Lire les tendances',
     b: "Avec #ventes : pour chaque rayon, les ventes de 2025, celles de l'année d'avant, 'En hausse' ou 'En baisse', et son rang.",
     a: "À partir de #ventes : categorie, ventes (2025), ventes_prec (année précédente avec LAG, 0 si aucune), tendance ('En hausse' si ventes > ventes_prec, sinon 'En baisse') et rang (RANK par ventes décroissantes), triés par rang.",
     sol: "WITH v AS (SELECT categorie, annee, SUM(montant) AS ventes FROM #ventes GROUP BY categorie, annee), c AS (SELECT categorie, annee, ventes, LAG(ventes) OVER (PARTITION BY categorie ORDER BY annee) AS ventes_prec FROM v) SELECT categorie, ventes, ISNULL(ventes_prec, 0) AS ventes_prec, CASE WHEN ventes > ISNULL(ventes_prec, 0) THEN 'En hausse' ELSE 'En baisse' END AS tendance, RANK() OVER (ORDER BY ventes DESC) AS rang FROM c WHERE annee = 2025 ORDER BY rang;",
     h: "Une CTE pour les ventes par rayon et par année, une 2e avec LAG(ventes) OVER (PARTITION BY categorie ORDER BY annee), puis ISNULL, CASE et RANK() OVER (ORDER BY ventes DESC).",
     n: "PARTITION BY dans LAG : chaque rayon a sa propre « année d'avant ». RANK laisse un trou après des ex æquo (1, 1, 3) ; DENSE_RANK n'en laisse pas."};
-  Object.assign(old, {ph: 3, xp: 80, o: 1, setup: FIN_PREP, t: 'Défi final 3/3 : Le trésor du Pirate',
-    b: "Coup final : les 3 meilleurs clients de 2025, avec leur total, leur panier moyen, leurs retours et la liste de leurs rayons !",
+  Object.assign(old, {ph: 3, xp: 80, o: 1, setup: FIN_PREP, t: 'Défi final 3/3 : La Trame partagée',
+    b: "Dernière preuve pour Noctis : les 3 meilleurs clients de 2025, avec leur total, leur panier moyen, leurs retours et la liste de leurs rayons.",
     a: "Avec #ventes et @annee = 2025 : le TOP 3 des clients par total décroissant, avec nom, total, panier_moyen (moyenne par commande, 2 décimales), retours (nombre de retours sur leurs commandes de @annee, 0 si aucun) et rayons (catégories achetées, en ordre alphabétique, séparées par ', ').",
     sol: "DECLARE @annee INT = 2025; WITH o AS (SELECT client_id, commande_id, SUM(montant) AS montant FROM #ventes WHERE annee = @annee GROUP BY client_id, commande_id), t AS (SELECT client_id, SUM(montant) AS total, ROUND(AVG(montant), 2) AS panier_moyen FROM o GROUP BY client_id), k AS (SELECT DISTINCT client_id, categorie FROM #ventes WHERE annee = @annee), ret AS (SELECT c.client_id, COUNT(*) AS nb FROM retours r JOIN commandes c ON c.id = r.commande_id WHERE YEAR(c.date_commande) = @annee GROUP BY c.client_id) SELECT TOP 3 cl.nom, t.total, t.panier_moyen, ISNULL(ret.nb, 0) AS retours, STRING_AGG(k.categorie, ', ') WITHIN GROUP (ORDER BY k.categorie) AS rayons FROM t JOIN clients cl ON cl.id = t.client_id JOIN k ON k.client_id = t.client_id LEFT JOIN ret ON ret.client_id = t.client_id GROUP BY cl.nom, t.total, t.panier_moyen, ret.nb ORDER BY t.total DESC;",
     req: [], h: "Plusieurs CTE : le montant par commande, puis le total et la moyenne (AVG) par client, les rayons distincts, les retours. Ensuite TOP 3, STRING_AGG(…) WITHIN GROUP (ORDER BY …) et un LEFT JOIN pour les retours.",
@@ -1067,9 +1096,9 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 // [nom, emoji, gardien, emoji du gardien, réplique d'accueil, objet remis par le gardien]
 const REG = {
   select: ['Les Champs SÉLECTs', '🌸', 'Lapin Pompon', '🐰', 'Bienvenue aux Champs SÉLECTs, où l\'on ne cueille que les colonnes qu\'on veut !', 'pompon'],
-  where: ['Le Bois d\'OÙ ?', '🍄', 'Hibou Ouhou', '🦉', 'Ouhou ! Ici, on se demande toujours OÙ sont les bonnes lignes.', 'poussin'],
+  where: ['Le Bois d\'OÙ ?', '🍄', 'Raton Où-Où', '🦝', 'Où-où ! Ici, on se demande toujours OÙ sont les bonnes lignes.', 'poussin'],
   tri: ['La Colline Tri-Couleur', '🌈', 'Pingouin Rangé', '🐧', 'Sur ma colline, tout est rangé, même mes plumes en ordre décroissant.', 'noeud'],
-  fn: ['L\'Atelier des Potions Fonctionnelles', '⚗️', 'Mage Castor', '🦫', 'Mes potions transforment le texte, les dates… et les NULL en or !', 'rondes'],
+  fn: ['L\'Atelier des Potions Fonctionnelles', '⚗️', 'Mage Salamandre', '🦎', 'Mes potions transforment le texte, les dates… et les NULL en or !', 'rondes'],
   agg: ['Le Moulin Agrégé', '🌾', 'Professeure Hamster', '🐹', 'Je suis agrégée de COUNT : je stocke tout dans mes joues et je fais le total.', 'foulard'],
   texte: ['Le Bazar des Belles Chaînes', '🧵', 'Chenille Trim-Trim', '🐛', 'Une chaîne de caractères mal coiffée ? Je la TRIM, je la coupe, je la rhabille !', 'fleurs'],
   join: ['Le Pont des JOINtures', '🌉', 'Les Grenouilles Jumelles', '🐸', 'Deux tables qui s\'aiment, ça se JOIN sur le pont !', 'cape'],
@@ -1080,7 +1109,126 @@ const REG = {
   win: ['L\'Observatoire Fenêtre sur Cour', '🔭', 'Chouette Partition', '🦉', 'Par ma fenêtre, je vois toutes les lignes sans en regrouper une seule.', 'ailes'],
   rapport: ['La Tour Rapporteuse', '📊', 'Pie Rapporteuse', '🐦', 'Je rapporte tout à la direction… en diagramme en pie, évidemment.', 'dragon'],
   perf: ['La Forge de l\'Index Pointé', '⚒️', 'Ours Index', '🐻', 'Un bon index, c\'est comme pointer du doigt : on trouve tout de suite.', 'grelot'],
-  avance: ['Le Palais du Tableau de Bord', '🏰', 'Pirate Doublon', '🏴‍☠️', 'Arrr ! Mes doublons sèment le chaos dans les tableaux de bord du royaume !', 'couronne']
+  avance: ['Le Palais du Tableau de Bord', '🏰', 'Noctis', '🐈‍⬛', 'Tu veux réparer la Trame ? Montre-moi que tu sais vérifier avant d\'agir.', 'couronne']
+};
+/* ---------- l'histoire de Datalune (d'apres la bible narrative) ---------- */
+// Textes narratifs separes des missions SQL : on peut les reecrire sans toucher au validateur.
+const NPC = {
+  roux: ['Roux', '🦊'], boris: ['Boris', '🦫'], mamie: ['Mamie Hérisson', '🦔'], plume: ['Plume', '🦉'],
+  lila: ['Lila', '🐰'], gaspard: ['Gaspard', '🦡'], mina: ['Mina', '🦦'], sacha: ['Sacha', '🐿️'], noctis: ['Noctis', '🐈‍⬛'], recit: ['', '']
+};
+// Qui confie les missions de chaque region, et sa phrase d'accueil
+const GIVER = {
+  select: ['boris', "Commence par regarder ce qui existe vraiment dans nos registres. Après, on cherchera ce qui manque."],
+  where: ['boris', "Le reçu parle d'un client et d'une date… Il faut filtrer le registre pour retrouver les bonnes lignes."],
+  tri: ['lila', "Je suis Lila, messagère ! Mes livraisons sont dans un désordre pas possible. Tu m'aides à trier ?"],
+  fn: ['mamie', "Un bon outil ne remplace pas une bonne tête. Mais il peut lui éviter de se cogner. Voici quelques potions de calcul."],
+  agg: ['boris', "Les totaux ne concordent pas avec les carnets. La différence est petite… mais elle se répète."],
+  texte: ['lila', "Les courriels de l'infolettre sont tout décoiffés. Impossible de livrer les nouvelles comme ça !"],
+  join: ['plume', "Deux registres, une seule histoire : la commande d'un côté, le client de l'autre. Il faut les relier."],
+  dates: ['mina', "Je suis Mina, batelière. Sur la rivière, une livraison en retard, c'est une livraison qui coule. Parlons dates !"],
+  sub: ['gaspard', "Je veux une réponse, mais elle dépend d'une autre réponse. Tu suis ? Moi non plus."],
+  dml: ['boris', "Ici, on peut modifier les registres. Alors on vérifie avant, on vérifie après, et on garde un filet de sécurité."],
+  cte: ['plume', "Une requête trop longue, c'est un livre sans chapitres. Découpe-la en étapes nommées."],
+  win: ['sacha', "Je suis Sacha, cartographe. D'ici, on voit chaque ligne ET tout le paysage autour."],
+  rapport: ['gaspard', "Un rapport qui rassure n'est pas forcément un rapport juste. Montre-moi les vraies tendances."],
+  perf: ['boris', "Mes machines cherchent lentement. Il paraît qu'un bon index fait des miracles."],
+  avance: ['plume', "Toutes les pièces sont là. Il ne reste qu'à les assembler… avec rigueur."]
+};
+// Les 5 actes regroupent les 15 regions
+const ACTS = [
+  {n: 1, t: 'Les Premières Traces', regs: ['select', 'where', 'tri', 'fn', 'agg']},
+  {n: 2, t: 'La Forêt des Liens oubliés', regs: ['texte', 'join', 'dates']},
+  {n: 3, t: 'Les Archives de Pierre', regs: ['sub', 'cte', 'win', 'rapport']},
+  {n: 4, t: 'Le Cœur de la Trame', regs: ['dml', 'perf']},
+  {n: 5, t: 'La Dernière Lumière', regs: ['avance']}
+];
+const actOf = id => ACTS.find(a => a.regs.includes(id));
+// Scenes : img = fichier de img/ ou svg = dessin maison ; pages = [[qui, texte], …] ; clue = indice note dans le carnet
+const SCENES = {
+  prologue: {act: 1, pages: [
+    {img: 'roux-rocher', t: 'La boussole du grenier', l: [
+      ['recit', "Au-dessus de Datalune brille une Lune qui veille sur la Trame, le grand réseau qui garde la mémoire des échanges de tous les habitants."],
+      ['recit', "Dans le grenier familial, Roux trouve une vieille boussole. Son aiguille ne montre pas le nord : elle frémit… et pointe vers le village."],
+      ['roux', "Une boussole qui n'aime pas le nord ? Ça, c'est une piste."]]},
+    {img: 'village', t: 'Acte I · Les Premières Traces', l: [
+      ['boris', "Roux ! On a un problème de la taille d'un chariot rempli de miel !"],
+      ['roux', "Le chariot est cassé ?"],
+      ['boris', "Pire. Selon nos registres, la livraison n'a jamais existé. Pourtant, j'ai encore le reçu dans ma poche !"],
+      ['roux', "Alors on a déjà une piste. Montre-moi les registres."]], btn: 'Ouvrir les registres'}],
+    clue: "La boussole de grand-maman ne montre pas le nord : elle réagit aux incohérences."},
+  lune: {act: 1, pages: [{svg: 'lune', t: 'La marque de la Lune', l: [
+    ['mamie', "Regarde ces vieux relevés, petit. Tu vois ce symbole ?"],
+    ['roux', "Une petite lune… sur plusieurs commandes qui ne concordent pas. Ce n'est pas un hasard."],
+    ['mamie', "Avant de réparer, assure-toi de savoir ce qui est cassé."]]}],
+    clue: "Un même symbole de lune apparaît sur plusieurs relevés qui ne concordent pas."},
+  boris: {act: 1, pages: [{img: 'roux-idee', t: 'Le carnet de Boris', l: [
+    ['boris', "Bon… j'avoue. Une de mes machines a recopié des commandes sans vérifier si elles existaient déjà."],
+    ['roux', "Un doublon peut être légitime… ou pas. Il faut le contexte avant de conclure."],
+    ['boris', "La machine fonctionnait parfaitement. C'est le résultat qui est surprenant."]]}],
+    clue: "Une automatisation de Boris a créé des doublons en recopiant sans vérifier."},
+  a1f: {act: 1, pages: [{img: 'carte', t: "Fin de l'acte I · Les liens barrés", l: [
+    ['recit', "Les registres de la Coopérative concordent enfin. Mais près du vieux pont, la boussole s'affole."],
+    ['plume', "Regarde cette carte ancienne : les chemins qui reliaient les registres des villages… plusieurs sont barrés d'un trait noir."],
+    ['roux', "Ce n'est pas seulement ici. Les autres villages ont peut-être le même problème."],
+    ['mamie', "Alors tu vas devoir apprendre à regarder plus loin que ton propre village."]], btn: 'Vers la forêt'}],
+    clue: "Sur la carte de Plume, des liens entre villages ont été barrés d'un trait noir."},
+  a2: {act: 2, pages: [{img: 'plume-biblio', t: 'Acte II · La Forêt des Liens oubliés', l: [
+    ['recit', "Dans la forêt, chaque hameau tient ses propres registres. Les faits sont justes… mais plus personne ne sait les relier."],
+    ['plume', "Une archive n'est pas un tas de papiers. C'est une conversation entre des faits."],
+    ['plume', "Je viens avec toi. Mes livres décrivent les liens ; il est temps de vérifier s'ils mènent encore quelque part."],
+    ['roux', "Tu as une carte ?"], ['plume', "J'en ai trois. Je ne sais plus laquelle est la bonne."]]}]},
+  a2f: {act: 2, pages: [{svg: 'pont', t: "Fin de l'acte II · Une ombre sur le pont", l: [
+    ['recit', "Les liens se rallument un à un. Plume remarque que les ruptures portent toutes la même signature… la même qu'à la Coopérative."],
+    ['noctis', "Tu relies les choses sans savoir ce qu'elles peuvent réveiller."],
+    ['roux', "Et toi, tu les as séparées sans demander à ceux qu'elles reliaient."],
+    ['recit', "La silhouette disparaît dans le brouillard."]], btn: 'Vers les Archives'}],
+    clue: "Toutes les ruptures portent la même signature. Une silhouette sur le pont : Noctis."},
+  a3: {act: 3, pages: [{img: 'cite-datalune', t: 'Acte III · Les Archives de Pierre', l: [
+    ['recit', "Dans la montagne, la cité des archives garde des années de relevés. Trop, peut-être."],
+    ['gaspard', "Des années de chiffres, et personne pour me dire lequel compte ! Combien de commandes touchées ? Quel rayon ? Vite !"],
+    ['roux', "Une question à la fois. Je vais finir par démêler tout ça."]]}]},
+  a3f: {act: 3, pages: [{img: 'plume-mage', t: "Fin de l'acte III · Le registre de maintenance", l: [
+    ['plume', "Ici ! Une ancienne opération de maintenance… signée « Noctis, gardien de la Trame ». La description s'arrête au milieu."],
+    ['boris', "Attends… cette méthode de copie, c'est celle de ma machine ! Je l'ai imitée sans le savoir."],
+    ['roux', "Alors il faut trouver le registre original des interventions. Au Cœur de la Trame."]], btn: 'Vers le Cœur'}],
+    clue: "Le nom de Noctis, ancien gardien, apparaît dans un registre de maintenance. La machine de Boris imitait sa méthode."},
+  a4: {act: 4, pages: [{img: 'porte-trame', t: 'Acte IV · Le Cœur de la Trame', l: [
+    ['recit', "Sous la montagne, une porte de cristal s'ouvre sur l'ancien centre de maintenance."],
+    ['boris', "On teste d'abord sur une copie. Mamie m'a fait promettre de ne plus dire « ça devrait aller »."],
+    ['roux', "On vérifie avant de toucher à quoi que ce soit. Promis."]]}]},
+  a4f: {act: 4, pages: [{svg: 'noctis', t: "Fin de l'acte IV · Le journal de Noctis", l: [
+    ['noctis', "J'ai vu les erreurs se multiplier. Je savais ce qui arriverait si personne n'intervenait."],
+    ['roux', "Tu avais raison de vouloir réparer. Mais tu as décidé tout seul de ce qui méritait d'être gardé."],
+    ['noctis', "Et si je t'avais laissé faire, aurais-tu fait mieux ?"],
+    ['roux', "Je ne sais pas. C'est pour ça que je vérifie, que je demande de l'aide et que je garde les autres avec moi."]], btn: "Vers l'Observatoire"}],
+    clue: "Noctis a isolé puis supprimé des liens pour protéger la Trame. Il a fini par tout décider seul."},
+  a5: {act: 5, pages: [{img: 'sommet', t: 'Acte V · La Dernière Lumière', l: [
+    ['recit', "Au-dessus des nuages, l'Observatoire lunaire. Tous ceux que Roux a aidés sont venus."],
+    ['mamie', "Chacun apporte sa pièce du casse-tête. Toi, tu apportes les questions."],
+    ['noctis', "Je vous attendais. Montrez-moi que vous pouvez réparer… sans tout recommencer à ma façon."]]}]},
+  fin: {act: 5, pages: [
+    {img: 'tresor', t: 'La Trame partagée', l: [
+      ['recit', "Les preuves sont réunies, les tendances sont claires, le plan est présenté. Les liens légitimes se rallument un à un."],
+      ['noctis', "Je voulais empêcher la Trame de s'effondrer. J'ai oublié qu'elle appartenait à tout le monde."],
+      ['recit', "Noctis rend son insigne de gardien. Il ne demande pas à être pardonné tout de suite : il propose d'aider."]]},
+    {img: 'lune-mamie', t: 'La Lune retrouve son éclat', l: [
+      ['mamie', "Tu as fait du chemin, petit renard. Tu as encore de la place dans ton carnet ?"],
+      ['roux', "Juste assez pour noter ce que je ne sais pas encore."],
+      ['boris', "J'ai une idée pour une machine qui va—"], ['plume', "Non, Boris. D'abord, un plan."]]},
+    {img: 'couchant-mamie', t: 'Fin', l: [
+      ['recit', "« Un monde ne tient pas parce que tout est parfaitement rangé. Il tient parce que ses habitants prennent soin des liens qui les unissent. »"]], btn: 'Continuer à explorer'}],
+    clue: "La Trame est restaurée et partagée : chacun peut maintenant vérifier ses propres registres."}
+};
+// Petites scenes qui suivent l'accueil d'une region
+const AFTER_INTRO = {fn: 'lune', agg: 'boris'};
+// Ordre du carnet
+const SCENE_ORDER = ['prologue', 'lune', 'boris', 'a1f', 'a2', 'a2f', 'a3', 'a3f', 'a4', 'a4f', 'a5', 'fin'];
+// Dessins maison (SVG) pour les scenes sans illustration fournie
+const SCENE_SVG = {
+  lune: `<svg viewBox="0 0 320 180"><defs><linearGradient id="sgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="1" stop-color="#6b4f8f"/></linearGradient></defs><rect width="320" height="180" fill="url(#sgL)"/><circle cx="250" cy="45" r="26" fill="#fff3c4"/><circle cx="262" cy="38" r="24" fill="#3a2f63"/><g fill="#fff3c4" opacity=".8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="18" r="1.2"/><circle cx="150" cy="40" r="1.4"/><circle cx="300" cy="100" r="1.2"/></g><rect x="70" y="70" width="180" height="96" rx="8" fill="#f6e7c8" transform="rotate(-4 160 118)"/><g transform="rotate(-4 160 118)" stroke="#b79a6a" stroke-width="3" stroke-linecap="round"><path d="M88 92h90M88 108h120M88 124h70M88 140h110"/></g><g transform="rotate(-4 160 118)"><circle cx="222" cy="98" r="10" fill="#ffd66b"/><circle cx="227" cy="94" r="9" fill="#f6e7c8"/><circle cx="200" cy="136" r="8" fill="#ffd66b"/><circle cx="204" cy="133" r="7" fill="#f6e7c8"/></g></svg>`,
+  pont: `<svg viewBox="0 0 320 180"><defs><linearGradient id="sgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb9c9"/><stop offset="1" stop-color="#3f6a5a"/></linearGradient></defs><rect width="320" height="180" fill="url(#sgP)"/><circle cx="250" cy="40" r="22" fill="#fdf6e0" opacity=".9"/><path d="M0 120 Q40 90 80 118 T160 110 T240 118 T320 105 V180 H0Z" fill="#2f5446"/><path d="M0 150 Q80 140 160 150 T320 148 V180 H0Z" fill="#5aa0b8" opacity=".8"/><path d="M60 128 Q160 70 260 128" stroke="#8a6a4a" stroke-width="10" fill="none"/><path d="M60 128 Q160 78 260 128" stroke="#a5805a" stroke-width="4" fill="none"/><g fill="#1d1830"><ellipse cx="205" cy="98" rx="9" ry="14"/><circle cx="205" cy="80" r="8"/><path d="M198 76 l2 -9 l5 6Z M212 76 l-2 -9 l-5 6Z"/><path d="M212 104 q14 2 12 -12" stroke="#1d1830" stroke-width="3" fill="none"/></g><circle cx="202" cy="80" r="1.6" fill="#ffd66b"/><circle cx="208" cy="80" r="1.6" fill="#ffd66b"/><g fill="#fff" opacity=".35"><ellipse cx="230" cy="110" rx="60" ry="10"/><ellipse cx="190" cy="122" rx="70" ry="8"/></g><g transform="translate(92 96)"><ellipse cx="0" cy="12" rx="8" ry="10" fill="#ff9a5c"/><circle cx="0" cy="-2" r="9" fill="#ff9a5c"/><path d="M-7 -6 l-2 -10 l7 5Z M7 -6 l2 -10 l-7 5Z" fill="#ff9a5c"/><path d="M-7 5 q7 5 14 0 l0 4 q-7 5 -14 0Z" fill="#5b8c3a"/></g></svg>`,
+  noctis: `<svg viewBox="0 0 320 180"><defs><radialGradient id="sgN" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4b3f86"/><stop offset="1" stop-color="#16122b"/></radialGradient></defs><rect width="320" height="180" fill="url(#sgN)"/><g fill="#8fd3ff" opacity=".7"><path d="M30 180 L45 110 L60 180Z"/><path d="M262 180 L280 100 L298 180Z"/><path d="M70 180 L78 140 L86 180Z"/></g><circle cx="160" cy="60" r="34" fill="#fdf6e0" opacity=".18"/><path d="M118 180 Q160 96 202 180Z" fill="#2a2148"/><path d="M128 180 Q160 112 192 180Z" fill="#3a2f63"/><g fill="#1d1830"><ellipse cx="160" cy="110" rx="24" ry="22"/><path d="M140 100 l-4 -22 l16 12Z M180 100 l4 -22 l-16 12Z"/></g><ellipse cx="151" cy="108" rx="5" ry="6" fill="#ffd66b"/><ellipse cx="169" cy="108" rx="5" ry="6" fill="#ffd66b"/><ellipse cx="151" cy="109" rx="1.6" ry="4" fill="#1d1830"/><ellipse cx="169" cy="109" rx="1.6" ry="4" fill="#1d1830"/><circle cx="160" cy="146" r="7" fill="#fff3c4"/><circle cx="163" cy="144" r="6" fill="#3a2f63"/><g fill="#fff3c4"><circle cx="60" cy="40" r="1.5"/><circle cx="250" cy="30" r="1.5"/><circle cx="290" cy="70" r="1.2"/><circle cx="30" cy="90" r="1.2"/></g></svg>`
 };
 const SLOTS = [['tete', 'Tête'], ['yeux', 'Yeux'], ['cou', 'Cou'], ['dos', 'Dos'], ['comp', 'Compagnon']];
 // fx : xp = % d'XP en plus, ch = % de noix en plus, fl = flair (indice moins pénalisé), co = courage (erreurs pardonnées)
@@ -1090,7 +1238,7 @@ const ITEMS = [
   {id:'fleurs', sl:'tete', n:'Couronne de Fleurs TRIM-ées', e:'🌼', fx:{ch:15}, d:'Pas un pétale qui dépasse.'},
   {id:'bonnet', sl:'tete', n:'Bonnet de Nuit ROLLBACK', e:'🌙', fx:{co:1}, p:110, d:'Une mauvaise nuit ? On revient en arrière.'},
   {id:'sorciere', sl:'tete', n:'Chapeau WITH-ch', e:'🧙', fx:{xp:15, fl:1}, d:'Un chapeau de sorcière… WITH des pouvoirs récursifs.'},
-  {id:'couronne', sl:'tete', n:'Couronne du Roi des Doublons', e:'👑', fx:{xp:20, ch:20}, d:'Reprise au Pirate. Elle est unique, elle.'},
+  {id:'couronne', sl:'tete', n:'Couronne de la Lune', e:'👑', fx:{xp:20, ch:20}, d:'Remise par Noctis avec son insigne. Elle brille quand on partage.'},
   {id:'rondes', sl:'yeux', n:'Lunettes Où-Est-WHERE', e:'👓', fx:{fl:1}, d:'Pour retrouver la bonne ligne dans la foule.'},
   {id:'coeur', sl:'yeux', n:'Lunettes Cœur-rélées', e:'💗', fx:{fl:1, ch:10}, p:150, d:'Elles voient la vie en sous-requête corrélée.'},
   {id:'monocle', sl:'yeux', n:'Monocle Sous-Entendu', e:'🧐', fx:{fl:2}, d:'Lit entre les lignes… et entre les parenthèses.'},
@@ -1130,11 +1278,11 @@ const BADGES = [
   ['temps', 'Maître du temps', 'Libérer l\'Horloge du Temps Libre', '⏰'],
   ['fenetre', 'Vue sur la forêt', 'Libérer l\'Observatoire', '🔭'],
   ['analyste', 'Œil d\'analyste', 'Libérer la Tour Rapporteuse', '📊'],
-  ['pirate', 'Chasseur de Doublons', 'Vaincre le Pirate Doublon', '🏴‍☠️'],
+  ['pirate', 'Lumière retrouvée', 'Restaurer la Trame de Datalune', '🌙'],
   ['dba', 'Légende de Datalune', 'Terminer toutes les missions', '👑']
 ];
 const KEY = 'renard-sql-kawaii-v1';
-const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0});
+const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0, sc: {}});
 let S = fresh();
 try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = Object.assign(fresh(), l); } catch (e) {}
 const tries = {}, hinted = {}, shield = {};
@@ -1229,16 +1377,22 @@ function foxSVG(eq) {
   const g = (sl, k) => { const id = eq[sl]; return id && ACC[id] ? ACC[id][k] : ''; };
   const pw = power(), sp = pw >= 160 ? 6 : pw >= 100 ? 4 : pw >= 50 ? 2 : 0;
   const SP = [[-2, 30], [196, 24], [186, 100], [4, 110], [176, 176], [-6, 160]].slice(0, sp).map(([x, y], i) => `<path class="spark" style="animation-delay:${i * .3}s" d="M${x} ${y - 9} L${x + 3} ${y - 3} L${x + 9} ${y} L${x + 3} ${y + 3} L${x} ${y + 9} L${x - 3} ${y + 3} L${x - 9} ${y} L${x - 3} ${y - 3}Z" fill="${i % 2 ? '#ff8fb1' : '#ffd66b'}"/>`).join('');
-  return SP + g('dos', 0) +
+  // lucioles de lune qui flottent autour de Roux
+  const MOTES = '<circle class="mote" cx="26" cy="74" r="3.2" fill="#fff3a0"/><circle class="mote m2" cx="182" cy="58" r="2.6" fill="#c9f0ff"/><circle class="mote m3" cx="172" cy="196" r="2.2" fill="#fff3a0"/>';
+  return MOTES + SP + g('dos', 0) +
   '<path d="M126 200 C176 204 198 162 180 118 C172 140 152 150 132 172Z" fill="#ff9a5c"/><path d="M180 118 C190 140 186 158 170 170 C168 150 172 132 180 118Z" fill="#fff7f0"/>' +
   '<ellipse cx="100" cy="174" rx="46" ry="40" fill="#ff9a5c"/><ellipse cx="100" cy="184" rx="27" ry="27" fill="#fff7f0"/><ellipse cx="80" cy="210" rx="13" ry="8" fill="#fff7f0"/><ellipse cx="120" cy="210" rx="13" ry="8" fill="#fff7f0"/>' +
   g('dos', 1) +
-  '<path d="M44 66 L52 12 L92 44Z" fill="#ff9a5c"/><path d="M54 52 L58 24 L80 44Z" fill="#ffc2d4"/><path d="M156 66 L148 12 L108 44Z" fill="#ff9a5c"/><path d="M146 52 L142 24 L120 44Z" fill="#ffc2d4"/>' +
+  // sacoche de cuir avec la boussole lumineuse (bandouliere sous le foulard)
+  '<path d="M68 146 L138 194" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/><rect x="122" y="180" width="38" height="28" rx="7" fill="#8b5a34"/><path d="M122 186 Q141 198 160 186 L160 182 Q160 180 156 180 L126 180 Q122 180 122 184Z" fill="#a06a3e"/><circle cx="141" cy="192" r="5.5" fill="#ffe27a" class="glow"/><path d="M141 188.5 L142.6 192 L141 195.5 L139.4 192Z" fill="#b5651d"/>' +
+  '<path d="M44 66 L52 12 L92 44Z" fill="#ff9a5c"/><path d="M52 12 L49.2 30.9 Q57 30 66 23.2Z" fill="#5a2e1e"/><path d="M54 52 L58 24 L80 44Z" fill="#ffc2d4"/><path d="M156 66 L148 12 L108 44Z" fill="#ff9a5c"/><path d="M148 12 L150.8 30.9 Q143 30 134 23.2Z" fill="#5a2e1e"/><path d="M146 52 L142 24 L120 44Z" fill="#ffc2d4"/>' +
   '<ellipse cx="100" cy="88" rx="66" ry="54" fill="#ff9a5c"/><path d="M40 98 Q58 142 100 144 Q142 142 160 98 Q132 116 100 104 Q68 116 40 98Z" fill="#fff7f0"/>' +
   '<g class="m-normal"><ellipse cx="76" cy="90" rx="9" ry="11" fill="#3b2a3f"/><ellipse cx="124" cy="90" rx="9" ry="11" fill="#3b2a3f"/><circle cx="79.5" cy="85" r="3.6" fill="#fff"/><circle cx="127.5" cy="85" r="3.6" fill="#fff"/><circle cx="73" cy="95" r="1.8" fill="#fff"/><circle cx="121" cy="95" r="1.8" fill="#fff"/></g>' +
   '<g class="m-happy"><path d="M66 93 Q76 80 86 93" stroke="#3b2a3f" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M114 93 Q124 80 134 93" stroke="#3b2a3f" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>' +
   '<g class="m-sad"><ellipse cx="76" cy="92" rx="8" ry="9" fill="#3b2a3f"/><ellipse cx="124" cy="92" rx="8" ry="9" fill="#3b2a3f"/><circle cx="79" cy="88" r="3" fill="#fff"/><circle cx="127" cy="88" r="3" fill="#fff"/><path d="M64 80 L84 73 M136 80 L116 73" stroke="#3b2a3f" stroke-width="3.5" stroke-linecap="round"/><path d="M84 102 q3 8 0 10 q-3 -2 0 -10Z" fill="#9fd3f7"/></g>' +
   '<ellipse cx="58" cy="108" rx="9" ry="5" fill="#ff8fb1" opacity=".6"/><ellipse cx="142" cy="108" rx="9" ry="5" fill="#ff8fb1" opacity=".6"/><ellipse cx="100" cy="106" rx="5" ry="3.6" fill="#3b2a3f"/><path d="M92 112 Q96 118 100 112 Q104 118 108 112" stroke="#3b2a3f" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+  // foulard vert d'explorateur, avec un pan qui flotte au vent
+  '<path d="M52 132 Q100 162 148 132 L150 146 Q100 176 50 146Z" fill="#5b8c3a"/><path d="M56 138 Q100 164 144 138" stroke="#7fb257" stroke-width="3" fill="none" opacity=".7"/><path d="M60 146 Q42 160 30 152 Q40 168 58 164 Q64 156 68 152Z" fill="#4e7a32" class="flap"/>' +
   g('cou', 1) + g('yeux', 1) + g('tete', 1) + g('comp', 1);
 }
 function renderRoux() {
@@ -1279,20 +1433,52 @@ $('regions').addEventListener('click', e => {
 /* ---------- fenêtres d'histoire ---------- */
 let modalNext = null;
 function story(art, h, who, p, loot, btn, next) {
-  $('mArt').innerHTML = art; $('mH').textContent = h; $('mWho').textContent = who || ''; $('mP').textContent = p;
+  $('mArt').innerHTML = art; $('mH').textContent = h; $('mWho').textContent = who || ''; $('mP').innerHTML = p;
   $('mLoot').innerHTML = loot ? '<div class="loot">' + loot + '</div>' : ''; $('mOk').textContent = btn || 'C\'est parti !';
   modalNext = next || null; $('modal').hidden = false; $('mOk').focus();
 }
 $('mOk').onclick = () => { $('modal').hidden = true; const n = modalNext; modalNext = null; if (n) n(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mOk').click(); });
 const FOXART = '<svg class="mfox" viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
+// Joue une scene de l'histoire, page par page, puis l'inscrit au carnet
+function sceneArt(pg) { return pg.img ? `<img class="scene" src="img/${pg.img}.webp" alt="">` : `<div class="scene">${SCENE_SVG[pg.svg] || ''}</div>`; }
+const dlg = l => l.map(([w, t]) => w === 'recit' ? `<span class="dl recit">${esc(t)}</span>` : `<span class="dl"><b>${NPC[w][1]} ${esc(NPC[w][0])}</b> « ${esc(t)} »</span>`).join('');
+function playScene(id, next, replay) {
+  const sc = SCENES[id]; if (!sc) { if (next) next(); return; }
+  const page = k => {
+    const pg = sc.pages[k], last = k === sc.pages.length - 1, a = ACTS.find(x => x.n === sc.act);
+    story(sceneArt(pg), pg.t, k === 0 && !replay ? 'Acte ' + a.n + ' · ' + a.t : '', dlg(pg.l), last && sc.clue && !replay ? '📔 Noté dans le carnet : ' + esc(sc.clue) : '', last ? (pg.btn || 'Continuer') : 'Suite →',
+      last ? () => { if (!replay) { S.sc[id] = 1; save(); renderCarnet(); } if (next) next(); } : () => page(k + 1));
+  };
+  page(0);
+}
 function prologue() {
-  story(FOXART, 'Le royaume de Datalune a besoin de toi !', 'Roux, petit renard apprenti analyste', 'Le Brouillard des Données Mal Rangées a tout mélangé : doublons, NULL perdus, dates en pagaille. Aide Roux à libérer les 15 régions, une requête à la fois. Gagne des noix, habille Roux d\'objets magiques et rends-le plus fort !', '', 'En route, petite patte !', () => { S.prologue = 1; save(); introRegion(curEx.s); });
+  playScene('prologue', () => { const back = S.prologue; S.prologue = 1; S.sc.a1 = 1; save(); if (back && S.intro[curEx.s]) checkActs(); else introRegion(curEx.s); });
 }
 function introRegion(id) {
-  if (S.intro[id]) return; const R = REG[id], sk = SKILLS.find(s => s.id === id);
-  story(`<div class="big">${R[3]}</div>`, R[0], R[2] + ' · gardien de la région', '« ' + R[4] + ' »', `Au programme : ${esc(sk.d)}<br>Bats le défi final pour gagner : ${ITEM[R[5]].e} ${esc(ITEM[R[5]].n)}`, 'On y va !', () => { S.intro[id] = 1; save(); });
+  const a = actOf(id);
+  if (a && a.n > 1 && !S.sc['a' + a.n]) { playScene('a' + a.n, () => introRegion(id)); return; }
+  const after = () => { const x = AFTER_INTRO[id]; if (x && !S.sc[x]) playScene(x); };
+  if (S.intro[id]) return;
+  const R = REG[id], sk = SKILLS.find(s => s.id === id), gv = GIVER[id];
+  story(`<div class="big">${R[3]}</div>`, R[0], R[2] + ' · gardien de la région', '« ' + esc(R[4]) + ' »' + (gv ? `<span class="dl"><b>${NPC[gv[0]][1]} ${esc(NPC[gv[0]][0])}</b> « ${esc(gv[1])} »</span>` : ''), `Au programme : ${esc(sk.d)}<br>Bats le défi du gardien pour gagner : ${ITEM[R[5]].e} ${esc(ITEM[R[5]].n)}`, 'On y va !', () => { S.intro[id] = 1; save(); after(); });
 }
+// Fin d'acte : quand toutes ses regions sont liberees (dans l'ordre des actes)
+function checkActs() {
+  for (const a of ACTS) {
+    const key = a.n === 5 ? 'fin' : 'a' + a.n + 'f';
+    if (S.sc[key]) continue;
+    if (a.regs.every(mastered)) playScene(key);
+    return;
+  }
+}
+function renderCarnet() {
+  const seen = SCENE_ORDER.filter(k => S.sc[k]);
+  $('carnet').innerHTML = seen.length ? seen.map(k => { const sc = SCENES[k], pg = sc.pages[0], a = ACTS.find(x => x.n === sc.act); return `<button type="button" class="cscene" data-sc="${k}">${sceneArt(pg)}<span><small>Acte ${a.n} · ${esc(a.t)}</small><b>${esc(pg.t)}</b></span></button>`; }).join('') : '<p class="kbd">Ton carnet est encore vide. L\'aventure commence à la première mission !</p>';
+  const clues = seen.filter(k => SCENES[k].clue);
+  $('clues').innerHTML = clues.length ? clues.map(k => `<li>${esc(SCENES[k].clue)}</li>`).join('') : '<li class="kbd">Aucun indice pour l\'instant.</li>';
+}
+$('carnet').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) playScene(b.dataset.sc, null, true); });
 
 /* ---------- missions ---------- */
 let sqlReady = null, ready = false;
@@ -1328,8 +1514,9 @@ function openEx(id) {
     $('bossHp').style.width = Math.round(left / 3 * 100) + '%';
     $('bossT').textContent = left ? 'Encore ' + left + ' phase' + (left > 1 ? 's' : '') + ' à gagner. Récompense finale : noix ×2 et ' + ITEM[R[5]].e + ' ' + ITEM[R[5]].n : 'Vaincu ! Il est devenu ton ami.';
   }
-  $('sayAv').innerHTML = boss || ex.ph ? R[3] : '<svg viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
-  $('sayWho').textContent = boss || ex.ph ? R[2] : 'Roux';
+  const gv = NPC[(GIVER[ex.s] || ['roux'])[0]];
+  $('sayAv').innerHTML = boss || ex.ph ? R[3] : gv[1];
+  $('sayWho').textContent = boss || ex.ph ? R[2] : gv[0];
   $('mStory').textContent = ex.b;
   if (!(ex.id in colsCache)) colsCache[ex.id] = CORE.expectedCols(mk, ex);
   const cols = colsCache[ex.id];
@@ -1339,7 +1526,7 @@ function openEx(id) {
   clearFb(); $('res').innerHTML = ''; foldQ(false); try { edA.reset(); } catch (e) {}
   $('bPrev').disabled = EX.indexOf(ex) === 0; $('bNext').disabled = EX.indexOf(ex) === EX.length - 1;
   renderMap(); save();
-  if (!S.prologue) prologue(); else introRegion(ex.s);
+  if (!S.prologue || !S.sc.prologue) prologue(); else introRegion(ex.s);
 }
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) openEx(b.dataset.ex); });
 $('bPrev').onclick = () => openEx(EX[EX.indexOf(curEx) - 1].id);
@@ -1356,7 +1543,7 @@ function finRefresh() {
   const el = $('finCaps'); if (!curEx || !curEx.ph) { el.hidden = true; return; }
   const used = finUsed(curText()), n = FIN_CAPS.filter(k => used.has(k)).length;
   el.hidden = false;
-  el.innerHTML = `<b>Capacités du défi final : ${n} / ${FIN_CAPS.length}</b><small>Le Pirate tombe seulement si tes 3 phases, ensemble, utilisent toutes ces capacités.</small><div>` + FIN_CAPS.map(k => `<span class="fc${used.has(k) ? ' on' : ''}">${used.has(k) ? '✓ ' : ''}${esc(k)}</span>`).join('') + '</div>';
+  el.innerHTML = `<b>Capacités du défi final : ${n} / ${FIN_CAPS.length}</b><small>Noctis ne te confiera la Trame que si tes 3 phases, ensemble, utilisent toutes ces capacités.</small><div>` + FIN_CAPS.map(k => `<span class="fc${used.has(k) ? ' on' : ''}">${used.has(k) ? '✓ ' : ''}${esc(k)}</span>`).join('') + '</div>';
 }
 $('ed').addEventListener('input', () => { if (curEx && curEx.ph) finRefresh(); });
 function curText() {
@@ -1402,7 +1589,7 @@ function validate() {
   }
   if (ex.ph === 3) {
     const used = finUsed(q), miss = FIN_CAPS.filter(k => !used.has(k));
-    if (miss.length) { finRefresh(); fb('bad', 'Le Pirate résiste !', 'Ton résultat est juste, mais tes 3 phases n\'utilisent pas encore : <b>' + esc(miss.join(', ')) + '</b>. Glisse-les ici, ou refais une phase précédente pour les y mettre.'); mood('sad'); return; }
+    if (miss.length) { finRefresh(); fb('bad', 'Noctis hésite…', 'Ton résultat est juste, mais tes 3 phases n\'utilisent pas encore : <b>' + esc(miss.join(', ')) + '</b>. Glisse-les ici, ou refais une phase précédente pour les y mettre.'); mood('sad'); return; }
   }
   const before = level(S.xp), first = !S.done[ex.id], st = stats();
   let gain = 0, gl = 0, parts = [];
@@ -1431,7 +1618,7 @@ function validate() {
     if (boss) {
       $('bossHp').style.width = '0%'; $('bossT').textContent = 'Vaincu ! Il est devenu ton ami.';
       const it = ITEM[R[5]];
-      setTimeout(() => story(`<div class="big">${R[3]}</div>`, 'Région libérée : ' + R[0] + ' !', R[2] + ' te remet un cadeau', '« Bravo, tu m\'as eu à la loyale ! Prends ceci, ça te sera utile pour la suite. »', `${it.e} <b>${esc(it.n)}</b><br>${esc(fxText(it.fx))}`, 'L\'équiper tout de suite !', () => { S.eq[it.sl] = it.id; save(); renderHeader(); renderShop(); toast(it.n + ' équipé !', 'Roux devient plus fort : ' + fxText(it.fx), it.e); }), 1100);
+      setTimeout(() => story(`<div class="big">${R[3]}</div>`, 'Région libérée : ' + R[0] + ' !', R[2] + ' te remet un cadeau', '« Bravo, tu m\'as eu à la loyale ! Prends ceci, ça te sera utile pour la suite. »', `${it.e} <b>${esc(it.n)}</b><br>${esc(fxText(it.fx))}`, 'L\'équiper tout de suite !', () => { S.eq[it.sl] = it.id; save(); renderHeader(); renderShop(); toast(it.n + ' équipé !', 'Roux devient plus fort : ' + fxText(it.fx), it.e); setTimeout(checkActs, 600); }), 1100);
     }
     if (after > before) toast('Niveau ' + after + ' !', 'Tu es maintenant ' + TITLES[after - 1] + '.', '🎉');
     renderHeader(); renderMap(); openChipsRefresh(); renderShop(); save();
@@ -1719,7 +1906,7 @@ $('bSol').onclick = () => {
   if (!S.done[ex.id] && $('bSol').dataset.sure !== ex.id) { $('bSol').dataset.sure = ex.id; fb('info', 'Sûr ?', 'Voir la solution valide la mission pour débloquer la suite, mais sans XP et en remettant ta série à zéro. Clique encore sur « Voir la solution » pour confirmer.'); return; }
   $('bSol').dataset.sure = '';
   fb('info', 'Solution', '<pre>' + esc(ex.sol) + '</pre><div class="tip"><b>Le conseil de Roux :</b> ' + esc(ex.n) + '</div><div class="kbd">Astuce : retape-la toi-même pour l\'ancrer dans tes doigts.</div>');
-  if (!S.done[ex.id]) { S.done[ex.id] = {xp: 0, q: ex.sol, at: Date.now(), sol: 1}; S.streak = 0; renderHeader(); renderMap(); openChipsRefresh(); awardBadges(); save(); }
+  if (!S.done[ex.id]) { S.done[ex.id] = {xp: 0, q: ex.sol, at: Date.now(), sol: 1}; S.streak = 0; renderHeader(); renderMap(); openChipsRefresh(); awardBadges(); save(); setTimeout(checkActs, 300); }
 };
 $('ed').addEventListener('keydown', e => {
   if (!$('ed').parentNode.querySelector('.ac').hidden && !(e.key === 'Enter' && (e.ctrlKey || e.metaKey))) return;
@@ -1974,7 +2161,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeIcon)
 new MutationObserver(themeIcon).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
 /* ---------- démarrage ---------- */
-function renderAll() { renderHeader(); renderMap(); renderBadges(); renderShop(); renderCaps(); }
+function renderAll() { renderHeader(); renderMap(); renderBadges(); renderShop(); renderCaps(); renderCarnet(); }
 renderAll();
 $('rTalk').textContent = pick(JOKES);
 if (typeof initSqlJs !== 'function') { $('boot').textContent = 'Le moteur SQL n\'a pas pu se charger. Recharge la page.'; }

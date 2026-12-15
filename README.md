@@ -5,7 +5,7 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 **Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
 
 - 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
-- Une histoire, des gardiens à battre et des objets qui rendent Roux plus fort
+- Une histoire en 5 actes, illustrée, avec des gardiens à convaincre et des objets qui rendent Roux plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
 - Interface large pour ordinateur, thème clair ou sombre
 
@@ -13,6 +13,7 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 
 - [Installer l'application](#installer-lapplication)
 - [Comment jouer](#comment-jouer)
+- [L'histoire](#lhistoire)
 - [La carte de Datalune](#la-carte-de-datalune)
 - [Les objets et les statistiques](#les-objets-et-les-statistiques)
 - [Les autres onglets](#les-autres-onglets)
@@ -64,25 +65,41 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 - **Série 🔥** : nombre de missions réussies du premier coup d'affilée. Elle donne +5 XP par réussite du premier coup, plus un bonus qui grandit avec la série.
 - **Puissance ✦** : la force de Roux, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Roux brille.
 
+## L'histoire
+
+Au-dessus de Datalune, une Lune veille sur la **Trame**, le grand réseau qui garde la mémoire des échanges de tous les habitants. Des registres se mettent à mentir, des livraisons disparaissent : Roux part enquêter avec une vieille boussole trouvée au grenier, son foulard vert et sa sacoche. L'aventure suit 5 actes :
+
+| Acte | Titre | Régions |
+|---|---|---|
+| I | Les Premières Traces | Champs SÉLECTs, Bois d'OÙ ?, Colline Tri-Couleur, Atelier des Potions, Moulin Agrégé |
+| II | La Forêt des Liens oubliés | Bazar des Belles Chaînes, Pont des JOINtures, Horloge du Temps Libre |
+| III | Les Archives de Pierre | Grotte aux Sous-Entendus, Bibliothèque des Nuages, Observatoire Fenêtre sur Cour, Tour Rapporteuse |
+| IV | Le Cœur de la Trame | Jardin d'INSERTitude, Forge de l'Index Pointé |
+| V | La Dernière Lumière | Palais du Tableau de Bord (défi final face à Noctis) |
+
+- Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie, Boris, Plume, Noctis…).
+- Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
+- L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
+
 ## La carte de Datalune
 
 Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées.
 
 À partir de la 3e région, certaines missions reprennent discrètement des mots appris plus tôt (un CASE ou un TOP au milieu des CTE, par exemple), pour ne rien oublier en chemin. Elles ne bloquent pas l'ouverture des régions suivantes.
 
-Le **défi final** du Palais du Tableau de Bord se joue en 3 phases, comme un vrai mandat d'analyste. Chaque phase gagnée retire une barre de vie au Pirate Doublon :
-1. **Préparer le butin** : une variable `@annee` et une table temporaire `#ventes` (`SELECT … INTO`) ;
-2. **Analyser la carte** : CTE, `LAG`, `CASE`, `ISNULL` et `RANK` sur `#ventes` ;
-3. **Le trésor du Pirate** : `TOP 3`, `AVG` par commande, `LEFT JOIN` vers les retours et `STRING_AGG`.
+Le **défi final** du Palais du Tableau de Bord se joue en 3 phases, comme un vrai mandat d'analyste. Le gardien du sommet, c'est Noctis, l'ancien gardien qui a déchiré la Trame. Chaque phase gagnée l'apaise un peu :
+1. **Rassembler les preuves** : une variable `@annee` et une table temporaire `#ventes` (`SELECT … INTO`) ;
+2. **Lire les tendances** : CTE, `LAG`, `CASE`, `ISNULL` et `RANK` sur `#ventes` ;
+3. **La Trame partagée** : `TOP 3`, `AVG` par commande, `LEFT JOIN` vers les retours et `STRING_AGG`.
 
-Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Le Pirate ne tombe que si les 3 phases, ensemble, les utilisent toutes. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
+Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Noctis ne se laisse convaincre que si les 3 phases, ensemble, les utilisent toutes. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
 
 | # | Région | Compétence SQL | Gardien | Missions | Débloquée après | Récompense du défi |
 |---|---|---|---|---|---|---|
 | 1 | 🌸 Les Champs SÉLECTs | SELECT de base : Lire une table, choisir ses colonnes, renommer. | 🐰 Lapin Pompon | 4 | Départ | 🎀 Bandeau Pom-Pom-SELECT |
-| 2 | 🍄 Le Bois d'OÙ ? | Filtrer avec WHERE : AND, OR, IN, BETWEEN, LIKE, IS NULL. | 🦉 Hibou Ouhou | 6 | Les Champs SÉLECTs | 🐣 Poussin Clé Primaire |
+| 2 | 🍄 Le Bois d'OÙ ? | Filtrer avec WHERE : AND, OR, IN, BETWEEN, LIKE, IS NULL. | 🦝 Raton Où-Où | 6 | Les Champs SÉLECTs | 🐣 Poussin Clé Primaire |
 | 3 | 🌈 La Colline Tri-Couleur | Trier et paginer : ORDER BY, TOP, OFFSET… FETCH. | 🐧 Pingouin Rangé | 5 | Le Bois d'OÙ ? | 🎀 Nœud Papillon ASC-endant |
-| 4 | ⚗️ L'Atelier des Potions Fonctionnelles | Fonctions et CASE : Texte, dates, ISNULL, CASE, IIF. | 🦫 Mage Castor | 7 | Le Bois d'OÙ ? | 👓 Lunettes Où-Est-WHERE |
+| 4 | ⚗️ L'Atelier des Potions Fonctionnelles | Fonctions et CASE : Texte, dates, ISNULL, CASE, IIF. | 🦎 Mage Salamandre | 7 | Le Bois d'OÙ ? | 👓 Lunettes Où-Est-WHERE |
 | 5 | 🌾 Le Moulin Agrégé | Agrégats : COUNT, SUM, AVG, GROUP BY, HAVING. | 🐹 Professeure Hamster | 8 | La Colline Tri-Couleur, L'Atelier des Potions Fonctionnelles | 🧣 Foulard COUNT-re le Froid |
 | 6 | 🧵 Le Bazar des Belles Chaînes | Texte et nettoyage : TRIM, CHARINDEX, SUBSTRING, REPLACE, STRING_AGG. | 🐛 Chenille Trim-Trim | 9 | Le Moulin Agrégé | 🌼 Couronne de Fleurs TRIM-ées |
 | 7 | 🌉 Le Pont des JOINtures | Jointures : INNER, LEFT, auto-jointure. | 🐸 Les Grenouilles Jumelles | 8 | Le Moulin Agrégé | 🦸 Cape de Super-JOIN |
@@ -93,7 +110,7 @@ Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Le Pi
 | 12 | 🔭 L'Observatoire Fenêtre sur Cour | Fonctions de fenêtrage : ROW_NUMBER, RANK, SUM OVER, LAG. | 🦉 Chouette Partition | 7 | La Bibliothèque des Nuages | 🧚 Ailes de Fée-nêtre |
 | 13 | 📊 La Tour Rapporteuse | Rapports d'analyse : Pivots, % du total, croissance, cohortes, quartiles. | 🐦 Pie Rapporteuse | 10 | L'Observatoire Fenêtre sur Cour | 🐉 Mini-Dragon Rapporteur |
 | 14 | ⚒️ La Forge de l'Index Pointé | Index et performance : CREATE INDEX, requêtes SARGables. | 🐻 Ours Index | 3 | L'Observatoire Fenêtre sur Cour, Le Jardin d'INSERTitude | 🔔 Grelot Index-pensable |
-| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 18 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
+| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🐈‍⬛ Noctis | 18 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne de la Lune |
 
 ## Les objets et les statistiques
 
@@ -113,8 +130,8 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 | Tête | 🌼 Couronne de Fleurs TRIM-ées | +15 % noix | Défi de Chenille Trim-Trim|
 | Tête | 🌙 Bonnet de Nuit ROLLBACK | Courage +1 | Boutique, 110 noix|
 | Tête | 🧙 Chapeau WITH-ch | +15 % XP, Flair +1 | Défi de Mouton Cumulus|
-| Tête | 👑 Couronne du Roi des Doublons | +20 % XP, +20 % noix | Défi de Pirate Doublon|
-| Yeux | 👓 Lunettes Où-Est-WHERE | Flair +1 | Défi de Mage Castor|
+| Tête | 👑 Couronne de la Lune | +20 % XP, +20 % noix | Défi de Noctis|
+| Yeux | 👓 Lunettes Où-Est-WHERE | Flair +1 | Défi de Mage Salamandre|
 | Yeux | 💗 Lunettes Cœur-rélées | Flair +1, +10 % noix | Boutique, 150 noix|
 | Yeux | 🧐 Monocle Sous-Entendu | Flair +2 | Défi de Chauve-souris Écho|
 | Cou | 🧣 Foulard COUNT-re le Froid | Courage +1 | Défi de Professeure Hamster|
@@ -124,7 +141,7 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 | Dos | 🎒 Sac à DATEs | +10 % noix, +5 % XP | Défi de Tortue Datelente|
 | Dos | 🦸 Cape de Super-JOIN | Courage +1, +10 % XP | Défi de Les Grenouilles Jumelles|
 | Dos | 🧚 Ailes de Fée-nêtre | +15 % XP, +15 % noix | Défi de Chouette Partition|
-| Compagnon | 🐣 Poussin Clé Primaire | +10 % noix | Défi de Hibou Ouhou|
+| Compagnon | 🐣 Poussin Clé Primaire | +10 % noix | Défi de Raton Où-Où|
 | Compagnon | ⭐ Petite Étoile TOP 1 | +10 % XP | Boutique, 140 noix|
 | Compagnon | 🐇 Lapin INSERT-ain | Flair +1, Courage +1 | Défi de Taupe Jardinière|
 | Compagnon | 🐉 Mini-Dragon Rapporteur | +10 % XP, Courage +1 | Défi de Pie Rapporteuse|
@@ -186,6 +203,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `sw.js` | Le service worker qui garde une copie des fichiers pour jouer hors ligne |
 | `manifest.webmanifest` | Le nom, les couleurs et les icônes de l'application installée |
 | `icon-192.png`, `icon-512.png` | Les icônes |
+| `img/` | Les 12 illustrations des scènes de l'histoire (format WebP) |
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
