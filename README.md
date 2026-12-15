@@ -195,7 +195,13 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 ## Ma progression
 
 - Elle est gardée dans le navigateur de l'appareil (stockage local) et n'est envoyée nulle part.
-- Elle disparaît si on efface les données du site dans le navigateur. Pour la garder en lieu sûr ou la déplacer : onglet **Trophées**, **Copier mon code de progression** (un code qui commence par `RENARDK1:`), puis **Importer ce code** sur l'autre appareil.
+- Elle disparaît si on efface les données du site dans le navigateur. Le jeu utilise donc la même sauvegarde que les apps Quotidien (le module `commun/sauvegarde.js` du dépôt quotidien), en bas de la page :
+  - **À l'ordinateur** (Chrome, Edge) : **Lier un dossier de sauvegarde**. C'est le même dossier que Quotidien : s'il est déjà lié, le jeu l'utilise tout seul et y écrit `quotidien-renard-sql-kawaii.json` à l'ouverture et en quittant.
+  - **Au cell** : **Sauvegarder vers…** ouvre le partage (Drive, Fichiers).
+  - **Exporter mes données** / **Importer** : un fichier JSON, pour changer d'appareil.
+  - Un rappel apparaît après 7 jours sans sauvegarde.
+- Le code de progression (onglet **Trophées**, un code qui commence par `RENARDK1:`) reste disponible en dépannage. C'est aussi le seul moyen de passer de la version Claude du jeu à l'application.
+- Si le dépôt quotidien change de nom ou d'adresse, le bas de page de sauvegarde disparaît du jeu, mais le jeu continue de fonctionner.
 - Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en noix.
 - **Recommencer à zéro** (onglet Trophées) efface tout, après confirmation.
 
