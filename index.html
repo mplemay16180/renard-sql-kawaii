@@ -263,6 +263,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 /* fenêtre d'histoire */
 .modal{position:fixed;inset:0;background:rgba(30,20,40,.5);display:grid;place-items:center;z-index:20;padding:16px;backdrop-filter:blur(2px)}
 .modal[hidden]{display:none}
+.ph3{margin-top:24px;font-size:20px}#saveFile .q-sauvegarde{padding:6px 0 4px;justify-content:flex-start;opacity:1;font-size:15px}#saveFile .q-sauvegarde span{text-align:left}
 .modal .mbox{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 @media(max-width:600px){.modal{padding:10px}.modal .mbox{max-height:calc(100dvh - 20px);padding:16px 16px;border-radius:24px}.mbox .scene{max-height:28vh}.mbox h2{font-size:22px}.mbox p{font-size:16px;margin:8px 0 12px}}
 .mbox{max-width:520px;width:100%;background:var(--panel);border-radius:30px;padding:24px 26px;text-align:center;box-shadow:0 10px 0 var(--line2);border:3px solid var(--pinkbg);animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
@@ -365,6 +366,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
    <button class="tab" role="tab" aria-selected="false" data-p="p-schema">📚 Schéma</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-cheat">📝 Aide-mémoire</button>
    <button class="tab" role="tab" aria-selected="false" data-p="p-badges">🏆 Trophées</button>
+   <button class="tab" role="tab" aria-selected="false" data-p="p-partie">💾 Sauvegarder / charger</button>
   </div>
 
   <div class="pane" id="p-mission" role="tabpanel">
@@ -468,11 +470,19 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <div class="grid" id="badges" style="margin-top:14px"></div>
    <h3 style="margin-top:26px;font-size:20px">Ta progression</h3>
    <p id="summary"></p>
-   <h3 style="margin-top:26px;font-size:20px">Transférer ma progression</h3>
-   <p>Copie ton code ici et colle-le sur un autre appareil. Tu peux aussi coller le code de l'ancien Renard SQL (il commence par RENARD1:) pour récupérer tes missions déjà réussies.</p>
+  </div>
+  <div class="pane" id="p-partie" role="tabpanel" hidden>
+   <h2>Ma partie</h2>
+   <p class="kbd" id="partieEtat"></p>
+   <h3 class="ph3">💾 Sauvegarder la partie</h3>
+   <div id="saveFile"><p>Dans cette version, ta partie se garde toute seule (voir ci-dessus). Pour la copier ailleurs, utilise ton code de progression.</p></div>
    <div class="row"><button class="btn alt" id="bExport">Copier mon code de progression</button></div>
+   <h3 class="ph3">📂 Charger une partie</h3>
+   <p id="loadFileTip" hidden>Avec un fichier : bouton <b>Importer</b> ci-dessus. Avec un code : colle-le ici. Le code de l'ancien Renard SQL (RENARD1:) fonctionne aussi.</p>
+   <p id="loadCodeTip">Colle un code de progression (RENARDK1:), ou celui de l'ancien Renard SQL (RENARD1:) pour récupérer tes missions déjà réussies.</p>
    <textarea id="xCode" class="ed" style="min-height:90px;margin-top:10px" spellcheck="false" placeholder="Colle ici un code de progression pour l'importer"></textarea>
-   <div class="row"><button class="btn ghost" id="bImport">Importer ce code</button><span id="xMsg" class="kbd"></span></div>
+   <div class="row"><button class="btn ghost" id="bImport">Charger ce code</button><span id="xMsg" class="kbd"></span></div>
+   <h3 class="ph3">🔄 Nouvelle partie</h3>
    <div class="row"><button class="btn ghost" id="bReset">Recommencer à zéro</button><span id="resetAsk"></span></div>
   </div>
  </section>
@@ -1463,7 +1473,7 @@ try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v ==
 const tries = {}, hinted = {}, shield = {};
 let remote = null, saving = false, again = false, saveT = 0;
 
-function setSave(t) { $('save').textContent = 'Sauvegarde : ' + t; }
+function setSave(t) { $('save').textContent = 'Sauvegarde : ' + t; $('partieEtat').textContent = 'Ta partie est gardée ' + t + '.'; }
 function save() {
   S.upd = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
@@ -2375,4 +2385,5 @@ else initSqlJs({locateFile: f => f}).then(SQL => {
 }
 </script><script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
 <style>body .q-sauvegarde{color:var(--ink);opacity:.85;padding-bottom:40px}body .q-sauvegarde button{background:var(--panel)}</style>
-<script src="/quotidien/commun/sauvegarde.js" data-app="renard-sql-kawaii" data-cles="renard-sql-kawaii-v1"></script></body></html>
+<script src="/quotidien/commun/sauvegarde.js" data-app="renard-sql-kawaii" data-cles="renard-sql-kawaii-v1"></script>
+<script>(function(){var f=document.querySelector(".q-sauvegarde"),z=document.getElementById("saveFile");if(f&&z){z.innerHTML="";z.appendChild(f);document.getElementById("loadFileTip").hidden=false;document.getElementById("loadCodeTip").hidden=true;}})();</script></body></html>
