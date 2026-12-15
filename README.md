@@ -40,7 +40,7 @@ Chaque mission est une demande courte d'un personnage, par exemple « Le prénom
 
 | Mode | Principe | XP |
 |---|---|---|
-| 🔀 Réordonner | Les morceaux (un mot ou un signe chacun, ponctuation comprise) sont mélangés dans la requête : on les glisse entre les autres pour les remettre en ordre, à la souris ou au doigt. On peut aussi toucher un morceau, puis celui devant lequel le placer. Les très longues requêtes sont coupées en 32 morceaux au plus. | 80 % |
+| 🔀 Réordonner | Les morceaux (un mot ou un signe chacun) sont mélangés dans la requête : on les glisse entre les autres pour les remettre en ordre, à la souris ou au doigt. On peut aussi toucher un morceau, puis celui devant lequel le placer. La ponctuation `,` `(` `)` n'est pas fournie : on l'ajoute avec le petit clavier (bloc vert menthe, ✕ pour l'enlever). Les très longues requêtes sont coupées en 32 morceaux au plus. | 80 % |
 | ⌨️ Écriture libre | On écrit toute la requête, avec l'autocomplétion et des blocs à cliquer | 100 % |
 
 La zone de la requête est au-dessus du tableau de résultats. Quand on essaie ou valide une requête qui renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.

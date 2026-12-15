@@ -173,7 +173,8 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .oans{position:relative;min-height:96px;background:var(--code);border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .oans .tile{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.oans .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.sel{outline:3px solid var(--sun);outline-offset:1px}
 .ocaret{position:absolute;width:4px;border-radius:4px;background:var(--pink);pointer-events:none;box-shadow:0 0 8px var(--pink)}
-.obank{display:flex;justify-content:flex-end;margin-top:8px}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
+.obank{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
+.tile.pt,.oans .tile.pt{background:var(--mintbg);color:var(--mint2);box-shadow:0 0 0 2px var(--mint) inset}.oans .tile.pt{padding-right:6px}.tile .px{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;font-size:11px;line-height:18px;background:var(--mint);color:#1d3b32;cursor:pointer;vertical-align:middle}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -964,7 +965,7 @@ function puzzle(ex, ok) {
 const BREAK = /^(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|JOIN|LEFT JOIN|INNER JOIN|CROSS JOIN|LEFT OUTER JOIN|ON|AND|OR|UNION ALL|WITH|SET|VALUES|OVER|WHEN|ELSE|END|THEN|CASE|LIMIT|OFFSET|FETCH NEXT|BEGIN TRAN|COMMIT|UPDATE|DELETE FROM|INSERT INTO)$/i;
 // Morceaux du mode Reordonner : un mot ou un signe par morceau (ponctuation separee).
 // Les longues requetes sont regroupees en morceaux plus gros, sans depasser MAX_TILES.
-const MAX_TILES = 32, PUNCT = /^[(),;]$/;
+const MAX_TILES = 32, PUNCT = /^[(),;]$/, OWN_P = /^[(),]$/;
 function tiles(ex) {
   let toks = sqlTokens(ex.sol);
   if (toks[toks.length - 1] === ';') toks = toks.slice(0, -1);
@@ -998,9 +999,11 @@ function tiles(ex) {
   }
   parts = parts.map(joinToks);
   const r = rng(ex.id + 'o');
-  let bank = shuffle(parts.map((t, i) => ({t, i})), r);
-  for (let k = 0; k < 5 && parts.length > 2 && bank.every((b, j) => b.t === parts[j]); k++) bank = shuffle(bank, r);
-  return {sol: parts, bank};
+  // la ponctuation seule (, ( )) ne fait pas partie des morceaux : on l'ajoute avec le petit clavier
+  let bank = shuffle(parts.map((t, i) => ({t, i})).filter(x => !OWN_P.test(x.t)), r);
+  const plain = parts.filter(t => !OWN_P.test(t));
+  for (let k = 0; k < 5 && plain.length > 2 && bank.every((b, j) => b.t === plain[j]); k++) bank = shuffle(bank, r);
+  return {sol: parts, bank, np: parts.length - plain.length};
 }
 
 /* ---------- Exécution et comparaison ---------- */
@@ -1796,7 +1799,7 @@ function validate() {
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
 const MULT = {ordre: .8, libre: 1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
-const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux pour remettre la requête dans l\'ordre, ou touche un morceau puis celui devant lequel le placer. Rapporte 80 % des XP.', libre: 'Écris toute la requête, avec l\'autocomplétion. Rapporte 100 % des XP. Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
+const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux pour remettre la requête dans l\'ordre, ou touche un morceau puis celui devant lequel le placer. La ponctuation s\'ajoute avec le petit clavier (✕ pour l\'enlever). Rapporte 80 % des XP.', libre: 'Écris toute la requête, avec l\'autocomplétion. Rapporte 100 % des XP. Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
 /* ---------- sac et boutique ---------- */
@@ -2009,8 +2012,8 @@ $('opts').addEventListener('click', e => {
 // Mode Reordonner : les morceaux sont deja dans la requete, melanges ; on les glisse (ou touche) pour les ranger
 const orderText = () => CORE.joinToks(OR.ord.map(k => OR.bank[k].t));
 function drawOrder() {
-  $('oAns').innerHTML = OR.ord.map((k, j) => `<button type="button" class="tile${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="Morceau ${j + 1} : ${esc(OR.bank[k].t)}">${esc(OR.bank[k].t)}</button>`).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
-  $('oBank').innerHTML = '<button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>';
+  $('oAns').innerHTML = OR.ord.map((k, j) => { const pt = OR.bank[k].p; return `<button type="button" class="tile${pt ? ' pt' : ''}${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="${pt ? 'Ponctuation' : 'Morceau'} ${j + 1} : ${esc(OR.bank[k].t)}">${esc(OR.bank[k].t)}${pt ? '<span class="px" data-del="' + j + '" aria-label="Supprimer">✕</span>' : ''}</button>`; }).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
+  $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div><button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>';
   finRefresh();
 }
 function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); const m = OR.bank[k].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
@@ -2031,7 +2034,9 @@ function showCaret(to) {
   const r = (els[to] || els[els.length - 1]).getBoundingClientRect(), left = els[to] ? r.left - 5 : r.right + 2;
   c.style.left = (left - box.left) + 'px'; c.style.top = (r.top - box.top) + 'px'; c.style.height = r.height + 'px'; c.hidden = false;
 }
+function punctDel(j) { OR.ord.splice(j, 1); OR.sel = -1; drawOrder(); }
 $('oAns').addEventListener('pointerdown', e => {
+  const x = e.target.closest('[data-del]'); if (x) { e.preventDefault(); punctDel(+x.dataset.del); return; }
   const b = e.target.closest('[data-p]'); if (!b || e.button > 0) return;
   DR = {j: +b.dataset.p, x: e.clientX, y: e.clientY, el: b, on: false, to: +b.dataset.p};
   b.setPointerCapture(e.pointerId);
@@ -2042,8 +2047,11 @@ $('oAns').addEventListener('pointermove', e => {
   DR.el.style.transform = `translate(${e.clientX - DR.x}px, ${e.clientY - DR.y}px)`;
   DR.to = dropIndex(e.clientX, e.clientY); showCaret(DR.to);
 });
+// au toucher, le « clic » qui suit peut tomber sur un autre bouton si la page a bouge : on l'ignore
+let tileUp = {t: 0, x: 0, y: 0};
+document.addEventListener('click', e => { if (Date.now() - tileUp.t < 600 && Math.hypot(e.clientX - tileUp.x, e.clientY - tileUp.y) < 12) { e.stopPropagation(); e.preventDefault(); } }, true);
 $('oAns').addEventListener('pointerup', e => {
-  if (!DR) return; const d = DR; DR = null;
+  if (!DR) return; const d = DR; DR = null; tileUp = {t: Date.now(), x: e.clientX, y: e.clientY};
   if (d.on) { orderMove(d.j, d.to); return; }
   // simple toucher : choisir un morceau, puis toucher celui devant lequel le mettre
   if (OR.sel < 0) { OR.sel = d.j; drawOrder(); const m = OR.bank[OR.ord[d.j]].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
@@ -2053,9 +2061,21 @@ $('oAns').addEventListener('pointerup', e => {
 $('oAns').addEventListener('pointercancel', () => { DR = null; drawOrder(); });
 $('oAns').addEventListener('click', e => { if (e.target === $('oAns') && OR.sel >= 0) orderMove(OR.sel, OR.ord.length - 1); });
 $('oAns').addEventListener('keydown', e => {
-  const b = e.target.closest('[data-p]'); if (!b || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  if ((e.key === 'Backspace' || e.key === 'Delete') && OR.bank[OR.ord[+b.dataset.p]].p) { e.preventDefault(); punctDel(+b.dataset.p); return; }
+  if (!/^Arrow(Left|Right)$/.test(e.key)) return;
   const j = +b.dataset.p, to = e.key === 'ArrowLeft' ? j - 1 : j + 1; if (to < 0 || to >= OR.ord.length) return;
   e.preventDefault(); orderMove(j, to); $('oAns').querySelector(`[data-p="${to}"]`).focus();
+});
+// petit clavier : ajoute un bloc de ponctuation apres le morceau choisi, sinon a la fin
+document.addEventListener('keydown', e => {
+  if (S.mode !== 'ordre' || !OR || OR.sel < 0 || !/^(Backspace|Delete)$/.test(e.key) || e.target.closest('textarea,input')) return;
+  if (OR.bank[OR.ord[OR.sel]].p) { e.preventDefault(); punctDel(OR.sel); }
+});
+$('oBank').addEventListener('click', e => {
+  const k = e.target.closest('[data-k]'); if (!k) return;
+  OR.bank.push({t: k.dataset.k, p: 1}); const at = OR.sel >= 0 ? OR.sel + 1 : OR.ord.length;
+  OR.ord.splice(at, 0, OR.bank.length - 1); OR.sel = -1; drawOrder();
 });
 $('oBank').addEventListener('click', e => { if (e.target.id !== 'oShuf') return; for (let i = OR.ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [OR.ord[i], OR.ord[j]] = [OR.ord[j], OR.ord[i]]; } OR.sel = -1; drawOrder(); });
 function getQuery() {
