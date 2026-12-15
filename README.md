@@ -4,7 +4,7 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 
 **Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
 
-- 108 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
+- 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
 - Une histoire, des gardiens à battre et des objets qui rendent Roux plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
 - Interface large pour ordinateur, thème clair ou sombre
@@ -68,7 +68,14 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 
 Chaque région correspond à une compétence SQL. Une région s'ouvre quand celles dont elle dépend sont terminées.
 
-À partir de la 3e région, certaines missions reprennent discrètement des mots appris plus tôt (un CASE ou un TOP au milieu des CTE, par exemple), pour ne rien oublier en chemin. Elles ne bloquent pas l'ouverture des régions suivantes. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
+À partir de la 3e région, certaines missions reprennent discrètement des mots appris plus tôt (un CASE ou un TOP au milieu des CTE, par exemple), pour ne rien oublier en chemin. Elles ne bloquent pas l'ouverture des régions suivantes.
+
+Le **défi final** du Palais du Tableau de Bord se joue en 3 phases, comme un vrai mandat d'analyste. Chaque phase gagnée retire une barre de vie au Pirate Doublon :
+1. **Préparer le butin** : une variable `@annee` et une table temporaire `#ventes` (`SELECT … INTO`) ;
+2. **Analyser la carte** : CTE, `LAG`, `CASE`, `ISNULL` et `RANK` sur `#ventes` ;
+3. **Le trésor du Pirate** : `TOP 3`, `AVG` par commande, `LEFT JOIN` vers les retours et `STRING_AGG`.
+
+Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Le Pirate ne tombe que si les 3 phases, ensemble, les utilisent toutes. Sa dernière mission est le **défi du gardien** 👑 : il rapporte deux fois plus de noix et un objet rare.
 
 | # | Région | Compétence SQL | Gardien | Missions | Débloquée après | Récompense du défi |
 |---|---|---|---|---|---|---|
@@ -86,7 +93,7 @@ Chaque région correspond à une compétence SQL. Une région s'ouvre quand cell
 | 12 | 🔭 L'Observatoire Fenêtre sur Cour | Fonctions de fenêtrage : ROW_NUMBER, RANK, SUM OVER, LAG. | 🦉 Chouette Partition | 7 | La Bibliothèque des Nuages | 🧚 Ailes de Fée-nêtre |
 | 13 | 📊 La Tour Rapporteuse | Rapports d'analyse : Pivots, % du total, croissance, cohortes, quartiles. | 🐦 Pie Rapporteuse | 10 | L'Observatoire Fenêtre sur Cour | 🐉 Mini-Dragon Rapporteur |
 | 14 | ⚒️ La Forge de l'Index Pointé | Index et performance : CREATE INDEX, requêtes SARGables. | 🐻 Ours Index | 3 | L'Observatoire Fenêtre sur Cour, Le Jardin d'INSERTitude | 🔔 Grelot Index-pensable |
-| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 15 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
+| 15 | 🏰 Le Palais du Tableau de Bord | Analyses avancées : Objectifs, Pareto, année sur année, médiane, cohortes, #tables. | 🏴‍☠️ Pirate Doublon | 18 | La Tour Rapporteuse, Le Bazar des Belles Chaînes, L'Horloge du Temps Libre | 👑 Couronne du Roi des Doublons |
 
 ## Les objets et les statistiques
 
@@ -182,7 +189,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
-Les solutions des 108 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
+Les solutions des 111 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
 
 ## Mettre le jeu à jour
 

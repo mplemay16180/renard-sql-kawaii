@@ -283,6 +283,11 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .cap.oubli{border-color:var(--sun);box-shadow:0 0 0 3px var(--sunbg),0 0 14px var(--sun);animation:capglow 1.8s ease-in-out infinite alternate}
 @keyframes capglow{to{box-shadow:0 0 0 3px var(--sunbg),0 0 3px var(--sun)}}
 @media (prefers-reduced-motion:reduce){.cap.oubli{animation:none}}
+.fincaps{margin:10px 0 0;padding:10px 14px;border-radius:18px;border:2px dashed var(--peach);background:var(--panel)}
+.fincaps b{font-family:Fredoka;font-weight:600}.fincaps small{display:block;color:var(--mute);font-size:12px;margin:2px 0 6px}
+.fincaps div{display:flex;flex-wrap:wrap;gap:5px}
+.fc{font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:10px;background:var(--line);color:var(--mute)}
+.fc.on{background:var(--sunbg);color:var(--ink);box-shadow:0 0 0 2px var(--sun)}
 </style>
 </head>
 <body>
@@ -341,6 +346,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div></div>
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
+    <div class="fincaps" id="finCaps" hidden></div>
     <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span></div></div>
     <div class="cols" id="cols"></div>
     <div class="newwords" id="newWords" hidden></div>
@@ -695,6 +701,31 @@ const REV = [
 ];
 REV.forEach(m => { const i = EX.findIndex(e => e.id === m.after); EX.splice(i + 1, 0, Object.assign(m, {r: 1})); delete m.after; });
 const BULLES = {"select-1": "Bienvenue ! Montre-moi tout l'inventaire : la table produits au complet.", "select-2": "Le comptable veut juste le nom et le prix de chaque produit.", "select-3": "Les RH veulent le salaire mensuel (salaire ÷ 12) de chaque employé.", "select-4": "Combien de rayons ? Liste chaque catégorie une seule fois.", "where-1": "Un client chic veut les produits à plus de 10 $.", "where-2": "Le prénom et le salaire des gens des Ventes qui gagnent au moins 60 000 $.", "where-3": "Tournée de livraison : les clients de Montréal et de Québec.", "where-4": "Bilan annuel : toutes les commandes passées en 2025.", "where-5": "Temps des sucres ! Trouve les produits dont le nom contient « érable ».", "where-6": "Démasque le client qui n'a pas de ville !", "tri-1": "Vitrine : tous les produits, du plus cher au moins cher.", "tri-2": "Organigramme : les employés par département (A à Z), puis du plus gros salaire au plus petit.", "tri-3": "Le podium : le nom et le prix des 3 produits les plus chers.", "tri-4": "Page 2 du catalogue : les produits triés par nom, du 6e au 10e.", "fn-1": "Cartes de visite : le prénom et le nom collés, séparés d'une espace.", "fn-2": "Étiquettes : chaque nom de produit en majuscules, avec sa longueur.", "fn-3": "Pas de « NULL » sur les factures : écris 'Inconnue' quand la ville manque.", "fn-4": "Alerte stock : 'Rupture' à 0, 'Faible' sous 40, sinon 'OK'.", "fn-5": "Fête des anciens : l'année d'embauche de chaque employé.", "fn-6": "L'ancienneté de chacun, en années, au 31 décembre 2026.", "agg-1": "Combien de produits avons-nous en tout ?", "agg-2": "Le prix moyen, le plus bas et le plus haut, sur une seule ligne.", "agg-3": "Combien de produits dans chaque catégorie ?", "agg-4": "La masse salariale de chaque département, du plus coûteux au moins coûteux.", "agg-5": "Seulement les catégories qui ont plus de 2 produits.", "agg-6": "Le nombre de commandes par année.", "join-1": "Mets un nom de client sur chaque commande.", "join-2": "Chaque ligne de commande avec le nom du produit et son montant (quantité × prix unitaire).", "join-3": "Tous les clients et leur nombre de commandes, même zéro !", "join-4": "Quel produit ne s'est jamais vendu ?", "join-5": "Chaque employé avec le prénom de son patron (la directrice n'en a pas).", "join-6": "Le grand classement : le total acheté par client, sans les commandes annulées, du plus gros au plus petit.", "sub-1": "Le nom et le prix des produits plus chers que le prix moyen.", "sub-2": "Les clients qui ont passé au moins une commande.", "sub-3": "Les clients dormants, qui n'ont jamais commandé.", "sub-4": "Les commandes de plus de 150 $ au total.", "sub-5": "Qui gagne plus que la moyenne de son propre département ?", "cte-1": "Les ventes totales par produit, mais seulement celles au-dessus de 300 $.", "cte-2": "Les clients qui achètent plus que la moyenne des clients, du plus gros au plus petit.", "cte-3": "L'organigramme de haut en bas : chaque employé et son niveau (Roxane = 0).", "cte-4": "Les 12 mois de 2025 et leur nombre de commandes, même les mois vides.", "win-1": "Numérote les produits du plus cher (1) au moins cher.", "win-2": "Le rang de chaque salaire à l'intérieur de son département.", "win-3": "Le cumul des ventes de 2025, commande après commande (sans les annulées).", "win-4": "Pour chaque commande, la date de la commande précédente du même client.", "win-5": "Le produit le plus cher de chaque catégorie.", "rapport-1": "Tableau croisé : par année, les commandes livrées, en attente et annulées.", "rapport-2": "Quelle part des ventes (%) fait chaque catégorie ? Arrondis à 1 décimale.", "rapport-3": "2025 mois par mois : les ventes, celles du mois d'avant et la variation.", "rapport-4": "Lisse la courbe : la moyenne de chaque commande de 2025 avec ses 2 précédentes.", "rapport-5": "Pour chaque client : sa première commande, son nombre de commandes et le délai en jours depuis son inscription.", "rapport-6": "Classe les clients en 4 groupes, des meilleurs acheteurs aux plus petits.", "rapport-7": "Bilan des vendeurs : commandes, ventes et panier moyen (sans les annulées).", "rapport-8": "Tableau de bord annuel : clients actifs, commandes, ventes et panier moyen (sans les annulées).", "dml-1": "Arrivage ! Ajoute le produit 13 : « Caramel à l'érable », catégorie Érable, 8.99 $, 25 en stock.", "dml-2": "Les tisanes augmentent de 10 % !", "dml-3": "Grand ménage : supprime les commandes annulées et leurs lignes.", "dml-4": "Transfert tout-ou-rien : 20 unités de stock du produit 1 vers le produit 2.", "perf-1": "Accélère les recherches par client : un index IX_commandes_client sur client_id.", "perf-2": "Un index IX_commandes_statut_date sur statut, puis date_commande.", "perf-3": "L'index sur date_commande dort ! Trouve les commandes de 2025 sans fonction sur la date."};
+// Boss final en 3 phases (avance-13 = phase 3). L'ancien defi final devient une mission normale (avance-tb).
+const FIN_PREP = "DECLARE @annee INT = 2025; SELECT c.id AS commande_id, c.client_id, p.categorie, YEAR(c.date_commande) AS annee, l.quantite * l.prix_unitaire AS montant INTO #ventes FROM commandes c JOIN lignes_commande l ON l.commande_id = c.id JOIN produits p ON p.id = l.produit_id WHERE c.date_commande >= DATEFROMPARTS(@annee - 1, 1, 1) AND c.date_commande < DATEFROMPARTS(@annee + 1, 1, 1) AND c.statut IN ('Livrée', 'Expédiée');";
+(() => {
+  const old = EX.find(e => e.id === 'avance-13'), i = EX.indexOf(old);
+  const tb = Object.assign({}, old, {id: 'avance-tb', t: 'Le tableau de bord trimestriel', b: "Par trimestre de 2025 : les ventes, les clients actifs, le taux de retour et la croissance vs le trimestre d'avant (sans les annulées)."});
+  const p1 = {id: 'avance-p1', s: 'avance', ph: 1, xp: 60, o: 1, t: 'Défi final 1/3 : Préparer le butin',
+    b: "Le Pirate a caché ses ventes : range celles de 2024 et 2025 (livrées ou expédiées) dans #ventes grâce à une variable @annee, puis montre les rayons à 100 $ et plus chaque année.",
+    a: "Déclare @annee = 2025 ; mets dans #ventes (SELECT … INTO) commande_id, client_id, categorie, annee et montant (quantite × prix_unitaire) des commandes livrées ou expédiées de @annee − 1 et @annee. Puis affiche annee, categorie et ventes (≥ 100), triés par année puis ventes décroissantes.",
+    sol: FIN_PREP + " SELECT annee, categorie, SUM(montant) AS ventes FROM #ventes GROUP BY annee, categorie HAVING SUM(montant) >= 100 ORDER BY annee, ventes DESC;",
+    h: "DECLARE @annee INT = 2025; puis SELECT … INTO #ventes FROM … WHERE date_commande >= DATEFROMPARTS(@annee - 1, 1, 1) AND … AND statut IN (…). Ensuite, un GROUP BY … HAVING sur #ventes.",
+    n: "SELECT … INTO #table crée la table temporaire d'un coup. Elle vit tant que ta session est ouverte : les deux prochaines phases vont s'en servir. Et borner la date avec >= et < garde la requête SARGable."};
+  const p2 = {id: 'avance-p2', s: 'avance', ph: 2, xp: 60, o: 1, setup: FIN_PREP, t: 'Défi final 2/3 : Analyser la carte',
+    b: "Avec #ventes : pour chaque rayon, les ventes de 2025, celles de l'année d'avant, 'En hausse' ou 'En baisse', et son rang.",
+    a: "À partir de #ventes : categorie, ventes (2025), ventes_prec (année précédente avec LAG, 0 si aucune), tendance ('En hausse' si ventes > ventes_prec, sinon 'En baisse') et rang (RANK par ventes décroissantes), triés par rang.",
+    sol: "WITH v AS (SELECT categorie, annee, SUM(montant) AS ventes FROM #ventes GROUP BY categorie, annee), c AS (SELECT categorie, annee, ventes, LAG(ventes) OVER (PARTITION BY categorie ORDER BY annee) AS ventes_prec FROM v) SELECT categorie, ventes, ISNULL(ventes_prec, 0) AS ventes_prec, CASE WHEN ventes > ISNULL(ventes_prec, 0) THEN 'En hausse' ELSE 'En baisse' END AS tendance, RANK() OVER (ORDER BY ventes DESC) AS rang FROM c WHERE annee = 2025 ORDER BY rang;",
+    h: "Une CTE pour les ventes par rayon et par année, une 2e avec LAG(ventes) OVER (PARTITION BY categorie ORDER BY annee), puis ISNULL, CASE et RANK() OVER (ORDER BY ventes DESC).",
+    n: "PARTITION BY dans LAG : chaque rayon a sa propre « année d'avant ». RANK laisse un trou après des ex æquo (1, 1, 3) ; DENSE_RANK n'en laisse pas."};
+  Object.assign(old, {ph: 3, xp: 80, o: 1, setup: FIN_PREP, t: 'Défi final 3/3 : Le trésor du Pirate',
+    b: "Coup final : les 3 meilleurs clients de 2025, avec leur total, leur panier moyen, leurs retours et la liste de leurs rayons !",
+    a: "Avec #ventes et @annee = 2025 : le TOP 3 des clients par total décroissant, avec nom, total, panier_moyen (moyenne par commande, 2 décimales), retours (nombre de retours sur leurs commandes de @annee, 0 si aucun) et rayons (catégories achetées, en ordre alphabétique, séparées par ', ').",
+    sol: "DECLARE @annee INT = 2025; WITH o AS (SELECT client_id, commande_id, SUM(montant) AS montant FROM #ventes WHERE annee = @annee GROUP BY client_id, commande_id), t AS (SELECT client_id, SUM(montant) AS total, ROUND(AVG(montant), 2) AS panier_moyen FROM o GROUP BY client_id), k AS (SELECT DISTINCT client_id, categorie FROM #ventes WHERE annee = @annee), ret AS (SELECT c.client_id, COUNT(*) AS nb FROM retours r JOIN commandes c ON c.id = r.commande_id WHERE YEAR(c.date_commande) = @annee GROUP BY c.client_id) SELECT TOP 3 cl.nom, t.total, t.panier_moyen, ISNULL(ret.nb, 0) AS retours, STRING_AGG(k.categorie, ', ') WITHIN GROUP (ORDER BY k.categorie) AS rayons FROM t JOIN clients cl ON cl.id = t.client_id JOIN k ON k.client_id = t.client_id LEFT JOIN ret ON ret.client_id = t.client_id GROUP BY cl.nom, t.total, t.panier_moyen, ret.nb ORDER BY t.total DESC;",
+    req: [], h: "Plusieurs CTE : le montant par commande, puis le total et la moyenne (AVG) par client, les rayons distincts, les retours. Ensuite TOP 3, STRING_AGG(…) WITHIN GROUP (ORDER BY …) et un LEFT JOIN pour les retours.",
+    n: "Tu viens d'écrire un vrai livrable d'analyste : préparer, analyser, présenter. Le panier moyen se calcule au niveau commande (pas ligne) : le piège de la granularité est déjoué. Datalune est libérée, bravo !"});
+  EX.splice(i, 0, tb, p1, p2);
+})();
 const UNORDER = ["rapport-2", "agg-6", "cte-3", "cte-4", "win-1", "win-2", "win-3", "win-4", "win-5", "rapport-1", "rapport-3", "rapport-4", "rapport-6", "rapport-7", "rapport-8"];
 EX.forEach(e => { e.b = e.b || BULLES[e.id] || e.a; if (UNORDER.includes(e.id)) e.o = 0; });
 
@@ -1291,14 +1322,20 @@ function openEx(id) {
   $('mTitle').textContent = ex.t;
   $('boss').hidden = !boss;
   if (boss) { $('bossE').textContent = R[3]; $('bossN').textContent = 'Défi du gardien : ' + R[2]; $('bossHp').style.width = S.done[ex.id] ? '0%' : '100%'; $('bossT').textContent = S.done[ex.id] ? 'Vaincu ! Il est devenu ton ami.' : 'Récompense : noix ×2 et ' + ITEM[R[5]].e + ' ' + ITEM[R[5]].n; }
-  $('sayAv').innerHTML = boss ? R[3] : '<svg viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
-  $('sayWho').textContent = boss ? R[2] : 'Roux';
+  if (ex.ph) { // defi final en 3 phases : une barre de vie par phase
+    const left = skillEx(ex.s).filter(e => e.ph && !S.done[e.id]).length;
+    $('boss').hidden = false; $('bossE').textContent = R[3]; $('bossN').textContent = 'Défi final : ' + R[2] + ' · phase ' + ex.ph + ' sur 3';
+    $('bossHp').style.width = Math.round(left / 3 * 100) + '%';
+    $('bossT').textContent = left ? 'Encore ' + left + ' phase' + (left > 1 ? 's' : '') + ' à gagner. Récompense finale : noix ×2 et ' + ITEM[R[5]].e + ' ' + ITEM[R[5]].n : 'Vaincu ! Il est devenu ton ami.';
+  }
+  $('sayAv').innerHTML = boss || ex.ph ? R[3] : '<svg viewBox="20 4 160 150" aria-hidden="true"><use href="#foxhead"/></svg>';
+  $('sayWho').textContent = boss || ex.ph ? R[2] : 'Roux';
   $('mStory').textContent = ex.b;
   if (!(ex.id in colsCache)) colsCache[ex.id] = CORE.expectedCols(mk, ex);
   const cols = colsCache[ex.id];
   $('cols').hidden = !cols; $('cols').innerHTML = cols ? '<span>Colonnes attendues</span>' + cols.map(c => '<code>' + esc(c) + '</code>').join('') : '';
   $('ed').value = S.drafts[ex.id] ?? (S.done[ex.id] && S.done[ex.id].q) ?? '';
-  PZ = null; OR = null; setMode(S.mode); $('gloss').hidden = true; newWords(ex);
+  PZ = null; OR = null; setMode(S.mode); $('gloss').hidden = true; newWords(ex); finRefresh();
   clearFb(); $('res').innerHTML = ''; foldQ(false); try { edA.reset(); } catch (e) {}
   $('bPrev').disabled = EX.indexOf(ex) === 0; $('bNext').disabled = EX.indexOf(ex) === EX.length - 1;
   renderMap(); save();
@@ -1308,6 +1345,20 @@ $('chips').addEventListener('click', e => { const b = e.target.closest('[data-ex
 $('bPrev').onclick = () => openEx(EX[EX.indexOf(curEx) - 1].id);
 $('bNext').onclick = () => openEx(EX[EX.indexOf(curEx) + 1].id);
 
+// Defi final : les capacites les plus utilisees du jeu, a placer dans l'ensemble des 3 phases
+const FIN_CAPS = ['DECLARE', 'INTO', 'SELECT', 'FROM', 'AS', 'JOIN', 'LEFT JOIN', 'WHERE', 'AND', 'IN', 'YEAR', 'GROUP BY', 'HAVING', 'ORDER BY', 'DESC', 'DISTINCT', 'COUNT', 'SUM', 'AVG', 'ROUND', 'ISNULL', 'CASE', 'WITH', 'OVER', 'LAG', 'RANK', 'TOP', 'STRING_AGG'];
+function finUsed(q) {
+  const used = new Set(termsOf(q || ''));
+  skillEx('avance').filter(e => e.ph && e !== curEx && S.done[e.id]).forEach(e => termsOf(S.done[e.id].q || e.sol).forEach(k => used.add(k)));
+  return used;
+}
+function finRefresh() {
+  const el = $('finCaps'); if (!curEx || !curEx.ph) { el.hidden = true; return; }
+  const used = finUsed(curText()), n = FIN_CAPS.filter(k => used.has(k)).length;
+  el.hidden = false;
+  el.innerHTML = `<b>Capacités du défi final : ${n} / ${FIN_CAPS.length}</b><small>Le Pirate tombe seulement si tes 3 phases, ensemble, utilisent toutes ces capacités.</small><div>` + FIN_CAPS.map(k => `<span class="fc${used.has(k) ? ' on' : ''}">${used.has(k) ? '✓ ' : ''}${esc(k)}</span>`).join('') + '</div>';
+}
+$('ed').addEventListener('input', () => { if (curEx && curEx.ph) finRefresh(); });
 function curText() {
   if (S.mode === 'ordre' && OR) return orderText();
   return $('ed').value.replace(/\s+/g, ' ').trim();
@@ -1349,6 +1400,10 @@ function validate() {
     fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Essaie le bouton Indice.</div>' : ''));
     mood('sad'); return;
   }
+  if (ex.ph === 3) {
+    const used = finUsed(q), miss = FIN_CAPS.filter(k => !used.has(k));
+    if (miss.length) { finRefresh(); fb('bad', 'Le Pirate résiste !', 'Ton résultat est juste, mais tes 3 phases n\'utilisent pas encore : <b>' + esc(miss.join(', ')) + '</b>. Glisse-les ici, ou refais une phase précédente pour les y mettre.'); mood('sad'); return; }
+  }
   const before = level(S.xp), first = !S.done[ex.id], st = stats();
   let gain = 0, gl = 0, parts = [];
   if (first) {
@@ -1360,13 +1415,14 @@ function validate() {
     gl = Math.round(ex.xp / 2 * (1 + st.ch / 100)) * (boss ? 2 : 1);
     S.xp += gain; S.gl += gl; S.glTot = (S.glTot || 0) + gl; S.done[ex.id] = {xp: gain, q, at: Date.now()};
   }
+  if (!first && ex.ph && !S.done[ex.id].sol) S.done[ex.id].q = q;
   delete S.drafts[ex.id]; markSeen(ex); $('newWords').hidden = true;
   capInit(); const cu = capUse(q);
   const capMsg = (cu.back.length ? `<div class="kbd">🧠 Roux se souvient de ${esc(cu.back.join(', '))} !</div>` : '') + (cu.up.length ? `<div class="kbd">✨ Capacité${cu.up.length > 1 ? 's' : ''} en hausse : ${esc(cu.up.map(k => k + ' ' + '★'.repeat(capStars(S.cap[k].n))).join(' · '))}</div>` : '');
   const nx = EX[EX.indexOf(ex) + 1];
   const nextOk = nx && unlocked(SKILLS.find(s => s.id === nx.s));
   fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Roux :</b> ${esc(ex.n)}</div>` + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (nx ? `<div class="row"><button class="btn go" id="goNext">${nextOk ? 'Mission suivante →' : 'Voir la carte'}</button></div>` : ''));
-  renderCaps(); save();
+  renderCaps(); finRefresh(); save();
   if ($('goNext')) $('goNext').onclick = () => nextOk ? openEx(nx.id) : $('regions').scrollIntoView({behavior: 'smooth'});
   mood('happy');
   if (first) {
@@ -1598,6 +1654,7 @@ const orderText = () => CORE.joinToks(OR.ord.map(k => OR.bank[k].t));
 function drawOrder() {
   $('oAns').innerHTML = OR.ord.map((k, j) => `<button type="button" class="tile${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="Morceau ${j + 1} : ${esc(OR.bank[k].t)}">${esc(OR.bank[k].t)}</button>`).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
   $('oBank').innerHTML = '<button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>';
+  finRefresh();
 }
 function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); const m = OR.bank[k].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
 let DR = null; // glisser-deposer en cours
