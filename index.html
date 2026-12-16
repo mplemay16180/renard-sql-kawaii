@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Jeu d'aventure kawaii pour apprendre le SQL style SQL Server (T-SQL), axé sur les rapports et l'analyse. On écrit des requêtes pour libérer les régions d'un royaume, battre des gardiens et équiper un petit renard d'objets qui le rendent plus fort. Design pastel, carte, boutique, puzzles et écriture libre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 /* VOICE: espiègle, tendre et blagueur ; Kweri tutoie et adore les jeux de mots SQL.
    IDEA: un livre d'aventure pastel : le royaume de Datalune, 15 régions, un gardien par région.
@@ -139,7 +140,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b8f,#ffb88c);transition:width 1.2s cubic-bezier(.3,.9,.3,1)}
 .boss small{font-size:13px;color:var(--mute);font-weight:700}
 .hintb{width:44px;height:44px;border-radius:50%;border:2px solid var(--sun2);background:var(--sunbg);font-size:20px;padding:0;cursor:pointer;box-shadow:0 3px 0 var(--line2);align-self:start}.hintb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line2)}
-.say{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start;margin:14px 0 8px}
+.say{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;margin:14px 0 8px}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--pinkbg);display:grid;place-items:center;font-size:30px;border:3px solid var(--rim);box-shadow:0 3px 0 var(--line2)}
 .avatar svg{width:50px;height:50px}
 .bubble{background:var(--panel);border:2px solid var(--line);border-radius:6px 20px 20px 20px;padding:10px 16px;font-weight:700;font-size:17px}
@@ -176,7 +177,7 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .oans{position:relative;min-height:96px;background:var(--code);border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .oans .tile{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.oans .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.sel{outline:3px solid var(--sun);outline-offset:1px}
 .ocaret{position:absolute;width:4px;border-radius:4px;background:var(--pink);pointer-events:none;box-shadow:0 0 8px var(--pink)}
-.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qfoot .modes{flex:none;grid-template-columns:auto auto;margin-left:auto}.qfoot #oShuf.sure{border-color:var(--sun2);color:var(--sun2)}.qfoot .modes button{font-size:14px;padding:6px 10px;white-space:nowrap}.qfoot #oShuf{font-size:14px;padding:6px 12px;white-space:nowrap}.qbar .opad .kbd{display:none}.modes .plus{font-size:11px;font-weight:800;color:var(--sun2);background:var(--sunbg);border-radius:99px;padding:1px 6px;margin-left:2px;vertical-align:1px}@media(max-width:600px){.qfoot .modes{flex:1 0 100%}.qfoot #oShuf{order:3;min-height:36px;padding:4px 10px;font-size:13px}.qbar #bCheck{padding-inline:14px}.qbar #bCheck .lg{display:none}}.bubble .cols{margin:8px 0 0;padding:0}.qfoot [hidden]{display:none}.qbox.folded .qfoot>:not(.modes){display:none}.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--code);border:3px solid transparent;border-top:0;border-radius:0 0 20px 20px;padding:6px 10px 10px}.qbar #bCheck{margin-left:auto}.qbar [hidden]{display:none}.qbox .oans,.qbox .ed{border-bottom-left-radius:0;border-bottom-right-radius:0}.qbox .ed{display:block;outline:0;border-bottom:0}#zFree:not([hidden])~.qbar{border-color:var(--rim)}.qbox.folded .qbar{background:none;border-color:transparent!important;padding:8px 0 0}.qbar #bCheck{white-space:nowrap}.qbox.folded .obank,.qbox.folded .help,.help[hidden]{display:none}.row.end{justify-content:flex-end}.btn.nxt{background:var(--sun);color:#3a2a05;box-shadow:0 4px 0 #b8902f}.btn.nxt:active{box-shadow:0 1px 0 #b8902f}.fb{scroll-margin-top:12px}.btn.val{background:var(--btn);color:#fff;box-shadow:0 4px 0 #0a4f4a}.btn.val:active{box-shadow:0 1px 0 #0a4f4a}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qfoot .modes{flex:none;grid-template-columns:auto auto;margin-left:auto}.qfoot #oShuf.sure{border-color:var(--sun2);color:var(--sun2)}.qfoot .modes button{font-size:14px;padding:6px 10px;white-space:nowrap}.qfoot #oShuf{font-size:14px;padding:6px 12px;white-space:nowrap}.qbar .opad .kbd{display:none}.modes .plus{font-size:11px;font-weight:800;color:var(--sun2);background:var(--sunbg);border-radius:99px;padding:1px 6px;margin-left:2px;vertical-align:1px}@media(max-width:600px){.qfoot .modes{flex:1 0 100%}.qfoot .qleft{order:3}.qfoot #oShuf{min-height:36px;padding:4px 10px;font-size:13px}.qbar #bCheck{padding-inline:14px}.qbar #bCheck .lg{display:none}}.bubble .cols{margin:8px 0 0;padding:0}.qfoot [hidden]{display:none}.qbox.folded .qfoot #oShuf{display:none}.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--code);border:3px solid transparent;border-top:0;border-radius:0 0 20px 20px;padding:6px 10px 10px}.qbar #bCheck{margin-left:auto}.qbar [hidden]{display:none}.qbox .oans,.qbox .ed{border-bottom-left-radius:0;border-bottom-right-radius:0}.qbox .ed{display:block;outline:0;border-bottom:0}#zFree:not([hidden])~.qbar{border-color:var(--rim)}.qbox.folded .qbar{background:none;border-color:transparent!important;padding:8px 0 0}.qbar #bCheck{white-space:nowrap}.qbox.folded .obank,.qbox.folded .help,.help[hidden]{display:none}.row.end{justify-content:flex-end}.btn.nxt{background:var(--sun);color:#3a2a05;box-shadow:0 4px 0 #b8902f}.btn.nxt:active{box-shadow:0 1px 0 #b8902f}.fb{scroll-margin-top:12px}.btn.val{background:var(--btn);color:#fff;box-shadow:0 4px 0 #0a4f4a}.btn.val:active{box-shadow:0 1px 0 #0a4f4a}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
 .tile.pt,.oans .tile.pt{background:var(--mintbg);color:var(--mint2);box-shadow:0 0 0 2px var(--mint) inset}.oans .tile.pt{padding-right:6px}.tile .px{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;font-size:11px;line-height:18px;background:var(--mint);color:#1d3b32;cursor:pointer;vertical-align:middle}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}
@@ -484,14 +485,14 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
-.saveb{flex:none;position:relative}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
-.qimg{float:right;width:112px;height:112px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:84px;height:84px}}
+.saveb{flex:none;position:relative}.brand .sonb{flex:none}@media(max-width:600px){.brand{gap:6px}.brand .sonb{width:38px;height:38px;font-size:17px}.brand h1 small{display:none}}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
+.qleft{display:flex;align-items:center;gap:8px}.qfoot .hintb{width:38px;height:38px;font-size:18px;align-self:center}.qbar{flex-wrap:wrap}.say{grid-template-columns:minmax(0,1fr)}.say>.avatar{display:none}.say .bubble{border-radius:20px}.qimg{float:right;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:120px;height:120px}}
 </style>
 </head>
 <body>
 <div id="amb" aria-hidden="true"></div>
 <header class="top">
- <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
+ <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
   <div class="rank" id="rank">Niveau 1 · Renardeau en herbe</div>
   <div class="xpbar" role="progressbar" aria-label="Progression vers le prochain niveau" id="xpbar"><i id="xpfill"></i></div>
@@ -527,7 +528,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
-    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><img class="qimg" id="qImg" alt="" hidden><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
+    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><img class="qimg" id="qImg" alt="" hidden><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div></div>
     <div class="work">
      <div class="qbox" id="qbox">
       <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
@@ -543,7 +544,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
       </div>
       <details class="help" id="help"><summary>Aide à la saisie : symboles, tables et mots-clés</summary><div class="blocks" id="blk"></div></details>
       <div class="qfoot">
-       <button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>
+       <div class="qleft"><button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
        <div class="modes" id="modes" role="radiogroup" aria-label="Mode de jeu">
         <button type="button" role="radio" data-m="ordre">🔀 Réordonner</button>
         <button type="button" role="radio" data-m="libre">⌨️ Écriture libre <b class="plus">+10 %</b></button>
@@ -1273,7 +1274,14 @@ function proTips(userSql, solSql) {
   return keep.map(k => ({k, t: PRO[k][0], why: PRO[k][1], ex: PRO[k][2]})).concat(!u.semiEnd && !keep.includes('semi') ? [{k: 'semiMini'}] : []);
 }
 
-function check(mk, ex, userSql) {
+// Chaque base sql.js garde de la memoire tant qu'on ne la ferme pas : on ferme tout a la fin de la validation.
+function check(mk0, ex, userSql) {
+  const ouvertes = [];
+  const mk = () => { const d = mk0(); ouvertes.push(d); return d; };
+  try { return check0(mk, ex, userSql); }
+  finally { for (const d of ouvertes) { try { if (d.close) d.close(); } catch (e) {} } }
+}
+function check0(mk, ex, userSql) {
   const masked = mask(userSql);
   if (!masked.trim()) return {ok: false, msg: 'Écris une requête d\'abord !'};
   const u = makeDB(mk);
@@ -1315,8 +1323,7 @@ function friendly(m) {
   for (const [re, to] of r) if (re.test(m)) { t = m.replace(re, to); break; }
   return t === m ? 'Erreur : ' + m : t + ' (' + m + ')';
 }
-function expectedCols(mk, ex) { if (ex.chk) return null; try { const d = makeDB(mk); if (ex.setup) runAll(d, ex.setup); const r = runAll(d, ex.sol).res; return r ? r.columns : null; } catch (e) { return null; } }
-return {sqlTokens, joinToks, puzzle, tiles, expectedCols, seedSQL, SCHEMA, SKILLS, EX, translate, makeDB, runAll, check, friendly, mask, FUNCS, proTips, proFlags, PRO};
+return {sqlTokens, joinToks, puzzle, tiles, seedSQL, SCHEMA, SKILLS, EX, translate, makeDB, runAll, check, friendly, mask, FUNCS, proTips, proFlags, PRO};
 })();
 </script><script>
 {
@@ -2317,12 +2324,13 @@ function etapesLire(q) {
 const etapesBtn = q => etapesLire(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Voir les étapes</button></div><div class="etapes" id="etapes" hidden></div>' : '';
 function etapes(q, ex) {
   const el = $('etapes'); if (!el.hidden) { el.hidden = true; return; }
-  const E = etapesLire(q); let all, flags;
+  const E = etapesLire(q); let all, flags, d;
   try {
-    const d = CORE.makeDB(mk); if (ex.setup) CORE.runAll(d, ex.setup);
+    d = CORE.makeDB(mk); if (ex.setup) CORE.runAll(d, ex.setup);
     all = CORE.runAll(d, 'SELECT * FROM ' + E.table + ';').res;
     flags = E.where ? CORE.runAll(d, 'SELECT CASE WHEN ' + E.where + ' THEN 1 ELSE 0 END AS k FROM ' + E.table + ';').res.values.map(v => v[0]) : all.values.map(() => 1);
   } catch (e) { el.hidden = false; el.innerHTML = '<p class="kbd">Je n\'arrive pas à découper cette requête en étapes.</p>'; return; }
+  finally { if (d) d.close(); }
   const kept = flags.filter(Boolean).length, tout = /^\*$/.test(E.liste);
   const pris = all.columns.map(c => tout || new RegExp('\\b' + c + '\\b', 'i').test(E.liste));
   const pas = [['FROM', 'FROM ' + E.table, `Le registre <b>${esc(E.table)}</b> s'ouvre : ${all.values.length} lignes, ${all.columns.length} colonnes.`]];
@@ -2408,7 +2416,7 @@ $('carnet').addEventListener('click', e => { const b = e.target.closest('[data-s
 
 /* ---------- missions ---------- */
 let sqlReady = null, ready = false;
-const mk = () => { const d = new sqlReady.Database(); return {fn: (n, f) => d.create_function(n, f), exec: s => { const st = d.prepare(s); try { const cols = st.getColumnNames(); const vals = []; while (st.step()) { vals.push(st.get()); if (vals.length > 50000) throw new Error('Plus de 50 000 lignes : une récursion sans fin ? Vérifie la condition d\'arrêt de ta CTE.'); } return cols.length ? {columns: cols, values: vals} : null; } finally { st.free(); } }}; };
+const mk = () => { const d = new sqlReady.Database(); return {close: () => d.close(), fn: (n, f) => d.create_function(n, f), exec: s => { const st = d.prepare(s); try { const cols = st.getColumnNames(); const vals = []; while (st.step()) { vals.push(st.get()); if (vals.length > 50000) throw new Error('Plus de 50 000 lignes : une récursion sans fin ? Vérifie la condition d\'arrêt de ta CTE.'); } return cols.length ? {columns: cols, values: vals} : null; } finally { st.free(); } }}; };
 
 function fb(kind, title, html, el = 'fb') { const f = $(el); f.className = 'fb show ' + kind; f.innerHTML = (title ? '<h3>' + esc(title) + '</h3>' : '') + html; }
 function clearFb(el = 'fb') { $(el).className = 'fb'; $(el).innerHTML = ''; }
@@ -2979,7 +2987,7 @@ function sRun() {
 }
 $('sRun').onclick = sRun;
 $('sed').addEventListener('keydown', e => { if (!$('sed').parentNode.querySelector('.ac').hidden && !(e.key === 'Enter' && (e.ctrlKey || e.metaKey))) return; if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sRun(); } else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); e.target.setRangeText('    ', e.target.selectionStart, e.target.selectionEnd, 'end'); } });
-$('sReset').onclick = () => { sdb = null; clearFb('sfb'); $('sres').innerHTML = ''; fb('info', '', 'Base remise à neuf.', 'sfb'); };
+$('sReset').onclick = () => { if (sdb) sdb.close(); sdb = null; clearFb('sfb'); $('sres').innerHTML = ''; fb('info', '', 'Base remise à neuf.', 'sfb'); };
 
 /* ---------- schéma et aide-mémoire ---------- */
 $('schema').innerHTML = SCHEMA.map(([t, cols]) => `<div class="card tbl${['objectifs','retours','avis','infolettre'].includes(t) ? ' new' : ''}"><h3>${esc(t)} <button class="btn ghost" data-peek="${t}" style="min-height:36px;padding:4px 10px;font-size:13px">Aperçu</button></h3><ul>${cols.map(([c, ty, n]) => `<li><code>${esc(c)}</code> <em>${esc(ty)}${n ? ' · ' + esc(n) : ''}</em></li>`).join('')}</ul></div>`).join('');
@@ -3163,7 +3171,7 @@ const SON = (() => {
     if (k === key) return;
     try {
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended' && !document.hidden) ctx.resume();
+      if (ctx.state === 'suspended' && !document.hidden) ctx.resume().catch(() => {});
       if (!bufs[k]) bufs[k] = fetch('audio/musique/' + k + '.ogg').then(r => { if (!r.ok) throw new Error('audio'); return r.arrayBuffer(); }).then(a => ctx.decodeAudioData(a));
       const b = await bufs[k];
       if (want !== k || key === k || !P.on || !P.mus) return;
@@ -3171,6 +3179,7 @@ const SON = (() => {
       src.buffer = b; src.loop = true; src.connect(g); g.connect(ctx.destination);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(P.mus / 100, t + FADE); src.start();
       stop(cur); cur = {src, g}; key = k;
+      for (const x in bufs) if (x !== k) delete bufs[x]; // une seule musique decodee en memoire (~20 Mo chacune)
     } catch (e) { delete bufs[k]; } // pas de musique (hors ligne, format non lu) : le jeu continue
   }
   // Un effet court a la fois ; les longs (victoire, niveau) ne sont pas coupes par le suivant
@@ -3182,9 +3191,9 @@ const SON = (() => {
     P[k] = v; keep();
     if (k === 'mus' && cur && v) cur.g.gain.setTargetAtTime(v / 100, ctx.currentTime, .1); else if (k !== 'fx') musique(want);
   }
-  document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : P.on && ctx.resume(); });
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; const p = document.hidden ? ctx.suspend() : P.on && ctx.resume(); if (p) p.catch(() => {}); });
   // Apres un rechargement, le navigateur garde le son suspendu jusqu'au premier geste : on le reveille la
-  const reveil = () => { if (ctx && P.on && ctx.state === 'suspended' && !document.hidden) ctx.resume(); };
+  const reveil = () => { if (ctx && P.on && ctx.state === 'suspended' && !document.hidden) ctx.resume().catch(() => {}); };
   document.addEventListener('pointerdown', reveil, true); document.addEventListener('keydown', reveil, true);
   return {P, musique, fx, set};
 })();
@@ -3210,6 +3219,15 @@ function sauveEtat() {
   $('bSave').setAttribute('aria-label', $('bSave').title);
   if (sauveAttente && !pause && /copie automatique/.test(f.textContent)) { sauveAttente = false; toast('Partie sauvegardée', 'La copie dans ton dossier est à jour.', '💾'); }
 }
+// Partager : copie l'adresse du jeu (version du site seulement)
+if (/(^|\.)github\.io$|^localhost$/.test(location.hostname)) $('bShare').hidden = false;
+$('bShare').onclick = async () => {
+  const url = location.origin + location.pathname.replace(/index\.html$/, '');
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch (e) { try { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e2) {} }
+  toast(ok ? 'Lien copié !' : 'Voici le lien du jeu', ok ? 'Colle-le où tu veux pour partager Kweri.' : url, '🔗');
+};
 $('bSave').onclick = () => {
   const f = document.querySelector('.q-sauvegarde');
   const b = f && [...f.querySelectorAll('button')].find(x => /Réactiver|Reprendre|Sauvegarder/.test(x.textContent));
