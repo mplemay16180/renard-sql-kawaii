@@ -50,6 +50,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 - **Valider la mission** (`Ctrl+Maj+Entrée`) : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution.
 - **💡 (l'ampoule à côté de la mission)** : un indice, qui réduit les XP de la mission (moins avec du Flair).
 - **Voir la solution** : apparaît après 3 erreurs. Débloque la suite, mais sans XP et en remettant la série à zéro.
+- **Cœurs ❤️** : Kweri en a 5. Chaque erreur (non pardonnée par le Courage) en coûte un. Il en regagne un à chaque réussite du premier coup, et tous quand un gardien est vaincu. À zéro, il est sonné : la prochaine mission réussie rapporte la moitié des XP, puis il repart avec 3 cœurs. La tarte au miel de la boutique (30 noix) en redonne 2.
 
 ### Aides
 

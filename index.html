@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .rtalk::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--panel);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .rname{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 6px}
 .rname h2{font-size:22px}
-.power{font:700 18px Fredoka;color:var(--lav2);white-space:nowrap}
+.power{font:700 18px Fredoka;color:var(--lav2);white-space:nowrap}.hp{font-size:15px;letter-spacing:1px;white-space:nowrap;margin-right:auto;margin-left:8px}
 .sts{display:grid;gap:6px;margin:4px 0 12px}
 .st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:14px;font-weight:700;background:var(--soft);border-radius:12px;padding:4px 8px}
 .st .e{font-size:18px;text-align:center}.st small{color:var(--mute);font-weight:700;font-size:12px;display:block;line-height:1.2}
@@ -455,7 +455,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
   <h2>Carte de Datalune</h2>
   <p class="sub">Libère chaque région pour ouvrir la route suivante.</p>
   <div class="path" id="regions"></div>
-  <p class="save" id="save">Sauvegarde : préparation…</p>
+  <p class="save" id="save" hidden></p>
  </aside>
 
  <section class="card play">
@@ -592,7 +592,7 @@ ORDER BY c.date_commande DESC;</textarea></div>
  <aside class="card roux" aria-label="Kweri et son équipement">
   <div class="rtalk" id="rTalk" title="Clique pour une autre blague">Psst… clique-moi pour une blague SQL !</div>
   <div class="stage"><svg id="fox" viewBox="-14 -26 228 254" data-mood="normal" role="img" aria-label="Kweri, le renard aventurier"></svg><div class="rbub" id="rBub" aria-hidden="true"></div><div class="fxb" id="fxBurst" aria-hidden="true"><i>✦</i><i>✦</i><i>⭐</i><i>✦</i><i>⭐</i><i>✦</i></div></div>
-  <div class="rname"><h2>Kweri</h2><span class="power" id="rPow">✦ 0</span></div>
+  <div class="rname"><h2>Kweri</h2><span class="hp" id="rHp" role="img"></span><span class="power" id="rPow">✦ 0</span></div>
   <div class="sts" id="rStats"></div>
   <div class="slots" id="rSlots"></div>
   <div class="slotlbl"><span>Tête</span><span>Yeux</span><span>Cou</span><span>Dos</span><span>Ami</span></div>
@@ -2059,10 +2059,14 @@ const BADGES = [
   ['dba', 'Légende de Datalune', 'Terminer toutes les missions', '👑']
 ];
 const KEY = 'renard-sql-kawaii-v1';
-const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0, sc: {}});
+const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0, sc: {}, hp: 5});
 let S = fresh();
 try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = Object.assign(fresh(), l); } catch (e) {}
 const tries = {}, hinted = {}, shield = {}, errs = {};
+// Coeurs de Kweri : 5 au plus, -1 par erreur non pardonnee, +1 a une reussite du premier coup, tous au gardien vaincu.
+// A 0 : la prochaine mission reussie rapporte la moitie des XP, puis il repart avec 3.
+const HP_MAX = 5, TARTE = 30;
+const hpDraw = () => { const h = Math.max(0, Math.min(HP_MAX, S.hp)); $('rHp').textContent = '❤️'.repeat(h) + '🤍'.repeat(HP_MAX - h); $('rHp').setAttribute('aria-label', h + ' cœur' + (h > 1 ? 's' : '') + ' sur ' + HP_MAX); renderShop(); };
 // « Voir la solution » : seulement apres 3 erreurs (ou pour relire une mission deja reussie)
 const solBtn = () => { $('bSol').hidden = !(S.done[curEx.id] || (errs[curEx.id] || 0) >= 3); };
 let remote = null, saving = false, again = false, saveT = 0;
@@ -2203,7 +2207,7 @@ function renderRoux() {
   const eq = Object.fromEntries(Object.entries(S.eq).filter(([, id]) => id && owned(id)));
   $('fox').innerHTML = foxSVG(eq);
   const t = stats();
-  $('rPow').textContent = '✦ ' + power();
+  $('rPow').textContent = '✦ ' + power(); hpDraw();
   $('rStats').innerHTML = [
     ['xp', '+' + t.xp + ' %', 'd\'XP à chaque mission'],
     ['fl', t.fl, hintCut() ? 'indice : −' + hintCut() + ' % d\'XP' : 'indices gratuits !'],
@@ -2385,7 +2389,7 @@ function validate() {
     if (CORE.mask(q).trim() && !S.done[ex.id]) {
       errs[ex.id] = (errs[ex.id] || 0) + 1; solBtn();
       if ((shield[ex.id] || 0) < stats().co) { shield[ex.id] = (shield[ex.id] || 0) + 1; saved = '<div class="tip">🛡️ Ton Courage te protège : ta série et ton bonus du premier coup sont saufs (' + shield[ex.id] + '/' + stats().co + ').</div>'; }
-      else { tries[ex.id] = (tries[ex.id] || 0) + 1; S.streak = 0; renderHeader(); save(); }
+      else { tries[ex.id] = (tries[ex.id] || 0) + 1; S.streak = 0; if (S.hp > 0) { S.hp--; saved = '<div class="tip">' + (S.hp ? '💔 Kweri perd un cœur (' + S.hp + ' sur ' + HP_MAX + ').' : '💫 Kweri est sonné : plus de cœurs ! La prochaine mission réussie ne rapportera que la moitié des XP, puis il repartira avec 3 cœurs. Une tarte au miel de la boutique peut le remettre sur pattes.') + '</div>'; } renderHeader(); save(); }
     }
     if (boss && !S.done[ex.id]) { $('boss').classList.remove('hit'); void $('boss').offsetWidth; $('boss').classList.add('hit'); $('bossT').textContent = R[2] + ' : « ' + pick(['Ha ! Même pas mal !', 'Essaie encore, petite patte !', 'Mes données sont plus rusées que toi !', 'Raté ! Tu veux un indice ?']) + ' »'; }
     fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Touche l\'ampoule 💡 à côté de la mission.' + (errs[ex.id] === 3 ? ' Le bouton « Voir la solution » est aussi apparu.' : '') + '</div>' : ''));
@@ -2402,6 +2406,9 @@ function validate() {
     gain = Math.round(base * (1 - cut / 100)); parts.push(gain + ' de base' + (S.mode === 'libre' ? ' (écriture libre : +10 %)' : '') + (hinted[ex.id] ? (cut ? ' (indice : −' + cut + ' %)' : ' (indice gratuit grâce au Flair !)') : ''));
     if (!tries[ex.id]) { S.streak++; S.best = Math.max(S.best, S.streak); gain += 5; parts.push('+5 du premier coup'); const sb = Math.min(S.streak - 1, 5) * 2; if (sb) { gain += sb; parts.push('+' + sb + ' de série'); } }
     if (st.xp) { const b = Math.round(gain * st.xp / 100); gain += b; parts.push('+' + b + ' de Sagesse'); }
+    if (S.hp <= 0) { gain = Math.round(gain / 2); S.hp = 3; parts.push('moitié des XP : Kweri était sonné, il repart avec 3 cœurs'); }
+    else if (!tries[ex.id] && S.hp < HP_MAX) { S.hp++; parts.push('+1 ❤️ du premier coup'); }
+    if (boss && S.hp < HP_MAX) { S.hp = HP_MAX; parts.push('tous tes cœurs : gardien vaincu'); }
     if (!hinted[ex.id] && !tries[ex.id]) S.clean++;
     gl = Math.round(ex.xp / 2 * (1 + st.ch / 100)) * (boss ? 2 : 1);
     S.xp += gain; S.gl += gl; S.glTot = (S.glTot || 0) + gl; S.done[ex.id] = {xp: gain, q, at: Date.now()}; solBtn();
@@ -2437,7 +2444,8 @@ function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S
 /* ---------- sac et boutique ---------- */
 function renderShop() {
   $('shopGl').textContent = S.gl + ' 🌰';
-  $('shop').innerHTML = SLOTS.map(([sl, n]) => `<div class="shelf"><h3>${esc(n)}</h3><div class="items">${ITEMS.filter(i => i.sl === sl).map(it => {
+  const full = S.hp >= HP_MAX;
+  $('shop').innerHTML = `<div class="shelf"><h3>Garde-manger</h3><div class="items"><div class="item"><div class="ie">🥧</div><div><b>Tarte au miel de Mamie Hérisson</b><div class="fx">+2 ❤️</div><div class="ds">Encore tiède. Remet un renard sonné sur ses pattes.</div><button class="btn alt" data-heal="1"${full || S.gl < TARTE ? ' disabled' : ''}>${full ? 'Cœurs au complet' : 'Manger · ' + TARTE + ' 🌰'}</button></div></div></div></div>` + SLOTS.map(([sl, n]) => `<div class="shelf"><h3>${esc(n)}</h3><div class="items">${ITEMS.filter(i => i.sl === sl).map(it => {
     const own = owned(it.id), eq = S.eq[sl] === it.id;
     const bossReg = SKILLS.find(sk => REG[sk.id][5] === it.id);
     const act = own ? `<button class="btn ${eq ? 'ghost' : 'go'}" data-eq="${it.id}">${eq ? 'Retirer' : 'Équiper'}</button>` : it.p ? `<button class="btn alt" data-buy="${it.id}"${S.gl < it.p ? ' disabled' : ''}>Acheter · ${it.p} 🌰</button>` : `<span class="lk">🔒 Remis par ${esc(REG[bossReg.id][2])} (${esc(REG[bossReg.id][0])})</span>`;
@@ -2445,8 +2453,9 @@ function renderShop() {
   }).join('')}</div></div>`).join('');
 }
 $('shop').addEventListener('click', e => {
-  const b = e.target.closest('[data-eq],[data-buy]'); if (!b) return;
-  if (b.dataset.buy) { const it = ITEM[b.dataset.buy]; if (S.gl < it.p) return; S.gl -= it.p; S.items[it.id] = Date.now(); S.eq[it.sl] = it.id; toast('Merci, petite patte !', 'Mamie Hérisson te vend ' + it.n + '. Il est déjà équipé !', it.e); }
+  const b = e.target.closest('[data-eq],[data-buy],[data-heal]'); if (!b) return;
+  if (b.dataset.heal) { if (S.gl < TARTE || S.hp >= HP_MAX) return; S.gl -= TARTE; S.hp = Math.min(HP_MAX, S.hp + 2); toast('Miam !', 'Kweri retrouve des cœurs : ' + S.hp + ' sur ' + HP_MAX + '.', '🥧'); }
+  else if (b.dataset.buy) { const it = ITEM[b.dataset.buy]; if (S.gl < it.p) return; S.gl -= it.p; S.items[it.id] = Date.now(); S.eq[it.sl] = it.id; toast('Merci, petite patte !', 'Mamie Hérisson te vend ' + it.n + '. Il est déjà équipé !', it.e); }
   else { const it = ITEM[b.dataset.eq]; S.eq[it.sl] = S.eq[it.sl] === it.id ? null : it.id; if (S.eq[it.sl]) toast(it.n + ' équipé !', fxText(it.fx), it.e); }
   mood('happy'); awardBadges(); save(); renderHeader(); renderShop(); if (curEx) xpPill();
 });
@@ -2752,7 +2761,7 @@ $('bReset').onclick = () => { $('resetAsk').innerHTML = '<span class="kbd">Tout 
 
 /* ---------- export / import ---------- */
 function exportCode() {
-  const o = {v: 1, xp: S.xp, d: Object.fromEntries(Object.entries(S.done).map(([k, v]) => [k, v.sol ? -1 : v.xp])), st: S.streak, b: S.best, c: S.clean, bg: Object.keys(S.badges), cur: S.cur, m: S.mode, sn: Object.keys(S.seen || {}), gl: S.gl, gt: S.glTot || 0, it: Object.keys(S.items), eq: S.eq, in: Object.keys(S.intro), p: S.prologue};
+  const o = {v: 1, xp: S.xp, d: Object.fromEntries(Object.entries(S.done).map(([k, v]) => [k, v.sol ? -1 : v.xp])), st: S.streak, b: S.best, c: S.clean, bg: Object.keys(S.badges), cur: S.cur, m: S.mode, sn: Object.keys(S.seen || {}), gl: S.gl, gt: S.glTot || 0, it: Object.keys(S.items), eq: S.eq, in: Object.keys(S.intro), p: S.prologue, hp: S.hp};
   return 'RENARDK1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 }
 function importCode(code) {
@@ -2769,7 +2778,7 @@ function importCode(code) {
     n.gl = n.glTot = Object.keys(n.done).reduce((a, k) => a + Math.round((EX.find(e => e.id === k).xp) / 2), 0);
     n.prologue = 0;
   } else {
-    n.gl = o.gl || 0; n.glTot = o.gt || 0; n.items = Object.fromEntries((o.it || []).map(k => [k, 1])); n.eq = o.eq || {}; n.intro = Object.fromEntries((o.in || []).map(k => [k, 1])); n.prologue = o.p || 0;
+    n.gl = o.gl || 0; n.glTot = o.gt || 0; n.items = Object.fromEntries((o.it || []).map(k => [k, 1])); n.eq = o.eq || {}; n.intro = Object.fromEntries((o.in || []).map(k => [k, 1])); n.prologue = o.p || 0; if (typeof o.hp === 'number') n.hp = Math.max(0, Math.min(HP_MAX, o.hp));
   }
   return n;
 }
