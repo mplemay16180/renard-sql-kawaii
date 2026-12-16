@@ -174,7 +174,7 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .oans{position:relative;min-height:96px;background:var(--code);border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .oans .tile{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.oans .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.sel{outline:3px solid var(--sun);outline-offset:1px}
 .ocaret{position:absolute;width:4px;border-radius:4px;background:var(--pink);pointer-events:none;box-shadow:0 0 8px var(--pink)}
-.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qfoot .modes{flex:none;grid-template-columns:auto auto;margin-inline:auto}.qfoot .modes button{font-size:14px;padding:6px 10px;white-space:nowrap}.qfoot #oShuf{font-size:14px;padding:6px 12px;white-space:nowrap}.qfoot .opad .kbd{display:none}.modes .plus{font-size:11px;font-weight:800;color:var(--sun2);background:var(--sunbg);border-radius:99px;padding:1px 6px;margin-left:2px;vertical-align:1px}@media(max-width:600px){.qfoot .modes{order:3;flex:1 0 100%}}.bubble .cols{margin:8px 0 0;padding:0}.qfoot [hidden]{display:none}.qbox.folded .qfoot>:not(.modes){display:none}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qfoot .modes{flex:none;grid-template-columns:auto auto;margin-inline:auto}.qfoot .modes button{font-size:14px;padding:6px 10px;white-space:nowrap}.qfoot #oShuf{font-size:14px;padding:6px 12px;white-space:nowrap}.qfoot .opad .kbd{display:none}.modes .plus{font-size:11px;font-weight:800;color:var(--sun2);background:var(--sunbg);border-radius:99px;padding:1px 6px;margin-left:2px;vertical-align:1px}@media(max-width:600px){.qfoot .modes{order:3;flex:1 0 100%}.qfoot #bCheck{order:4;flex:1 0 100%}}.bubble .cols{margin:8px 0 0;padding:0}.qfoot [hidden]{display:none}.qbox.folded .qfoot>:not(.modes):not(#bCheck){display:none}.qfoot #bCheck{margin-left:auto}.btn.val{background:#2f9e78;color:#fff;box-shadow:0 4px 0 #1f6e54}.btn.val:active{box-shadow:0 1px 0 #1f6e54}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
 .tile.pt,.oans .tile.pt{background:var(--mintbg);color:var(--mint2);box-shadow:0 0 0 2px var(--mint) inset}.oans .tile.pt{padding-right:6px}.tile .px{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;font-size:11px;line-height:18px;background:var(--mint);color:#1d3b32;cursor:pointer;vertical-align:middle}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}
@@ -497,12 +497,12 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
         <button type="button" role="radio" data-m="libre">⌨️ Écriture libre <b class="plus">+10 %</b></button>
        </div>
        <button type="button" class="btn ghost" id="oShuf">🔀 Remélanger</button>
+       <button class="btn val" id="bCheck">✓ Valider la mission</button>
       </div>
      </div>
      <div>
       <p class="gloss" id="gloss" hidden aria-live="polite"></p>
       <div class="row">
-       <button class="btn go" id="bCheck">Valider la mission</button>
        <button class="btn ghost" id="bSol" hidden>Voir la solution</button>
       </div>
       <div class="fb" id="fb" aria-live="polite"></div>
