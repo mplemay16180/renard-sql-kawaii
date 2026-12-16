@@ -153,7 +153,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 #modeTip{margin:6px 0 10px}
 .kbd{font-size:13px;color:var(--mute);font-weight:600}
 .work{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}.qhead .qtip{flex:1;margin:0;font-weight:600;font-style:italic;align-self:flex-end;padding-bottom:1px}.btn[hidden]{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}.qhead .qtip{flex:1;margin:0;font-weight:600;font-style:italic}.btn[hidden]{display:none}
 .fold{border:2px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .fold:hover{border-color:var(--pink)}
 .qprev{display:none;width:100%;text-align:left;background:var(--code);color:var(--codeink);border:2px solid var(--line2);border-radius:16px;padding:10px 14px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-variant-ligatures:none}
@@ -438,16 +438,15 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .subs{display:flex;gap:6px;padding:6px 12px 0;overflow-x:auto;justify-content:center}.subs[hidden]{display:none}
 .stab{flex:none;border:0;background:none;color:var(--mute);font-weight:800;font-size:14px;padding:6px 12px;border-radius:12px;min-height:40px;white-space:nowrap;border-bottom:3px solid transparent}
 .stab[aria-pressed=true]{color:var(--pink2);border-bottom-color:var(--pink)}
-.focusb{flex:none;margin-left:auto;border:2px dashed var(--line2);background:none;color:var(--mute);padding:7px 12px;border-radius:99px;font-weight:800;white-space:nowrap;min-height:44px}
+.focusb{flex:none;border:2px dashed var(--line2);background:none;color:var(--mute);padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px;white-space:nowrap;min-height:36px}
 .focusb[aria-pressed=true]{border-style:solid;border-color:var(--pink);color:var(--pink2);background:var(--pinkbg)}
-@media(min-width:861px){.focusb{margin-left:0}}
 @media(max-width:1100px){.focusb span{display:none}}
-@media(max-width:860px){.subs{justify-content:flex-start}.qhead .qtip{font-size:13px;line-height:1.25}}
+@media(max-width:860px){.subs{justify-content:flex-start}.qhead{flex-wrap:wrap}.qhead>span:first-child{flex:1}.qhead .qtip{order:3;flex:1 0 100%;font-size:13px}}
 :root[data-focus] .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main";max-width:1180px}
 :root[data-focus] .wrap>.map,:root[data-focus] .wrap>.roux{display:none}
 .opt{display:flex;align-items:center;gap:10px;font-weight:700;min-height:40px}.opt input{width:20px;height:20px;accent-color:var(--pink)}
 /* ambiance par region : petales (Champs SELECTs) et lucioles (Bois d'OU ?) */
-#amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+#amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
 #amb i{position:absolute;left:var(--x);opacity:0}
 @media (prefers-reduced-motion:no-preference){
  :root[data-paysage=select] #amb,:root[data-paysage=where] #amb{display:block}
@@ -476,6 +475,14 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .pin.locked{z-index:1}.pin.open,.pin.done{z-index:2}.pin.ici{z-index:3}
 .pin .ptete{position:absolute;left:50%;bottom:92%;width:150%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 3px 4px #0008);pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.pin .ptete{animation:ptete 1.6s ease-in-out infinite alternate}@keyframes ptete{to{transform:translate(-50%,-7px)}}}
+/* le SQL etape par etape */
+.etapes{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--soft);border:2px solid var(--line2);display:grid;gap:8px}.etapes[hidden]{display:none}
+.etapes p{margin:0}.epas{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.epas span{color:var(--mute);font-weight:800}
+.epa{border:2px solid var(--line2);background:var(--panel);color:var(--mute);font:700 14px "JetBrains Mono",monospace;padding:6px 12px;border-radius:12px;min-height:40px}
+.epa[aria-pressed=true]{border-color:var(--pink);color:var(--pink2);background:var(--pinkbg)}
+.ecode code{font:600 15px "JetBrains Mono",monospace;color:var(--pink2)}
+.etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
+.etapes tr,.etapes td,.etapes th{transition:opacity .5s}
 </style>
 </head>
 <body>
@@ -511,7 +518,6 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
    <button class="tab" role="tab" aria-selected="false" data-g="p-sandbox">🧪 Atelier</button>
    <button class="tab" role="tab" aria-selected="false" data-g="p-badges">🏆 Collection</button>
    <button class="tab" role="tab" aria-selected="false" data-g="p-partie">⚙️ Options</button>
-   <button type="button" class="focusb" id="bFocus" aria-pressed="false" title="Mode concentration : cache la carte et le panneau de Kweri">🎯<span> Concentration</span></button>
   </div>
   <div class="subs" id="subs" hidden></div>
 
@@ -522,15 +528,15 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="mondes"><div class="mondew"><img src="img/monde.webp" alt="Carte illustrée de Datalune : un sentier relie les 15 régions" decoding="async"><div id="pins"></div></div></div>
    </div>
    <div id="mission" hidden>
+    <div class="newwords" id="newWords" hidden></div>
     <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div><button type="button" class="btn ghost cartb" id="bMonde">🗺️ Carte</button></div>
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
     <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
-    <div class="newwords" id="newWords" hidden></div>
     <div class="work">
      <div class="qbox" id="qbox">
-      <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
+      <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="focusb" id="bFocus" aria-pressed="false" title="Mode concentration : cache la carte et le panneau de Kweri">🎯<span> Concentration</span></button><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
       <button type="button" class="qprev" id="qprev" title="Clique pour agrandir"></button>
       <div id="zPuzzle" class="zone"><pre class="pz" id="pz"></pre><div class="opts" id="opts"></div></div>
       <div id="zOrder" class="zone"><div class="oans" id="oAns"></div></div>
@@ -2092,7 +2098,7 @@ const FXN = {xp: ['🧠', 'Sagesse'], fl: ['👃', 'Flair'], ch: ['🍀', 'Chanc
 const fxText = fx => Object.entries(fx).map(([k, v]) => k === 'xp' ? '+' + v + ' % XP' : k === 'ch' ? '+' + v + ' % noix' : k === 'fl' ? 'Flair +' + v : 'Courage +' + v).join(' · ');
 const WIN = ['Requête validée : SÉLECTion officielle !', 'Bien JOINt !', 'Pas un NULL à l\'horizon !', 'Tu es au TOP !', 'C\'est COUNT-ant comme progrès !', 'Renard rusé, requête futée !', 'Clé primaire du succès !', 'Tu GROUP BY-es tout le monde !', 'Propre comme un TRIM !', 'Ça, c\'est du résultat bien ORDER-donné !', 'WHERE vas-tu comme ça ? Vers la victoire !', 'Mission ACCOMPLIE, transaction COMMIT-ée !', 'Tu as le flair d\'un renard et la rigueur d\'un index !'];
 const FAIL = ['Presque ! Les données font des chichis.', 'Pas tout à fait… mais tu es sur la bonne PISTE.', 'Oups, petit ROLLBACK et on recommence !', 'Le résultat boude un peu.', 'Hmm, Kweri renifle une petite erreur.'];
-const JOKES = ["Je suis rusé de nature et SELECTif par choix.", "J'ai du flair pour les données… surtout les fraîches !", "Un renard ne se trompe jamais. Il explore d'autres résultats.", "Ma queue est touffue, mes requêtes sont optimisées.", "On ne m'apprivoise pas avec des cookies. Enfin… ça dépend.", "Mon instinct me dit qu'il manque un WHERE.", "J'ai neuf vies ? Non, ça c'est les chats. Moi, j'ai ROLLBACK.", "Une requête rencontre deux tables : « Je peux vous JOIN-dre ? »", "Mon plat préféré ? Les pâtes à la sauce SELECT.", "Je suis WHERE je suis, et j'y reste.", "Je suis très attaché à mes clés étrangères.", "Ma vie sentimentale ? Toujours en LEFT JOIN.", "Pourquoi la CTE est zen ? Elle prend les choses WITH calme.", "J'ai besoin d'espace… mais pas avant ni après. TRIM !", "Je suis unique. DISTINCTement unique.", "Tu peux COUNT-er sur moi !", "Je cherche l'amour, mais mes critères sont trop restrictifs.", "J'ai demandé une augmentation au patron. Il m'a répondu : UPDATE refusé.", "Ça fonctionnait hier.", "Ce n'est pas un bug. C'est une donnée inattendue.", "Une dernière requête et je vais me coucher. Promis.", "Mon café est froid, mais ma requête roule encore.", "Les chiffres ne mentent pas. Les jointures, parfois.", "J'ai trouvé le problème. C'était moi.", "Tout était parfait jusqu'à ce qu'on ajoute les vraies données.", "Un fichier nommé FINAL_v8_definitif_2.xlsx ? Inquiétant.", "Mon estimation ? Deux minutes ou trois jours.", "Pourquoi faire simple quand on peut imbriquer six SELECT ?", "Un DELETE sans WHERE ? J'ai les poils qui se dressent.", "DROP TABLE ? Mamie va encore devoir manger par terre !", "BEGIN TRANSACTION… parce que je me connais.", "Le bonheur, c'est un ROLLBACK encore possible.", "12 lignes attendues. 48 672 obtenues. Intéressant…", "Un CROSS JOIN sauvage apparaît !", "Je voulais modifier UNE ligne.", "J'ai faim. SELECT * FROM frigo;", "Ma motivation est NULL. Mon appétit, lui, est NOT NULL.", "Je réfléchis très fort. Ça se voit ?", "Arrête de cliquer sur moi, ça chatouille !", "J'ai oublié ce que je voulais dire. Cache vidé.", "Je pourrais travailler plus vite, mais je suis payé en noix.", "Mon cerveau fait une sauvegarde. Ne pas éteindre.", "Tu as sauvegardé, hein ? … Hein ?", "Les relations plusieurs-à-plusieurs, c'est compliqué. Même en amour.", "Un analyste ne pleure jamais : il fait juste un LAG émotionnel.", "J'ai des problèmes de confiance. Je vérifie même mes COUNT(*).", "Je voulais prendre du recul. J'ai utilisé LAG().", "Mes pensées sont récursives. Mes pensées sont récursives.", "Ma patience est inversement proportionnelle au temps d'exécution.", "Mon passé est en lecture seule.", "Les mauvaises décisions aussi devraient avoir un historique de transactions.", "Psst… Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider !"];
+const JOKES = ["Je suis rusé de nature et SELECTif par choix.", "J'ai du flair pour les données… surtout les fraîches !", "Un renard ne se trompe jamais. Il explore d'autres résultats.", "Ma queue est touffue, mes requêtes sont optimisées.", "On ne m'apprivoise pas avec des cookies. Enfin… ça dépend.", "Mon instinct me dit qu'il manque un WHERE.", "J'ai neuf vies ? Non, ça c'est les chats. Moi, j'ai ROLLBACK.", "Une requête rencontre deux tables : « Je peux vous JOIN-dre ? »", "Mon plat préféré ? Les pâtes à la sauce SELECT.", "Je suis WHERE je suis, et j'y reste.", "Je suis très attaché à mes clés étrangères.", "Ma vie sentimentale ? Toujours en LEFT JOIN.", "Pourquoi la CTE est zen ? Elle prend les choses WITH calme.", "J'ai besoin d'espace… mais pas avant ni après. TRIM !", "Je suis unique. DISTINCTement unique.", "Tu peux COUNT-er sur moi !", "Je cherche l'amour, mais mes critères sont trop restrictifs.", "J'ai demandé une augmentation au patron. Il m'a répondu : UPDATE refusé.", "Ça fonctionnait hier.", "Ce n'est pas un bug. C'est une donnée inattendue.", "Une dernière requête et je vais me coucher. Promis.", "Mon café est froid, mais ma requête roule encore.", "Les chiffres ne mentent pas. Les jointures, parfois.", "J'ai trouvé le problème. C'était moi.", "Tout était parfait jusqu'à ce qu'on ajoute les vraies données.", "Un fichier nommé FINAL_v8_definitif_2.xlsx ? Inquiétant.", "Mon estimation ? Deux minutes ou trois jours.", "Pourquoi faire simple quand on peut imbriquer six SELECT ?", "Un DELETE sans WHERE ? J'ai les poils qui se dressent.", "DROP TABLE ? Mamie va encore devoir manger par terre !", "BEGIN TRANSACTION… parce que je me connais.", "Le bonheur, c'est un ROLLBACK encore possible.", "12 lignes attendues. 48 672 obtenues. Intéressant…", "Un CROSS JOIN sauvage apparaît !", "Je voulais modifier UNE ligne.", "J'ai faim. SELECT * FROM frigo;", "Ma motivation est NULL. Mon appétit, lui, est NOT NULL.", "Je réfléchis très fort. Ça se voit ?", "Arrête de cliquer sur moi, ça chatouille !", "J'ai oublié ce que je voulais dire. Cache vidé.", "Je pourrais travailler plus vite, mais je suis payé en noix.", "Mon cerveau fait une sauvegarde. Ne pas éteindre.", "Tu as sauvegardé, hein ? … Hein ?", "Les relations plusieurs-à-plusieurs, c'est compliqué. Même en amour.", "Un analyste ne pleure jamais : il fait juste un LAG émotionnel.", "J'ai des problèmes de confiance. Je vérifie même mes COUNT(*).", "Je voulais prendre du recul. J'ai utilisé LAG().", "Mes pensées sont récursives. Mes pensées sont récursives.", "Ma patience est inversement proportionnelle au temps d'exécution.", "Mon passé est en lecture seule.", "Les mauvaises décisions aussi devraient avoir un historique de transactions.", "Psst… Ctrl+Entrée pour valider !"];
 
 /* ---------- état ---------- */
 const LV = [0, 40, 120, 240, 400, 600, 840, 1120, 1440, 1800, 2200, 2700];
@@ -2301,6 +2307,42 @@ $('regions').addEventListener('click', e => {
   const ex = skillEx(sk.id); openEx((ex.find(x => !S.done[x.id]) || ex[0]).id);
 });
 
+/* ---------- le SQL etape par etape : FROM, puis WHERE, puis SELECT (requetes simples sur une seule table) ---------- */
+function etapesLire(q) {
+  const m = /^\s*SELECT\s+(DISTINCT\s+)?([\s\S]+?)\s+FROM\s+([A-Za-z_]\w*)(?:\s+WHERE\s+([\s\S]+?))?\s*;?\s*$/i.exec(q);
+  if (!m || /\b(JOIN|GROUP|ORDER|HAVING|UNION|TOP|OVER|SELECT)\b/i.test(m[2] + ' ' + (m[4] || '')) || /\(\s*SELECT/i.test(q)) return null;
+  return {distinct: !!m[1], liste: m[2].trim(), table: m[3], where: m[4] ? m[4].trim() : ''};
+}
+const etapesBtn = q => etapesLire(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Voir les étapes</button></div><div class="etapes" id="etapes" hidden></div>' : '';
+function etapes(q, ex) {
+  const el = $('etapes'); if (!el.hidden) { el.hidden = true; return; }
+  const E = etapesLire(q); let all, flags;
+  try {
+    const d = CORE.makeDB(mk); if (ex.setup) CORE.runAll(d, ex.setup);
+    all = CORE.runAll(d, 'SELECT * FROM ' + E.table + ';').res;
+    flags = E.where ? CORE.runAll(d, 'SELECT CASE WHEN ' + E.where + ' THEN 1 ELSE 0 END AS k FROM ' + E.table + ';').res.values.map(v => v[0]) : all.values.map(() => 1);
+  } catch (e) { el.hidden = false; el.innerHTML = '<p class="kbd">Je n\'arrive pas à découper cette requête en étapes.</p>'; return; }
+  const kept = flags.filter(Boolean).length, tout = /^\*$/.test(E.liste);
+  const pris = all.columns.map(c => tout || new RegExp('\\b' + c + '\\b', 'i').test(E.liste));
+  const pas = [['FROM', 'FROM ' + E.table, `Le registre <b>${esc(E.table)}</b> s'ouvre : ${all.values.length} lignes, ${all.columns.length} colonnes.`]];
+  if (E.where) pas.push(['WHERE', 'WHERE ' + E.where, `Le filtre garde <b>${kept}</b> ligne${kept > 1 ? 's' : ''} sur ${all.values.length}. Les autres pâlissent.`]);
+  pas.push(['SELECT', 'SELECT ' + (E.distinct ? 'DISTINCT ' : '') + E.liste, (tout ? 'L\'étoile garde <b>toutes les colonnes</b>.' : `On garde seulement les colonnes demandées : <b>${pris.filter(Boolean).length}</b> sur ${all.columns.length}.`) + (E.distinct ? ' Puis DISTINCT retire les doublons.' : '') + ' Le résultat final est le tableau plus bas.']);
+  let n = 0;
+  const draw = () => {
+    const nom = pas[n][0], filtre = E.where && nom !== 'FROM', choix = nom === 'SELECT';
+    // au SELECT, les lignes ecartees disparaissent ; au WHERE, elles palissent
+    const lignes = all.values.map((r, i) => [r, flags[i]]).filter(x => !choix || x[1]);
+    // table longue : au WHERE, montrer un melange de lignes gardees et ecartees
+    const vues = lignes.length > 12 && filtre && !choix ? lignes.filter((x, i) => lignes.slice(0, i).filter(y => !y[1] === !x[1]).length < 6) : lignes.slice(0, 12);
+    el.innerHTML = `<div class="epas">${pas.map((x, i) => `<button type="button" class="epa" data-n="${i}" aria-pressed="${i === n}">${i + 1}. ${x[0]}</button>`).join('<span>→</span>')}</div>`
+      + `<p class="ecode"><code>${esc(pas[n][1])}</code></p><p>${pas[n][2]}</p>`
+      + `<div class="scroll"><table><thead><tr>${all.columns.map((c, j) => `<th class="${choix && !pris[j] ? 'off' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${vues.map(([r, k]) => `<tr class="${filtre && !k ? 'out' : ''}">${r.map((v, j) => `<td class="${choix && !pris[j] ? 'off' : ''}">${v === null ? 'NULL' : esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      + (lignes.length > vues.length ? `<p class="kbd">… et ${lignes.length - vues.length} autres lignes.</p>` : '');
+  };
+  el.hidden = false; draw();
+  el.onclick = e => { const b = e.target.closest('.epa'); if (b) { n = +b.dataset.n; draw(); } };
+}
+
 /* ---------- carte illustree : une pastille par region, sur l'image img/monde.webp (1672 x 941) ---------- */
 const PINS = {select: [296, 833], where: [500, 825], tri: [815, 825], fn: [1160, 825], agg: [1470, 808], texte: [1388, 505], join: [1158, 505], dates: [755, 505], sub: [497, 512], dml: [240, 503], cte: [211, 245], win: [543, 229], rapport: [812, 243], perf: [1081, 262], avance: [1384, 236]};
 function renderMonde() {
@@ -2489,9 +2531,10 @@ function validate() {
   const nx = EX[EX.indexOf(ex) + 1];
   // Suite : la mission suivante si sa region est ouverte, sinon la premiere mission ouverte pas encore reussie
   const go = nx && unlocked(SKILLS.find(s => s.id === nx.s)) ? nx : EX.find(e => e.id !== ex.id && !S.done[e.id] && unlocked(SKILLS.find(s => s.id === e.s)));
-  fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${av('roux')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
+  fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${av('roux')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + etapesBtn(q) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
   renderCaps(); finRefresh(); save();
   $('fb').scrollIntoView({block: 'start', behavior: calme() ? 'auto' : 'smooth'}); // le message de reussite remonte en haut de l'ecran
+  if ($('bEtapes')) $('bEtapes').onclick = () => etapes(q, ex);
   if ($('goNext')) $('goNext').onclick = () => openEx(go.id);
   mood(first && (boss || ex.ph === 3) ? 'win' : 'happy');
   if (first) {
