@@ -462,6 +462,20 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 :root[data-calme] #amb,:root[data-calme] .conf{display:none!important}
 :root[data-calme] *{animation:none!important;transition:none!important}
 @media(min-width:861px){.nw .kbd{display:inline;margin-left:10px}.newwords{position:relative;gap:4px}.newwords #nwOk{position:absolute;right:12px;top:8px}}
+/* carte illustree */
+.cartb{margin-left:auto;min-height:38px;padding:4px 12px;font-size:14px}
+.mondeh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.mondeh h2{font-size:26px;color:var(--pink2)}
+.mondes{overflow-x:auto;border-radius:20px;border:2px solid var(--line2)}
+.mondew{position:relative;line-height:0}@media(max-width:860px){.mondew{min-width:720px}}.mondew img{width:100%;height:auto;display:block}
+.pin{position:absolute;width:5.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid transparent;background:none;padding:0;font-size:clamp(12px,1.3vw,20px);line-height:1;display:grid;place-items:center;cursor:pointer}
+.pin.open{border-color:#fff;box-shadow:0 0 0 3px var(--pink),0 0 14px 4px #ffffffb0}
+.pin.done{border-color:#ffe08a;box-shadow:0 0 10px 3px #ffe08a99}
+.pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pin .etoile{position:absolute;right:-22%;top:-26%}
+.pin .brume{position:absolute;left:50%;top:50%;width:520%;aspect-ratio:1.05;transform:translate(-50%,-66%);border-radius:50%;background:radial-gradient(closest-side,#55526ef5 40%,#55526ecc 66%,transparent);pointer-events:none;z-index:-1}
+.pin.locked{z-index:1}.pin.open,.pin.done{z-index:2}.pin.ici{z-index:3}
+.pin .ptete{position:absolute;left:50%;bottom:92%;width:150%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 3px 4px #0008);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.pin .ptete{animation:ptete 1.6s ease-in-out infinite alternate}@keyframes ptete{to{transform:translate(-50%,-7px)}}}
 </style>
 </head>
 <body>
@@ -503,8 +517,12 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 
   <div class="pane" id="p-mission" role="tabpanel">
    <div class="loading" id="boot">Kweri époussette la base de données de la coopérative…</div>
+   <div id="monde" hidden>
+    <div class="mondeh"><h2>Carte de Datalune</h2><button type="button" class="btn ghost" id="bMondeX">← Retour à la mission</button></div>
+    <div class="mondes"><div class="mondew"><img src="img/monde.webp" alt="Carte illustrée de Datalune : un sentier relie les 15 régions" decoding="async"><div id="pins"></div></div></div>
+   </div>
    <div id="mission" hidden>
-    <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div></div>
+    <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div><button type="button" class="btn ghost cartb" id="bMonde">🗺️ Carte</button></div>
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
@@ -2282,6 +2300,21 @@ $('regions').addEventListener('click', e => {
   if (!unlocked(sk)) { const miss = sk.pre.filter(p => !mastered(p)).map(p => REG[p][0]); fb('info', 'Route bloquée par le brouillard', 'Libère d\'abord : ' + esc(miss.join(' et ')) + '. Chaque région s\'appuie sur les précédentes.'); mood('sad'); return; }
   const ex = skillEx(sk.id); openEx((ex.find(x => !S.done[x.id]) || ex[0]).id);
 });
+
+/* ---------- carte illustree : une pastille par region, sur l'image img/monde.webp (1672 x 941) ---------- */
+const PINS = {select: [296, 833], where: [500, 825], tri: [815, 825], fn: [1160, 825], agg: [1470, 808], texte: [1388, 505], join: [1158, 505], dates: [755, 505], sub: [497, 512], dml: [240, 503], cte: [211, 245], win: [543, 229], rapport: [812, 243], perf: [1081, 262], avance: [1384, 236]};
+function renderMonde() {
+  const cur = EX.find(e => e.id === S.cur);
+  $('pins').innerHTML = SKILLS.map((sk, i) => {
+    const R = REG[sk.id], ex = skillEx(sk.id), n = ex.filter(e => S.done[e.id]).length, P = PINS[sk.id];
+    const st = n === ex.length ? 'done' : unlocked(sk) ? 'open' : 'locked', ici = cur && cur.s === sk.id;
+    return `<button type="button" class="pin ${st}${ici ? ' ici' : ''}" data-sk="${sk.id}" style="left:${(P[0] / 16.72).toFixed(2)}%;top:${(P[1] / 9.41).toFixed(2)}%" aria-label="${esc((i + 1) + '. ' + R[0] + ' : ' + (st === 'locked' ? 'dans la brume' : n + ' sur ' + ex.length))}" title="${esc(R[0] + ' · ' + n + '/' + ex.length)}">${st === 'locked' ? '<span class="brume"></span>🔒' : st === 'done' ? '<span class="etoile">⭐</span>' : ''}${ici ? pic('img/roux/roux-tete.webp', '🦊', 'ptete') : ''}</button>`;
+  }).join('');
+}
+function monde(on) { $('monde').hidden = !on; $('mission').hidden = on || !ready; if (on) renderMonde(); }
+$('bMonde').onclick = () => monde(true);
+$('bMondeX').onclick = () => monde(false);
+$('pins').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; monde(false); $('regions').querySelector(`[data-sk="${b.dataset.sk}"]`).click(); });
 
 /* ---------- fenêtres d'histoire ---------- */
 let modalNext = null;
