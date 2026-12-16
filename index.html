@@ -436,11 +436,13 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .subs{display:flex;gap:6px;padding:6px 12px 0;overflow-x:auto;justify-content:center}.subs[hidden]{display:none}
 .stab{flex:none;border:0;background:none;color:var(--mute);font-weight:800;font-size:14px;padding:6px 12px;border-radius:12px;min-height:40px;white-space:nowrap;border-bottom:3px solid transparent}
 .stab[aria-pressed=true]{color:var(--pink2);border-bottom-color:var(--pink)}
-.focusb{flex:none;border:2px dashed var(--line2);background:none;color:var(--mute);padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px;white-space:nowrap;min-height:36px}
-.focusb[aria-pressed=true]{border-style:solid;border-color:var(--pink);color:var(--pink2);background:var(--pinkbg)}
-@media(max-width:1100px){.focusb span{display:none}}
 @media(max-width:860px){.subs{justify-content:flex-start}.qhead{flex-wrap:wrap}.qhead>span:first-child{flex:1}.qhead .qtip{order:3;flex:1 0 100%;font-size:13px}}
-:root[data-focus] .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main";max-width:1180px}
+:root[data-focus] .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main"}
+.wrap{position:relative}
+.kwfold{position:absolute;z-index:5;top:40px;right:308px;width:30px;height:46px;padding:0;border-radius:12px;border:2px solid var(--line2);background:var(--panel);color:var(--ink);font:700 20px Fredoka;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--line2)}
+.kwfold:hover{border-color:var(--pink);color:var(--pink2)}
+:root[data-focus] .kwfold{right:0;width:auto;padding:0 8px;font-size:16px;border-radius:12px 0 0 12px}
+@media(max-width:860px){.kwfold{top:-12px;right:14px;width:44px;height:32px;transform:rotate(-90deg)}:root[data-focus] .kwfold{top:-12px;right:14px;height:32px;border-radius:12px;transform:none}}
 :root[data-focus] .wrap>.map,:root[data-focus] .wrap>.roux{display:none}
 .opt{display:flex;align-items:center;gap:10px;font-weight:700;min-height:40px}.opt input{width:20px;height:20px;accent-color:var(--pink)}
 /* ambiance par region : petales (Champs SELECTs) et lucioles (Bois d'OU ?) */
@@ -527,7 +529,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
     <div class="work">
      <div class="qbox" id="qbox">
-      <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="focusb" id="bFocus" aria-pressed="false" title="Mode concentration : cache la carte et le panneau de Kweri">🎯<span> Concentration</span></button><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
+      <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
       <button type="button" class="qprev" id="qprev" title="Clique pour agrandir"></button>
       <div id="zPuzzle" class="zone"><pre class="pz" id="pz"></pre><div class="opts" id="opts"></div></div>
       <div id="zOrder" class="zone"><div class="oans" id="oAns"></div></div>
@@ -631,7 +633,6 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <h2>Options</h2>
    <h3 class="ph3">🎬 Affichage</h3>
    <label class="opt"><input type="checkbox" id="oCalme"> Réduire les animations</label>
-   <label class="opt"><input type="checkbox" id="oFocus"> Mode concentration</label>
    <p class="kbd">Le son se règle avec le bouton 🔊 en haut.</p>
    <h3 class="ph3">🦊 Ma partie</h3>
    <p class="kbd" id="partieEtat"></p>
@@ -648,7 +649,8 @@ ORDER BY c.date_commande DESC;</textarea></div>
   </div>
  </section>
 
- <aside class="card roux" aria-label="Kweri et son équipement">
+ <button type="button" class="kwfold" id="bFocus" aria-expanded="true" aria-controls="kwPanel"></button>
+ <aside class="card roux" id="kwPanel" aria-label="Kweri et son équipement">
   <div class="rtalk" id="rTalk" title="Clique pour une autre blague">Psst… clique-moi pour une blague SQL !</div>
   <div class="stage"><svg id="fox" viewBox="-14 -26 228 254" data-mood="normal" role="img" aria-label="Kweri, le renard aventurier"></svg><div class="rbub" id="rBub" aria-hidden="true"></div><div class="fxb" id="fxBurst" aria-hidden="true"><i>✦</i><i>✦</i><i>⭐</i><i>✦</i><i>⭐</i><i>✦</i></div></div>
   <div class="rname"><h2>Kweri</h2><span class="hp" id="rHp" role="img"></span><span class="power" id="rPow">✦ 0</span></div>
@@ -2936,11 +2938,10 @@ const calme = () => VUE.calme || matchMedia('(prefers-reduced-motion: reduce)').
 function vueDraw() {
   const r = document.documentElement;
   r.toggleAttribute('data-focus', VUE.focus); r.toggleAttribute('data-calme', VUE.calme);
-  $('bFocus').setAttribute('aria-pressed', VUE.focus); $('oFocus').checked = VUE.focus; $('oCalme').checked = VUE.calme;
+  $('bFocus').setAttribute('aria-expanded', !VUE.focus); $('bFocus').textContent = VUE.focus ? '‹ 🦊' : '›'; $('bFocus').title = VUE.focus ? 'Montrer le panneau de Kweri' : 'Replier le panneau de Kweri'; $('bFocus').setAttribute('aria-label', $('bFocus').title); $('oCalme').checked = VUE.calme;
   try { localStorage.setItem('kweri-vue', JSON.stringify(VUE)); } catch (e) {}
 }
 $('bFocus').onclick = () => { VUE.focus = !VUE.focus; vueDraw(); };
-$('oFocus').onchange = () => { VUE.focus = $('oFocus').checked; vueDraw(); };
 $('oCalme').onchange = () => { VUE.calme = $('oCalme').checked; vueDraw(); };
 // Ambiance : 12 petits elements, stylés par region dans le CSS (petales aux Champs, lucioles au Bois)
 $('amb').innerHTML = Array.from({length: 12}, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 17) % 80 + 8}%;--t:${14 + (i * 7) % 11}s;--d:-${(i * 5) % 17}s"></i>`).join('');
