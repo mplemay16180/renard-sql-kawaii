@@ -486,7 +486,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
 .saveb{flex:none;position:relative}.brand .sonb{flex:none}@media(max-width:600px){.brand{gap:6px}.brand .sonb{width:38px;height:38px;font-size:17px}.brand h1 small{display:none}}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
-.qleft{display:flex;align-items:center;gap:8px}.qfoot .hintb{width:38px;height:38px;font-size:18px;align-self:center}.qbar{flex-wrap:wrap}.say{grid-template-columns:minmax(0,1fr)}.say>.avatar{display:none}.say .bubble{border-radius:20px}.qimg{float:right;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:120px;height:120px}}
+.capRev{font-size:14px;padding:5px 12px;margin:6px 0 0;display:block}.qleft{display:flex;align-items:center;gap:8px}.qfoot .hintb{width:38px;height:38px;font-size:18px;align-self:center}.qbar{flex-wrap:wrap}.say{grid-template-columns:minmax(0,1fr)}.say>.avatar{display:none}.say .bubble{border-radius:20px}.qimg{float:right;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:120px;height:120px}}
 </style>
 </head>
 <body>
@@ -614,7 +614,7 @@ ORDER BY c.date_commande DESC;</textarea></div>
 
   <div class="pane" id="p-caps" role="tabpanel" hidden>
    <h2>Capacités de Kweri</h2>
-   <p>Chaque mot SQL que Kweri utilise dans une mission réussie gagne des étoiles. Une capacité qui brille, c'est que Kweri commence à l'oublier : glisse-la dans une prochaine requête ! Touche un mot pour revoir sa définition.</p>
+   <p>Chaque mot SQL utilisé dans une mission réussie gagne des étoiles. Une capacité qui brille commence à s'effacer : touche-la pour la réviser. Touche un mot pour revoir sa définition.</p>
    <p class="gloss" id="capInfo" hidden></p>
    <div id="caps"></div>
   </div>
@@ -2729,10 +2729,19 @@ function renderCaps() {
   Object.keys(S.cap).concat(Object.keys(S.seen || {})).forEach(k => { if (!GL[k] || !/^[A-Z]/.test(k)) return; const sk = learnOf(k) || 'select'; (by[sk] = by[sk] || new Set()).add(k); });
   $('caps').innerHTML = SKILLS.filter(sk => by[sk.id]).map(sk => `<h3 class="caph">${REG[sk.id][1]} ${esc(REG[sk.id][0])}</h3><div class="capg">` + [...by[sk.id]].map(k => {
     const c = S.cap[k] || {n: 0, last: 0}, st = capStars(c.n), old = olds.has(k);
-    return `<button type="button" class="cap${old ? ' oubli' : ''}" data-cap="${esc(k)}"><code>${esc(k)}</code><span class="stars" aria-label="${st} étoiles sur 5">${'★'.repeat(st)}${'☆'.repeat(5 - st)}</span><small>${old ? 'Kweri l\'oublie… réutilise-la !' : c.n ? 'utilisée ' + c.n + ' fois' : 'pas encore utilisée'}</small></button>`;
+    return `<button type="button" class="cap${old ? ' oubli' : ''}" data-cap="${esc(k)}"><code>${esc(k)}</code><span class="stars" aria-label="${st} étoiles sur 5">${'★'.repeat(st)}${'☆'.repeat(5 - st)}</span><small>${old ? 'à réviser : touche-la' : c.n ? 'utilisée ' + c.n + ' fois' : 'pas encore utilisée'}</small></button>`;
   }).join('') + '</div>').join('') || '<p class="kbd">Réussis ta première mission pour débloquer tes premières capacités !</p>';
 }
-$('caps').addEventListener('click', e => { const b = e.target.closest('[data-cap]'); if (!b) return; glossLine(b.dataset.cap, 'capInfo'); });
+// Mission de revision d'une capacite : la plus ancienne mission reussie (region ouverte) dont la solution utilise ce mot
+function capMission(k) { return EX.filter(e => S.done[e.id] && unlocked(SKILLS.find(s => s.id === e.s)) && termsOf(e.sol).includes(k)).sort((a, b) => (S.done[a.id].at || 0) - (S.done[b.id].at || 0))[0]; }
+$('caps').addEventListener('click', e => {
+  const b = e.target.closest('[data-cap]'); if (!b) return;
+  const k = b.dataset.cap; glossLine(k, 'capInfo');
+  const m = b.classList.contains('oubli') && capMission(k);
+  if (m) $('capInfo').insertAdjacentHTML('beforeend', ` <button type="button" class="btn ghost capRev" data-rev="${esc(m.id)}">🔁 Réviser avec « ${esc(m.t)} »</button>`);
+  $('capInfo').scrollIntoView({block: 'nearest'});
+});
+$('capInfo').addEventListener('click', e => { const b = e.target.closest('[data-rev]'); if (!b) return; tab('p-mission'); openEx(b.dataset.rev); $('mission').scrollIntoView({block: 'start'}); });
 function termsOf(sql, etoile) { const out = []; for (const t of CORE.sqlTokens(sql)) { const k = t === '*' && etoile ? '*' : glKey(t); if (k && (/^[A-Z]/.test(k) || k === '*' && etoile) && !out.includes(k)) out.push(k); } return out; }
 function markSeen(ex) { S.seen = S.seen || {}; for (const k of termsOf(ex.sol, true)) S.seen[k] = 1; }
 function newWords(ex) {
