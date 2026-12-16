@@ -78,10 +78,11 @@ Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les vil
 | IV | Le Cœur de la Trame | Jardin d'INSERTitude, Forge de l'Index Pointé |
 | V | La Dernière Lumière | Palais du Tableau de Bord (défi final face à Noctis) |
 
-- Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie, Boris, Plume, Noctis…).
+- Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie Hérisson, Boris, Plume, Noctis…).
 - Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
 - L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
 - À chaque première réussite, Roux commente l'enquête en une phrase.
+- Le décor change avec la région : chaque région a son grand paysage peint, en fond de page et derrière Roux (un paysage d'accueil pendant le prologue). Chaque paysage est gardé pour le hors ligne dès la première visite de sa région.
 - Roux est peint : les objets équipés s'ajoutent sur lui en calques. Comme son visage est fixe, il réagit avec son corps et une petite bulle : il respire et se balance au repos, saute avec des étincelles quand une mission est réussie (✨ 💛), penche la tête quand ça rate (? 💧), fait un double saut sous une pluie d'étoiles après un défi de gardien (🎉) et montre une ampoule pour un indice (💡). Avec les animations réduites du système, seules les bulles restent.
 
 ## Les trucs de pro
@@ -218,7 +219,8 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `icon-192.png`, `icon-512.png` | Les icônes |
 | `img/` | Les 16 illustrations des scènes de l'histoire (format WebP) |
 | `img/roux/` | Roux peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
-| `img/regions/` | Les paysages des 15 régions |
+| `img/regions/` | Les vignettes des 15 régions (carte et introductions) |
+| `img/fonds/` | Les 16 grands paysages de fond (15 régions et l'accueil) |
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 

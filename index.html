@@ -366,6 +366,63 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
  @keyframes rain{0%{opacity:0;top:-8%;transform:rotate(0)}15%{opacity:1}100%{opacity:0;top:88%;transform:rotate(200deg)}}
 }
 .bubble .ask{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed var(--line);font-weight:800;font-size:16px;color:var(--ink)}.bubble .ask::before{content:"🎯 Ta mission : ";color:var(--pink2)}
+
+/* ---------- Kweri : paysages de Datalune (fond de page et decor de Roux) ---------- */
+:root[data-paysage] {
+ --brume: light-dark(#fff4de24,#100c31a6);
+ --verre: light-dark(#fffaf0e6,#231c32eb);
+ --liseret: light-dark(#fff9e3c9,#e3cbff49);
+ --ancre:50%;
+}
+:root[data-paysage] body {
+ background: var(--bg) linear-gradient(var(--brume),var(--brume)) center/cover fixed;
+ background-image: linear-gradient(var(--brume),var(--brume)),var(--paysage,none);
+ background-repeat:no-repeat;
+ background-position:center,center;
+}
+:root[data-paysage] :is(.top,.wrap>.card) {
+ border-color:var(--liseret);box-shadow:0 9px 26px #120c3026,inset 0 1px 0 #ffffff36;
+}
+:root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top) {
+ background:var(--verre);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+}
+:root[data-paysage] .wrap>.play {background:var(--panel)}
+:root[data-paysage] .ed {background:var(--code)}
+:root[data-paysage] .roux .stage {
+ background:radial-gradient(ellipse at 50% 56%,#ffe6b999,transparent 70%),var(--paysage,none) var(--ancre) center/cover;
+ background-color:var(--skybg);isolation:isolate
+}
+:root[data-paysage] .roux .stage::after {background:radial-gradient(ellipse,#27153175,transparent 68%);bottom:0;height:13%}
+:root[data-paysage] .roux #fox {filter:drop-shadow(0 3px 4px #281c3580)}
+@media(min-width:1380px){
+ :root[data-paysage] :is(.top,.wrap){width:calc(100% - clamp(76px,8vw,190px))}
+ :root[data-paysage] .wrap{padding-inline:0}
+}
+@media(max-width:860px){
+ :root[data-paysage] body{background-attachment:scroll;background-size:100% 100%,auto 100svh;background-position:center,center top}
+ :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top){backdrop-filter:none;background:var(--panel)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top){background:var(--panel);backdrop-filter:none}
+}
+/* Régions */
+:root[data-paysage="select"]{--paysage:url("img/fonds/select.webp");--ancre:12%}
+:root[data-paysage="where"]{--paysage:url("img/fonds/where.webp");--ancre:86%}
+:root[data-paysage="tri"]{--paysage:url("img/fonds/tri.webp");--ancre:75%}
+:root[data-paysage="fn"]{--paysage:url("img/fonds/fn.webp");--ancre:6%}
+:root[data-paysage="agg"]{--paysage:url("img/fonds/agg.webp");--ancre:4%}
+:root[data-paysage="texte"]{--paysage:url("img/fonds/texte.webp");--ancre:90%}
+:root[data-paysage="join"]{--paysage:url("img/fonds/join.webp");--ancre:43%}
+:root[data-paysage="dates"]{--paysage:url("img/fonds/dates.webp");--ancre:95%}
+:root[data-paysage="sub"]{--paysage:url("img/fonds/sub.webp");--ancre:88%}
+:root[data-paysage="cte"]{--paysage:url("img/fonds/cte.webp");--ancre:95%}
+:root[data-paysage="win"]{--paysage:url("img/fonds/win.webp");--ancre:0%}
+:root[data-paysage="rapport"]{--paysage:url("img/fonds/rapport.webp");--ancre:98%}
+:root[data-paysage="dml"]{--paysage:url("img/fonds/dml.webp");--ancre:9%}
+:root[data-paysage="perf"]{--paysage:url("img/fonds/perf.webp");--ancre:97%}
+:root[data-paysage="avance"]{--paysage:url("img/fonds/avance.webp");--ancre:88%}
+:root[data-paysage="accueil"]{--paysage:url("img/fonds/accueil.webp");--ancre:95%}
+
 </style>
 </head>
 <body>
@@ -1305,7 +1362,7 @@ const SCENES = {
 ],
 [
 "boris",
-"Alors je renvoie tout ? Si Mamie reçoit deux chariots, on aura des tartes pour trois hivers."
+"Alors je renvoie tout ? Si Mamie Hérisson reçoit deux chariots, on aura des tartes pour trois hivers."
 ],
 [
 "roux",
@@ -1388,7 +1445,7 @@ const SCENES = {
 "l": [
 [
 "recit",
-"Mamie dépose un couvercle poisseux à côté du reçu de Boris. Sur les deux, la même encoche en forme d’oreille."
+"Mamie Hérisson dépose un couvercle poisseux à côté du reçu de Boris. Sur les deux, la même encoche en forme d’oreille."
 ],
 [
 "mamie",
@@ -1410,7 +1467,7 @@ const SCENES = {
 "btn": "Vers la forêt"
 }
 ],
-"clue": "Le couvercle et le reçu concordent. Mamie a reçu le miel. La route des réponses est barrée sur la carte."
+"clue": "Le couvercle et le reçu concordent. Mamie Hérisson a reçu le miel. La route des réponses est barrée sur la carte."
 },
 "a2": {
 "act": 2,
@@ -1449,7 +1506,7 @@ const SCENES = {
 "l": [
 [
 "recit",
-"Au bas de la pile, Lila trouve un reçu signé par Mamie. Au verso, une consigne à l’encre noire exige de retenir les réponses incertaines."
+"Au bas de la pile, Lila trouve un reçu signé par Mamie Hérisson. Au verso, une consigne à l’encre noire exige de retenir les réponses incertaines."
 ],
 [
 "mina",
@@ -1662,7 +1719,7 @@ const SCENES = {
 ],
 [
 "recit",
-"Au marché, Boris accroche le reçu taché de miel à côté de la réponse de Mamie."
+"Au marché, Boris accroche le reçu taché de miel à côté de la réponse de Mamie Hérisson."
 ]
 ]
 },
@@ -1739,7 +1796,7 @@ const QUEST = {
 "where-4": "J'ai retrouvé sous mon établi le calendrier de l'année de la fête. Le chariot devait partir cette année-là.",
 "where-5": "Ma copieuse sent l'érable. Enfin… mon déjeuner aussi. Quels produits pourraient avoir collé dessus ?",
 "where-6": "Quand une ville manque, mon facteur fait demi-tour. À qui rendre ces enveloppes sans adresse ?",
-"tri-1": "Si mon panier chavire sur le chemin de Mamie, je veux savoir quel paquet rattraper en premier.",
+"tri-1": "Si mon panier chavire sur le chemin de Mamie Hérisson, je veux savoir quel paquet rattraper en premier.",
 "tri-2": "Chaque bureau veut vérifier ses enveloppes de paie dans le même ordre que le registre. Sinon, on se dispute.",
 "tri-r1": "Une cliente compte sa monnaie entre deux étals : un miel ou une tisane ? On lui donne un coup de patte ?",
 "tri-3": "Mon panier n'a que trois cases renforcées, pour les paquets les plus chers. Lesquels y vont ?",
@@ -1858,10 +1915,10 @@ const SUCCES = {
 "tri-r1": "Du moins cher au plus cher. Elle choisit sans recompter trois fois.",
 "tri-3": "Trois cases, trois trésors. Le reste voyage dans la paille.",
 "tri-4": "Les cinq noms retrouvent leur place. J'attache les pages avec un ruban.",
-"fn-1": "Chaque nom complet sur sa ligne. Mamie peut signer ses cartes.",
+"fn-1": "Chaque nom complet sur sa ligne. Mamie Hérisson peut signer ses cartes.",
 "fn-2": "En majuscules, avec la longueur à côté. Aucune lettre ne finira dans le sirop.",
 "fn-3": "« Inconnue », c'est honnête. Mieux vaut un mot clair qu'un trou dans le reçu.",
-"fn-4": "Chaque pot a sa clochette. Mamie saura quoi commander avant la fête.",
+"fn-4": "Chaque pot a sa clochette. Mamie Hérisson saura quoi commander avant la fête.",
 "fn-r1": "Vétérans d'un côté, recrues de l'autre. Tout le monde sourit sur la photo.",
 "fn-5": "Une année par personne. La bannière aura toutes ses étoiles.",
 "fn-6": "Le même dernier jour sert de repère à toute la fête. Plus de sablier capricieux.",
@@ -2212,7 +2269,7 @@ function playScene(id, next, replay) {
   page(0);
 }
 function prologue() {
-  playScene('prologue', () => { const back = S.prologue; S.prologue = 1; S.sc.a1 = 1; save(); if (back && S.intro[curEx.s]) checkActs(); else introRegion(curEx.s); });
+  playScene('prologue', () => { document.documentElement.dataset.paysage = curEx.s; const back = S.prologue; S.prologue = 1; S.sc.a1 = 1; save(); if (back && S.intro[curEx.s]) checkActs(); else introRegion(curEx.s); });
 }
 function introRegion(id) {
   const a = actOf(id);
@@ -2262,6 +2319,7 @@ function openEx(id) {
   if (!unlocked(sk)) { const first = EX.find(e => unlocked(SKILLS.find(s => s.id === e.s)) && !S.done[e.id]) || EX[0]; if (first.id !== id) return openEx(first.id); }
   if (curEx && curEx.id !== ex.id && $('ed').value.trim() && !S.done[curEx.id]) S.drafts[curEx.id] = $('ed').value;
   curEx = ex; S.cur = ex.id;
+  document.documentElement.dataset.paysage = (!S.prologue || !S.sc.prologue) ? 'accueil' : ex.s; // decor de la region
   const R = REG[ex.s], list = skillEx(ex.s), boss = isBoss(ex);
   $('rPill').innerHTML = `<span>${R[1]}</span>${esc(R[0])}`;
   $('chips').innerHTML = list.map((e, i) => `<button class="chip${S.done[e.id] ? ' ok' : ''}${e === ex ? ' cur' : ''}${isBoss(e) ? ' boss' : ''}" data-ex="${e.id}" aria-label="Mission ${i + 1}${isBoss(e) ? ', défi du gardien' : ''}">${isBoss(e) ? '👑' : i + 1}</button>`).join('');
