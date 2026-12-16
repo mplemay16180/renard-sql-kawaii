@@ -479,7 +479,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
-    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span><div class="cols" id="cols"></div></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
+    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
     <div class="newwords" id="newWords" hidden></div>
     <div class="work">
      <div class="qbox" id="qbox">
@@ -2312,7 +2312,6 @@ function table(res, el, extra = '') {
   $(el).innerHTML = `<div class="meta">${res.values.length} ligne(s)${res.values.length > 200 ? ', 200 affichées' : ''}${extra ? ' · ' + extra : ''}</div><div class="scroll"><table><thead><tr>${res.columns.map(c => '<th>' + esc(c) + '</th>').join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.map(v => v === null ? '<td class="null">NULL</td>' : typeof v === 'number' ? '<td class="n">' + esc(num(v)) + '</td>' : '<td>' + esc(v) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
 }
 const trNote = tr => tr && tr.notes.length ? `<details><summary>Traduction SQLite (${esc(tr.notes.join(', '))})</summary><pre>${esc(tr.stmts.join(';\n') + ';')}</pre></details>` : '';
-const colsCache = {};
 
 let curEx = null;
 function openEx(id) {
@@ -2341,9 +2340,6 @@ function openEx(id) {
   $('mStory').textContent = ex.b;
   solBtn();
   $('mAsk').textContent = ex.a; // la consigne exacte, sous la replique du personnage
-  if (!(ex.id in colsCache)) colsCache[ex.id] = CORE.expectedCols(mk, ex);
-  const cols = colsCache[ex.id];
-  $('cols').hidden = !cols; $('cols').innerHTML = cols ? '<span>Colonnes attendues</span>' + cols.map(c => '<code>' + esc(c) + '</code>').join('') : '';
   $('ed').value = S.drafts[ex.id] ?? (S.done[ex.id] && S.done[ex.id].q) ?? '';
   PZ = null; OR = null; setMode(S.mode); $('gloss').hidden = true; newWords(ex); finRefresh();
   clearFb(); $('res').innerHTML = ''; foldQ(false); try { edA.reset(); } catch (e) {}
@@ -3037,6 +3033,9 @@ const SON = (() => {
     if (k === 'mus' && cur && v) cur.g.gain.setTargetAtTime(v / 100, ctx.currentTime, .1); else if (k !== 'fx') musique(want);
   }
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : P.on && ctx.resume(); });
+  // Apres un rechargement, le navigateur garde le son suspendu jusqu'au premier geste : on le reveille la
+  const reveil = () => { if (ctx && P.on && ctx.state === 'suspended' && !document.hidden) ctx.resume(); };
+  document.addEventListener('pointerdown', reveil, true); document.addEventListener('keydown', reveil, true);
   return {P, musique, fx, set};
 })();
 function sonDraw() { $('bSon').textContent = SON.P.on ? '🔊' : '🔇'; $('bSon').setAttribute('aria-label', SON.P.on ? 'Réglages du son' : 'Activer le son'); $('sonOn').checked = SON.P.on; $('sonMus').value = SON.P.mus; $('sonFx').value = SON.P.fx; }
