@@ -2663,7 +2663,7 @@ function drawOrder() {
   $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')', ';'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div>';
   finRefresh();
 }
-function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); const m = OR.bank[k].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
+function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); }
 let DR = null; // glisser-deposer en cours
 function dropIndex(x, y) {
   const els = [...$('oAns').querySelectorAll('.tile')].filter(t => t !== DR.el);
@@ -2701,7 +2701,7 @@ $('oAns').addEventListener('pointerup', e => {
   if (!DR) return; const d = DR; DR = null; tileUp = {t: Date.now(), x: e.clientX, y: e.clientY};
   if (d.on) { orderMove(d.j, d.to); return; }
   // simple toucher : choisir un morceau, puis toucher celui devant lequel le mettre
-  if (OR.sel < 0) { OR.sel = d.j; drawOrder(); const m = OR.bank[OR.ord[d.j]].t.match(GL_RE); if (m) glossLine(m[0].replace(/\s+/g, ' ')); }
+  if (OR.sel < 0) { OR.sel = d.j; drawOrder(); }
   else if (OR.sel === d.j) { OR.sel = -1; drawOrder(); }
   else orderMove(OR.sel, d.j > OR.sel ? d.j - 1 : d.j);
 });

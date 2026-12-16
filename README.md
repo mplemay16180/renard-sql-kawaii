@@ -56,7 +56,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 ### Aides
 
 - **Colonnes attendues** : sous la consigne, les colonnes que le résultat doit contenir.
-- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Kweri l'explique avec un exemple. Les mots soulignés en pointillé s'expliquent d'un clic.
+- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Kweri l'explique avec un exemple.
 - **Définitions** : toucher un mot-clé montre sa définition, un exemple et la région où on l'a appris.
 - **Aide à la saisie** (mode écriture libre) : tables, colonnes, mots-clés et symboles à cliquer, débloqués au fil des régions.
 
