@@ -7,7 +7,7 @@ Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le S
 - 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
 - Une histoire en 5 actes, illustrée et peinte, avec des gardiens à convaincre et des objets qui habillent Roux et le rendent plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
-- Interface large pour ordinateur, thème clair ou sombre
+- Interface large pour ordinateur, thème sombre pour tout le monde, paysages derrière des panneaux translucides
 
 ## Sommaire
 
@@ -162,7 +162,6 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 - **📚 Schéma** : les tables et leurs colonnes, avec un bouton Aperçu.
 - **📝 Aide-mémoire** : ce que le jeu traduit de SQL Server et les différences à connaître.
 - **🏆 Trophées** : 14 trophées, le résumé de la progression et le transfert de progression.
-- **🌙 / ☀️** (en haut à droite) : thème clair ou sombre. Par défaut, le jeu suit le thème de l'ordinateur.
 
 ## La base de données du jeu
 
