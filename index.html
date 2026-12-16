@@ -485,6 +485,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
 .saveb{flex:none;position:relative}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
+.qimg{float:right;width:112px;height:112px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -526,7 +527,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
-    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
+    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><img class="qimg" id="qImg" alt="" hidden><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
     <div class="work">
      <div class="qbox" id="qbox">
       <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
@@ -2445,6 +2446,8 @@ function openEx(id) {
   $('sayWho').textContent = boss || ex.ph ? R[2] : gv[0];
   $('mStory').textContent = ex.b;
   solBtn();
+  // petite illustration de la quete : img/quetes/<id>.webp, chargee a la demande ; rien si le fichier manque
+  { const q = $('qImg'); q.hidden = true; q.onload = () => { q.hidden = false; }; q.onerror = () => { q.hidden = true; }; q.src = 'img/quetes/' + ex.id + '.webp'; }
   $('mAsk').textContent = ex.a; // la consigne exacte, sous la replique du personnage
   $('ed').value = S.drafts[ex.id] ?? (S.done[ex.id] && S.done[ex.id].q) ?? '';
   PZ = null; OR = null; setMode(S.mode); $('gloss').hidden = true; newWords(ex); finRefresh();
