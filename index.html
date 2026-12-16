@@ -109,9 +109,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .slotlbl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:11px;text-align:center;color:var(--mute);font-weight:800;margin-top:3px}
 
 /* onglets */
-.tabs{display:flex;gap:4px;padding:10px 10px 0;overflow-x:auto;background:linear-gradient(180deg,var(--soft),var(--panel))}
-.tab{flex:none;border:0;background:none;color:var(--mute);padding:9px 15px;border-radius:16px 16px 0 0;font-weight:800;white-space:nowrap;min-height:44px}
-.tab[aria-selected=true]{background:var(--pinkbg);color:var(--pink2)}
+.tabs{display:flex;gap:6px;padding:12px 12px 4px;overflow-x:auto;background:linear-gradient(180deg,var(--soft),var(--panel))}
+.tab{flex:none;border:2px solid var(--line2);background:var(--panel);color:var(--mute);padding:7px 14px;border-radius:99px;font-weight:800;white-space:nowrap;min-height:44px;box-shadow:0 2px 0 var(--line2)}
+.tab[aria-selected=true]{background:var(--pinkbg);color:var(--pink2);border-color:var(--pink)}
 .pane{padding:18px clamp(14px,2.2vw,28px) 26px}
 .pane[hidden]{display:none}
 .pane>h2{font-size:26px;color:var(--pink2)}
@@ -136,7 +136,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hp{height:12px;border-radius:99px;background:var(--panel);overflow:hidden;margin-top:4px}
 .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b8f,#ffb88c);transition:width 1.2s cubic-bezier(.3,.9,.3,1)}
 .boss small{font-size:13px;color:var(--mute);font-weight:700}
-.say{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;margin:14px 0 8px}
+.hintb{width:44px;height:44px;border-radius:50%;border:2px solid var(--sun2);background:var(--sunbg);font-size:20px;padding:0;cursor:pointer;box-shadow:0 3px 0 var(--line2);align-self:start}.hintb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line2)}
+.say{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start;margin:14px 0 8px}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--pinkbg);display:grid;place-items:center;font-size:30px;border:3px solid var(--rim);box-shadow:0 3px 0 var(--line2)}
 .avatar svg{width:50px;height:50px}
 .bubble{background:var(--panel);border:2px solid var(--line);border-radius:6px 20px 20px 20px;padding:10px 16px;font-weight:700;font-size:17px}
@@ -151,7 +152,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 #modeTip{margin:6px 0 10px}
 .kbd{font-size:13px;color:var(--mute);font-weight:600}
 .work{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}.qhead .qtip{flex:1;margin:0;font-weight:600}.btn[hidden]{display:none}
 .fold{border:2px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .fold:hover{border-color:var(--pink)}
 .qprev{display:none;width:100%;text-align:left;background:var(--code);color:var(--codeink);border:2px solid var(--line2);border-radius:16px;padding:10px 14px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-variant-ligatures:none}
@@ -314,7 +315,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 @media (prefers-reduced-motion:no-preference){#fox .flap{transform-origin:66px 150px;animation:flap 2.6s ease-in-out infinite}@keyframes flap{50%{transform:rotate(-8deg)}}}
 #fox .mote{filter:drop-shadow(0 0 4px #fff3a0)}
 @media (prefers-reduced-motion:no-preference){#fox .mote{animation:mote 3.2s ease-in-out infinite alternate}#fox .m2{animation-delay:-1.1s}#fox .m3{animation-delay:-2s}@keyframes mote{from{transform:translateY(0);opacity:.55}to{transform:translateY(-8px);opacity:1}}}
-@media(min-width:861px){.tabs{flex-wrap:wrap;overflow-x:visible}}
+@media(min-width:861px){.tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center}}
 
 /* ---------- Kweri : images peintes ---------- */
 .rhead{width:58px;height:58px;flex:none;border-radius:50%;object-fit:cover;background:var(--pinkbg);border:3px solid var(--rim)}
@@ -477,17 +478,16 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
-    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span><div class="cols" id="cols"></div></div></div>
+    <div class="say"><div class="avatar" id="sayAv"></div><div class="bubble"><span class="who" id="sayWho"></span><span id="mStory"></span><span class="ask" id="mAsk"></span><div class="cols" id="cols"></div></div><button type="button" class="hintb" id="bHint" aria-label="Demander un indice" title="Indice">💡</button></div>
     <div class="newwords" id="newWords" hidden></div>
-    <p class="kbd" id="modeTip"></p>
     <div class="work">
      <div class="qbox" id="qbox">
-      <div class="qhead"><span>✏️ Ta requête</span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
+      <div class="qhead"><span>✏️ Ta requête</span><span class="kbd qtip" id="modeTip"></span><button type="button" class="fold" id="bFold" aria-expanded="true" aria-controls="qbox">Réduire ▴</button></div>
       <button type="button" class="qprev" id="qprev" title="Clique pour agrandir"></button>
       <div id="zPuzzle" class="zone"><pre class="pz" id="pz"></pre><div class="opts" id="opts"></div></div>
       <div id="zOrder" class="zone"><div class="oans" id="oAns"></div></div>
       <div id="zFree" class="zone">
-       <div class="edwrap"><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="-- Écris ta requête ici (Ctrl+Entrée pour essayer)"></textarea></div>
+       <div class="edwrap"><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="-- Écris ta requête ici (Ctrl+Entrée pour valider)"></textarea></div>
        <details class="help" id="help"><summary>Aide à la saisie : symboles, tables et mots-clés</summary><div class="blocks" id="blk"></div></details>
       </div>
       <div class="qfoot">
@@ -502,10 +502,8 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
      <div>
       <p class="gloss" id="gloss" hidden aria-live="polite"></p>
       <div class="row">
-       <button class="btn alt" id="bTry">Essayer</button>
        <button class="btn go" id="bCheck">Valider la mission</button>
-       <button class="btn ghost" id="bHint">💡 Indice</button>
-       <button class="btn ghost" id="bSol">Voir la solution</button>
+       <button class="btn ghost" id="bSol" hidden>Voir la solution</button>
       </div>
       <div class="fb" id="fb" aria-live="polite"></div>
      </div>
@@ -2064,7 +2062,9 @@ const KEY = 'renard-sql-kawaii-v1';
 const fresh = () => ({v: 1, xp: 0, done: {}, streak: 0, best: 0, clean: 0, badges: {}, cur: EX[0].id, drafts: {}, upd: 0, mode: 'ordre', gl: 0, glTot: 0, items: {}, eq: {}, intro: {}, prologue: 0, sc: {}});
 let S = fresh();
 try { const l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (l && l.v === 1) S = Object.assign(fresh(), l); } catch (e) {}
-const tries = {}, hinted = {}, shield = {};
+const tries = {}, hinted = {}, shield = {}, errs = {};
+// « Voir la solution » : seulement apres 3 erreurs (ou pour relire une mission deja reussie)
+const solBtn = () => { $('bSol').hidden = !(S.done[curEx.id] || (errs[curEx.id] || 0) >= 3); };
 let remote = null, saving = false, again = false, saveT = 0;
 
 function setSave(t) { $('save').textContent = 'Sauvegarde : ' + t; $('partieEtat').textContent = 'Ta partie est gardée ' + t + '.'; }
@@ -2331,6 +2331,7 @@ function openEx(id) {
   $('sayAv').innerHTML = boss || ex.ph ? gd(ex.s) : av((GIVER[ex.s] || ['roux'])[0]);
   $('sayWho').textContent = boss || ex.ph ? R[2] : gv[0];
   $('mStory').textContent = ex.b;
+  solBtn();
   $('mAsk').textContent = ex.a; // la consigne exacte, sous la replique du personnage
   if (!(ex.id in colsCache)) colsCache[ex.id] = CORE.expectedCols(mk, ex);
   const cols = colsCache[ex.id];
@@ -2373,18 +2374,6 @@ function foldQ(on) {
 }
 $('bFold').onclick = () => foldQ(!$('qbox').classList.contains('folded'));
 $('qprev').onclick = () => { foldQ(false); if (S.mode === 'libre') $('ed').focus(); };
-function tryRun() {
-  if (!ready) return;
-  const q = getQuery(); if (q === null) return; if (!CORE.mask(q).trim()) { fb('info', '', 'Écris une requête d\'abord !'); return; }
-  try {
-    const d = CORE.makeDB(mk); if (curEx.setup) CORE.runAll(d, curEx.setup);
-    const r = CORE.runAll(d, q);
-    clearFb();
-    table(r.res, 'res', (r.res ? '' : r.nonSelect + ' instruction(s) exécutée(s), aucun tableau renvoyé. ') + 'essai, non validé');
-    $('res').insertAdjacentHTML('beforeend', trNote(r.tr));
-    if (r.res) foldQ(true);
-  } catch (e) { fb('bad', 'Oups', esc(CORE.friendly(e.message))); $('res').innerHTML = ''; mood('sad'); }
-}
 function validate() {
   if (!ready) return;
   const ex = curEx, q = getQuery(); if (q === null) return;
@@ -2394,11 +2383,12 @@ function validate() {
   if (!r.ok) {
     let saved = '';
     if (CORE.mask(q).trim() && !S.done[ex.id]) {
+      errs[ex.id] = (errs[ex.id] || 0) + 1; solBtn();
       if ((shield[ex.id] || 0) < stats().co) { shield[ex.id] = (shield[ex.id] || 0) + 1; saved = '<div class="tip">🛡️ Ton Courage te protège : ta série et ton bonus du premier coup sont saufs (' + shield[ex.id] + '/' + stats().co + ').</div>'; }
       else { tries[ex.id] = (tries[ex.id] || 0) + 1; S.streak = 0; renderHeader(); save(); }
     }
     if (boss && !S.done[ex.id]) { $('boss').classList.remove('hit'); void $('boss').offsetWidth; $('boss').classList.add('hit'); $('bossT').textContent = R[2] + ' : « ' + pick(['Ha ! Même pas mal !', 'Essaie encore, petite patte !', 'Mes données sont plus rusées que toi !', 'Raté ! Tu veux un indice ?']) + ' »'; }
-    fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Essaie le bouton Indice.</div>' : ''));
+    fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Touche l\'ampoule 💡 à côté de la mission.' + (errs[ex.id] === 3 ? ' Le bouton « Voir la solution » est aussi apparu.' : '') + '</div>' : ''));
     mood('sad'); return;
   }
   if (ex.ph === 3) {
@@ -2414,7 +2404,7 @@ function validate() {
     if (st.xp) { const b = Math.round(gain * st.xp / 100); gain += b; parts.push('+' + b + ' de Sagesse'); }
     if (!hinted[ex.id] && !tries[ex.id]) S.clean++;
     gl = Math.round(ex.xp / 2 * (1 + st.ch / 100)) * (boss ? 2 : 1);
-    S.xp += gain; S.gl += gl; S.glTot = (S.glTot || 0) + gl; S.done[ex.id] = {xp: gain, q, at: Date.now()};
+    S.xp += gain; S.gl += gl; S.glTot = (S.glTot || 0) + gl; S.done[ex.id] = {xp: gain, q, at: Date.now()}; solBtn();
   }
   if (!first && ex.ph && !S.done[ex.id].sol) S.done[ex.id].q = q;
   delete S.drafts[ex.id]; markSeen(ex); $('newWords').hidden = true;
@@ -2441,7 +2431,7 @@ function validate() {
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
 const MULT = {ordre: 1, libre: 1.1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
-const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux.', libre: 'Ctrl+Entrée pour essayer, Ctrl+Maj+Entrée pour valider.'};
+const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux.', libre: 'Ctrl+Entrée pour valider.'};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
 /* ---------- sac et boutique ---------- */
@@ -2730,7 +2720,6 @@ function getQuery() {
   }
   return $('ed').value;
 }
-$('bTry').onclick = tryRun;
 $('bCheck').onclick = validate;
 $('bHint').onclick = () => { hinted[curEx.id] = true; fb('info', 'Indice de Kweri', esc(curEx.h) + (S.done[curEx.id] ? '' : '<div class="kbd">' + (hintCut() ? 'Cette mission rapportera ' + hintCut() + ' % d\'XP en moins. Équipe des objets de Flair pour réduire la pénalité !' : 'Indice gratuit grâce à ton Flair 👃 !') + '</div>')); mood('hint'); };
 $('bSol').onclick = () => {
@@ -2742,7 +2731,7 @@ $('bSol').onclick = () => {
 };
 $('ed').addEventListener('keydown', e => {
   if (!$('ed').parentNode.querySelector('.ac').hidden && !(e.key === 'Enter' && (e.ctrlKey || e.metaKey))) return;
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.shiftKey ? validate() : tryRun(); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); validate(); }
   else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('    ', a, t.selectionEnd, 'end'); }
 });
 let draftT = 0;

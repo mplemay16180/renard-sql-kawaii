@@ -47,10 +47,9 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 
 ### Les boutons
 
-- **Essayer** (`Ctrl+Entrée`) : exécute la requête et montre le résultat, sans valider.
 - **Valider la mission** (`Ctrl+Maj+Entrée`) : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution.
-- **💡 Indice** : un coup de patte, qui réduit les XP de la mission (moins avec du Flair).
-- **Voir la solution** : débloque la suite, mais sans XP et en remettant la série à zéro.
+- **💡 (l'ampoule à côté de la mission)** : un indice, qui réduit les XP de la mission (moins avec du Flair).
+- **Voir la solution** : apparaît après 3 erreurs. Débloque la suite, mais sans XP et en remettant la série à zéro.
 
 ### Aides
 
