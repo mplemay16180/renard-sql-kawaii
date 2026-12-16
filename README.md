@@ -229,4 +229,5 @@ Les solutions des 111 missions ont été vérifiées dans le vrai moteur sql.js,
 
 1. Remplacer `index.html` (et les autres fichiers modifiés) dans le dépôt.
 2. Dans `sw.js`, changer la ligne `const VERSION = 'kweri-v…'` pour un nouveau numéro, sinon l'application installée garde l'ancienne copie.
+   Les images et le moteur SQL sont gardés à part (`const FIXE = 'kweri-fixe-v1'`) pour ne pas être retéléchargés à chaque version : changer ce nom seulement si une image déjà publiée est remplacée sous le même nom de fichier.
 3. Publier (dans PowerShell, depuis le dossier du dépôt : `publier "message"`). GitHub Pages se met à jour en 1 à 2 minutes ; l'application installée prend la nouvelle version à la réouverture suivante.

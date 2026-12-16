@@ -18,13 +18,13 @@
    COLOUR and TYPE: crème rosé dominant, rose bonbon en accent, menthe/lavande/pêche en touches ; Fredoka (rondes) pour les titres, Nunito pour le texte, JetBrains Mono pour le SQL.
    LAYOUT: écran large : carte à gauche, aventure au centre (consigne + éditeur | résultats), Roux et son équipement à droite. */
 :root{color-scheme:dark;
---bg:light-dark(#fff6f9,#1d1626);--panel:light-dark(#ffffff,#2a2135);--soft:light-dark(#fffafc,#322840);--ink:light-dark(#4a3651,#f7eaf3);--mute:light-dark(#8f7a98,#b9a7c6);--line:light-dark(#f6dce7,#3d3050);--line2:light-dark(#efc9da,#4b3b60);
---pink:#ff8fb1;--pink2:light-dark(#d9487c,#ff8fb8);--pinkbg:light-dark(#ffe8f0,#46283f);--peach:light-dark(#ffb88c,#c97a55);--peachbg:light-dark(#fff0e6,#45302a);--mint:#7fd6b9;--mintbg:light-dark(#e5f8f1,#1f3a35);--mint2:light-dark(#2c8f6c,#8fe3c6);
---lav:light-dark(#c3b1f0,#7d68c4);--lavbg:light-dark(#f1ecff,#30294b);--lav2:light-dark(#6e55b8,#cbbcf6);--sky:#9fd3f7;--skybg:light-dark(#e9f6ff,#1f2c45);--sun:#ffd66b;--sunbg:light-dark(#fff7dc,#3f3620);--sun2:light-dark(#a87a00,#ffd66b);
---ok:light-dark(#2c8f6c,#8fe3c6);--okbg:light-dark(#e5f8f1,#1f3a35);--bad:light-dark(#c9405f,#ff9bb0);--badbg:light-dark(#ffe9ee,#47222f);
---code:light-dark(#3a2d48,#150f1c);--codeink:#fff0f6;--sh:0 6px 0 var(--line2);
---dot:light-dark(#ffd9e6,#33284a);--hero:light-dark(linear-gradient(100deg,#ffe3ee,#f1ecff 55%,#e5f8f1),linear-gradient(100deg,#3b2442,#2b2549 55%,#1d3532));--rim:light-dark(#fff,#3d3050);
---ground:light-dark(#bfead6,#2a5446);--halo:light-dark(#fff,#3a2f4f);--btn:#d9487c;--btn2:#6e55b8}
+--bg:#1d1626;--panel:#2a2135;--soft:#322840;--ink:#f7eaf3;--mute:#b9a7c6;--line:#3d3050;--line2:#4b3b60;
+--pink:#ff8fb1;--pink2:#ff8fb8;--pinkbg:#46283f;--peach:#c97a55;--peachbg:#45302a;--mint:#7fd6b9;--mintbg:#1f3a35;--mint2:#8fe3c6;
+--lav:#7d68c4;--lavbg:#30294b;--lav2:#cbbcf6;--sky:#9fd3f7;--skybg:#1f2c45;--sun:#ffd66b;--sunbg:#3f3620;--sun2:#ffd66b;
+--ok:#8fe3c6;--okbg:#1f3a35;--bad:#ff9bb0;--badbg:#47222f;
+--code:#150f1c;--codeink:#fff0f6;--sh:0 6px 0 var(--line2);
+--dot:#33284a;--hero:linear-gradient(100deg,#3b2442,#2b2549 55%,#1d3532);--rim:#3d3050;
+--ground:#2a5446;--halo:#3a2f4f;--btn:#d9487c;--btn2:#6e55b8}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .xpbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ffa6c2 10px 20px);border-radius:inherit;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .xptxt{font-size:13px;color:var(--mute);font-weight:700}
 .stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-.theme{border:2px solid var(--line2);background:var(--panel);border-radius:50%;width:44px;height:44px;font-size:20px;padding:0;box-shadow:0 3px 0 var(--line2)}
+
 .stat{background:var(--panel);border-radius:18px;padding:6px 12px;text-align:center;min-width:78px;box-shadow:0 3px 0 var(--line2)}
 .stat b{display:block;font:700 20px/1.1 Fredoka,sans-serif;white-space:nowrap}
 .stat small{font-size:12px;color:var(--mute);font-weight:700}
@@ -193,7 +193,7 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .fb .xp{font:700 24px Fredoka;color:var(--pink2)}
 .fb .loot{display:inline-block;margin-left:10px;font:700 18px Fredoka;color:var(--sun2)}
 .tip{margin-top:8px;font-size:15px}
-.pro{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--line2);background:light-dark(#fff8e8,#2f2a3d);font-size:15px}.pro b{display:block;margin-bottom:2px}.pro code{white-space:normal}
+.pro{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--line2);background:#2f2a3d;font-size:15px}.pro b{display:block;margin-bottom:2px}.pro code{white-space:normal}
 .pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pros .pro{margin-top:0}
 .res .meta{font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:700}
 .res:empty::before{content:"Les résultats de ta requête apparaîtront ici ✿";display:block;padding:30px 10px;text-align:center;color:var(--mute);border:2px dashed var(--line2);border-radius:18px;font-weight:700}
@@ -268,8 +268,8 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 @media(max-width:600px){.modal{padding:10px}.modal .mbox{max-height:calc(100dvh - 20px);padding:16px 16px;border-radius:24px}.mbox .scene{max-height:28vh}.mbox h2{font-size:22px}.mbox p{font-size:16px;margin:8px 0 12px}}
 .mbox{max-width:520px;width:100%;background:var(--panel);border-radius:30px;padding:24px 26px;text-align:center;box-shadow:0 10px 0 var(--line2);border:3px solid var(--pinkbg);animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-.mbox .big{font-size:64px;line-height:1}
-.mbox svg.mfox{width:130px;height:130px}
+
+
 .mbox h2{font-size:26px;color:var(--pink2);margin:8px 0 4px}
 .mbox .who{font:600 15px Fredoka;color:var(--lav2)}
 .mbox p{font-size:17px;margin:10px 0 16px}
@@ -331,7 +331,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .rart .land{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 4px 0 var(--line2)}
 .rart .gd{position:absolute;right:-18px;bottom:-14px;width:96px;height:96px;border:4px solid var(--panel);box-shadow:0 3px 0 var(--line2)}
 .mbox .gbig{width:130px;height:130px;border:4px solid var(--sun)}
-.mbox img.mfox{width:130px;height:130px;object-fit:contain}
+
 .li{width:30px;height:30px;object-fit:contain;vertical-align:middle}
 .item .ie img{width:100%;height:100%;object-fit:contain;padding:3px}
 .slot .oi{width:86%;height:86%;object-fit:contain}
@@ -371,7 +371,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 /* --h : teinte de la region (angle oklch), appliquee au verre et aux contours */
 @property --h{syntax:'<number>';inherits:true;initial-value:305}
 :root[data-paysage] {
- --brume: light-dark(#fff4de24,#100c31a6);
+ --brume: #100c31a6;
  --bg:oklch(19% .03 var(--h));--panel:oklch(25% .035 var(--h));--soft:oklch(28% .04 var(--h));
  --line:oklch(33% .045 var(--h));--line2:oklch(38% .055 var(--h));--rim:var(--line);
  --mute:oklch(78% .035 var(--h));--dot:oklch(30% .05 var(--h));--halo:oklch(32% .045 var(--h));
@@ -434,20 +434,6 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="foxhead" viewBox="20 4 160 150">
-  <path d="M44 66 L52 12 L92 44Z" fill="#ff9a5c"/><path d="M54 52 L58 24 L80 44Z" fill="#ffc2d4"/>
-  <path d="M156 66 L148 12 L108 44Z" fill="#ff9a5c"/><path d="M146 52 L142 24 L120 44Z" fill="#ffc2d4"/>
-  <ellipse cx="100" cy="88" rx="66" ry="54" fill="#ff9a5c"/>
-  <path d="M40 98 Q58 142 100 144 Q142 142 160 98 Q132 116 100 104 Q68 116 40 98Z" fill="#fff7f0"/>
-  <ellipse cx="76" cy="90" rx="9" ry="11" fill="#3b2a3f"/><ellipse cx="124" cy="90" rx="9" ry="11" fill="#3b2a3f"/>
-  <circle cx="79.5" cy="85" r="3.6" fill="#fff"/><circle cx="127.5" cy="85" r="3.6" fill="#fff"/>
-  <ellipse cx="58" cy="108" rx="9" ry="5" fill="#ff8fb1" opacity=".6"/><ellipse cx="142" cy="108" rx="9" ry="5" fill="#ff8fb1" opacity=".6"/>
-  <ellipse cx="100" cy="106" rx="5" ry="3.6" fill="#3b2a3f"/>
-  <path d="M92 112 Q96 118 100 112 Q104 118 108 112" stroke="#3b2a3f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
- </symbol>
-</svg>
-
 <header class="top">
  <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures de Roux à Datalune</small></h1></div>
  <div class="lvl">
@@ -2198,7 +2184,7 @@ function foxSVG(eq) {
   return MOTES + '<g class="rbody">' + LAYERS.map(sl => !sl ? im('roux', 'rbase') : eq[sl] ? im(eq[sl] + '-calque', sl === 'comp' ? 'comp' : '') : '').join('') + '</g>' + SP;
 }
 // Petites images avec repli : si le fichier manque, on affiche l'emoji (data-fb) ou le dessin SVG (data-svg)
-const pic = (src, fb, cls) => `<img class="${cls || ''}" src="${src}" alt="" draggable="false" data-fb="${esc(fb || '')}">`;
+const pic = (src, fb, cls) => `<img class="${cls || ''}" src="${src}" alt="" draggable="false" loading="lazy" decoding="async" data-fb="${esc(fb || '')}">`;
 const PORTRAIT = {boris: 1, gaspard: 1, lila: 1, mamie: 1, mina: 1, plume: 1, sacha: 1};
 const avSrc = w => w === 'roux' ? 'img/roux/roux-tete.webp' : w === 'noctis' ? 'img/roux/gardiens-gardien-avance.webp' : PORTRAIT[w] ? 'img/roux/portraits-' + w + '.webp' : '';
 const av = (w, cls) => avSrc(w) ? pic(avSrc(w), NPC[w][1], 'av ' + (cls || '')) : `<span class="av ${cls || ''}">${NPC[w][1]}</span>`;
@@ -2262,7 +2248,6 @@ function story(art, h, who, p, loot, btn, next) {
 }
 $('mOk').onclick = () => { $('modal').hidden = true; const n = modalNext; modalNext = null; if (n) n(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mOk').click(); });
-const FOXART = pic('img/roux/roux.webp', '🦊', 'mfox');
 // Joue une scene de l'histoire, page par page, puis l'inscrit au carnet
 function sceneArt(pg) { return pg.img ? `<img class="scene" src="img/${pg.img}.webp" alt=""${SCENE_SVG[pg.img] ? ' data-svg="' + pg.img + '"' : ''}>` : `<div class="scene">${SCENE_SVG[pg.svg] || ''}</div>`; }
 const dlg = l => l.map(([w, t]) => w === 'recit' ? `<span class="dl recit">${esc(t)}</span>` : `<span class="dl">${av(w)}<span><b>${esc(NPC[w][0])}</b> « ${esc(t)} »</span></span>`).join('');
