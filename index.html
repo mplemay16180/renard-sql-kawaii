@@ -2549,7 +2549,7 @@ function validate() {
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
 const MULT = {ordre: 1, libre: 1.1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
-const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux, ajoute la ponctuation !', libre: ''};
+const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: '', libre: ''};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
 /* ---------- sac et boutique ---------- */
