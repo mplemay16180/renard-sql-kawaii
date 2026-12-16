@@ -368,11 +368,17 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .bubble .ask{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed var(--line);font-weight:800;font-size:16px;color:var(--ink)}.bubble .ask::before{content:"🎯 Ta mission : ";color:var(--pink2)}
 
 /* ---------- Kweri : paysages de Datalune (fond de page et decor de Roux) ---------- */
+/* --h : teinte de la region (angle oklch), appliquee au verre et aux contours */
+@property --h{syntax:'<number>';inherits:true;initial-value:305}
 :root[data-paysage] {
  --brume: light-dark(#fff4de24,#100c31a6);
- --verre: light-dark(#fffaf0a8,#231c32a8);
- --verre2: light-dark(#fffaf0cc,#231c32cc);
- --liseret: light-dark(#fff9e3c9,#e3cbff49);
+ --bg:oklch(19% .03 var(--h));--panel:oklch(25% .035 var(--h));--soft:oklch(28% .04 var(--h));
+ --line:oklch(33% .045 var(--h));--line2:oklch(38% .055 var(--h));--rim:var(--line);
+ --mute:oklch(78% .035 var(--h));--dot:oklch(30% .05 var(--h));--halo:oklch(32% .045 var(--h));
+ --verre:oklch(21% .035 var(--h) / .66);
+ --verre2:oklch(21% .035 var(--h) / .8);
+ --liseret:oklch(86% .06 var(--h) / .3);
+ transition:--h .9s ease;
  --ancre:50%;
 }
 :root[data-paysage] body {
@@ -408,22 +414,22 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
  :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top,.wrap>.play){background:var(--panel);backdrop-filter:none}
 }
 /* Régions */
-:root[data-paysage="select"]{--paysage:url("img/fonds/select.webp");--ancre:12%}
-:root[data-paysage="where"]{--paysage:url("img/fonds/where.webp");--ancre:86%}
-:root[data-paysage="tri"]{--paysage:url("img/fonds/tri.webp");--ancre:75%}
-:root[data-paysage="fn"]{--paysage:url("img/fonds/fn.webp");--ancre:6%}
-:root[data-paysage="agg"]{--paysage:url("img/fonds/agg.webp");--ancre:4%}
-:root[data-paysage="texte"]{--paysage:url("img/fonds/texte.webp");--ancre:90%}
-:root[data-paysage="join"]{--paysage:url("img/fonds/join.webp");--ancre:43%}
-:root[data-paysage="dates"]{--paysage:url("img/fonds/dates.webp");--ancre:95%}
-:root[data-paysage="sub"]{--paysage:url("img/fonds/sub.webp");--ancre:88%}
-:root[data-paysage="cte"]{--paysage:url("img/fonds/cte.webp");--ancre:95%}
-:root[data-paysage="win"]{--paysage:url("img/fonds/win.webp");--ancre:0%}
-:root[data-paysage="rapport"]{--paysage:url("img/fonds/rapport.webp");--ancre:98%}
-:root[data-paysage="dml"]{--paysage:url("img/fonds/dml.webp");--ancre:9%}
-:root[data-paysage="perf"]{--paysage:url("img/fonds/perf.webp");--ancre:97%}
-:root[data-paysage="avance"]{--paysage:url("img/fonds/avance.webp");--ancre:88%}
-:root[data-paysage="accueil"]{--paysage:url("img/fonds/accueil.webp");--ancre:95%}
+:root[data-paysage="select"]{--paysage:url("img/fonds/select.webp");--h:80;--ancre:12%}
+:root[data-paysage="where"]{--paysage:url("img/fonds/where.webp");--h:158;--ancre:86%}
+:root[data-paysage="tri"]{--paysage:url("img/fonds/tri.webp");--h:55;--ancre:75%}
+:root[data-paysage="fn"]{--paysage:url("img/fonds/fn.webp");--h:65;--ancre:6%}
+:root[data-paysage="agg"]{--paysage:url("img/fonds/agg.webp");--h:105;--ancre:4%}
+:root[data-paysage="texte"]{--paysage:url("img/fonds/texte.webp");--h:38;--ancre:90%}
+:root[data-paysage="join"]{--paysage:url("img/fonds/join.webp");--h:245;--ancre:43%}
+:root[data-paysage="dates"]{--paysage:url("img/fonds/dates.webp");--h:48;--ancre:95%}
+:root[data-paysage="sub"]{--paysage:url("img/fonds/sub.webp");--h:285;--ancre:88%}
+:root[data-paysage="cte"]{--paysage:url("img/fonds/cte.webp");--h:350;--ancre:95%}
+:root[data-paysage="win"]{--paysage:url("img/fonds/win.webp");--h:275;--ancre:0%}
+:root[data-paysage="rapport"]{--paysage:url("img/fonds/rapport.webp");--h:15;--ancre:98%}
+:root[data-paysage="dml"]{--paysage:url("img/fonds/dml.webp");--h:95;--ancre:9%}
+:root[data-paysage="perf"]{--paysage:url("img/fonds/perf.webp");--h:30;--ancre:97%}
+:root[data-paysage="avance"]{--paysage:url("img/fonds/avance.webp");--h:258;--ancre:88%}
+:root[data-paysage="accueil"]{--paysage:url("img/fonds/accueil.webp");--h:305;--ancre:95%}
 
 </style>
 </head>
