@@ -1,7 +1,7 @@
 {
-  "name": "Renard SQL Kawaii",
-  "short_name": "Renard SQL",
-  "description": "Les aventures de Roux à Datalune : apprends le SQL (style SQL Server) en t'amusant.",
+  "name": "Kweri",
+  "short_name": "Kweri",
+  "description": "Kweri : les aventures de Roux à Datalune. Apprends le SQL (style SQL Server) en t'amusant.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

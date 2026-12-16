@@ -1,11 +1,11 @@
-# 🦊 Renard SQL Kawaii
+# 🦊 Kweri
 
-Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Roux, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
+Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Roux, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
 
-**Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
+**Ouvrir l'application :** https://mplemay16180.github.io/kweri/
 
 - 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
-- Une histoire en 5 actes, illustrée, avec des gardiens à convaincre et des objets qui rendent Roux plus fort
+- Une histoire en 5 actes, illustrée et peinte, avec des gardiens à convaincre et des objets qui habillent Roux et le rendent plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
 - Interface large pour ordinateur, thème clair ou sombre
 
@@ -26,8 +26,8 @@ Un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pen
 
 ## Installer l'application
 
-1. Ouvrir https://mplemay16180.github.io/renard-sql-kawaii/ dans **Chrome** ou **Edge**.
-2. Cliquer l'icône **Installer** à droite de la barre d'adresse (ou menu **⋮** puis **Installer Renard SQL Kawaii**).
+1. Ouvrir https://mplemay16180.github.io/kweri/ dans **Chrome** ou **Edge**.
+2. Cliquer l'icône **Installer** à droite de la barre d'adresse (ou menu **⋮** puis **Installer Kweri**).
 3. Le jeu s'ouvre dans sa propre fenêtre et a son icône. Après la première visite, il marche sans Internet.
 
 Sur un téléphone Android : menu **⋮** de Chrome, puis **Installer l'application**.
@@ -81,6 +81,8 @@ Au-dessus de Datalune, une Lune veille sur la **Trame**, le grand réseau qui ga
 - Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie, Boris, Plume, Noctis…).
 - Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
 - L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
+- À chaque première réussite, Roux commente l'enquête en une phrase.
+- Roux est peint : les objets équipés s'ajoutent sur lui en calques. Comme son visage est fixe, il réagit avec son corps et une petite bulle : il respire et se balance au repos, saute avec des étincelles quand une mission est réussie (✨ 💛), penche la tête quand ça rate (? 💧), fait un double saut sous une pluie d'étoiles après un défi de gardien (🎉) et montre une ampoule pour un indice (💡). Avec les animations réduites du système, seules les bulles restent.
 
 ## Les trucs de pro
 
@@ -196,7 +198,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 - Elle est gardée dans le navigateur de l'appareil (stockage local) et n'est envoyée nulle part.
 - Elle disparaît si on efface les données du site dans le navigateur. Le jeu utilise donc la même sauvegarde que les apps Quotidien (le module `commun/sauvegarde.js` du dépôt quotidien), dans l'onglet **💾 Sauvegarder / charger** :
-  - **À l'ordinateur** (Chrome, Edge) : **Lier un dossier de sauvegarde**. C'est le même dossier que Quotidien : s'il est déjà lié, le jeu l'utilise tout seul et y écrit `quotidien-renard-sql-kawaii.json` à l'ouverture et en quittant.
+  - **À l'ordinateur** (Chrome, Edge) : **Lier un dossier de sauvegarde**. C'est le même dossier que Quotidien : s'il est déjà lié, le jeu l'utilise tout seul et y écrit `quotidien-kweri.json` à l'ouverture et en quittant.
   - **Au cell** : **Sauvegarder vers…** ouvre le partage (Drive, Fichiers).
   - **Exporter mes données** / **Importer** : un fichier JSON, pour changer d'appareil.
   - Un rappel apparaît après 7 jours sans sauvegarde.
@@ -214,7 +216,9 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `sw.js` | Le service worker qui garde une copie des fichiers pour jouer hors ligne |
 | `manifest.webmanifest` | Le nom, les couleurs et les icônes de l'application installée |
 | `icon-192.png`, `icon-512.png` | Les icônes |
-| `img/` | Les 12 illustrations des scènes de l'histoire (format WebP) |
+| `img/` | Les 16 illustrations des scènes de l'histoire (format WebP) |
+| `img/roux/` | Roux peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
+| `img/regions/` | Les paysages des 15 régions |
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
@@ -223,5 +227,5 @@ Les solutions des 111 missions ont été vérifiées dans le vrai moteur sql.js,
 ## Mettre le jeu à jour
 
 1. Remplacer `index.html` (et les autres fichiers modifiés) dans le dépôt.
-2. Dans `sw.js`, changer la ligne `const VERSION = 'renard-sql-kawaii-v…'` pour un nouveau numéro, sinon l'application installée garde l'ancienne copie.
+2. Dans `sw.js`, changer la ligne `const VERSION = 'kweri-v…'` pour un nouveau numéro, sinon l'application installée garde l'ancienne copie.
 3. Publier (dans PowerShell, depuis le dossier du dépôt : `publier "message"`). GitHub Pages se met à jour en 1 à 2 minutes ; l'application installée prend la nouvelle version à la réouverture suivante.
