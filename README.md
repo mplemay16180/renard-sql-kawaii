@@ -34,7 +34,7 @@ Sur un téléphone Android : menu **⋮** de Chrome, puis **Installer l'applicat
 
 ## Comment jouer
 
-Chaque mission est une demande courte d'un personnage, par exemple « Le prénom et le salaire des gens des Ventes qui gagnent au moins 60 000 $ ». On écrit la requête, on l'essaie, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
+Chaque mission commence par une réplique du personnage qui la confie, liée à l'enquête, puis la ligne **🎯 Ta mission** donne la consigne exacte, par exemple « Affiche les produits dont le prix est supérieur à 10 ». On écrit la requête, on l'essaie, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
 
 ### Les deux modes
 
@@ -68,7 +68,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 
 ## L'histoire
 
-Au-dessus de Datalune, une Lune veille sur la **Trame**, le grand réseau qui garde la mémoire des échanges de tous les habitants. Des registres se mettent à mentir, des livraisons disparaissent : Roux part enquêter avec une vieille boussole trouvée au grenier, son foulard vert et sa sacoche. L'aventure suit 5 actes :
+Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les villages se prêtent. Au grenier, Roux retrouve le carnet de livraison de sa grand-maman : sur chaque page, deux cases, son nom à elle et une empreinte de renardeau. Au village, le registre dit que le chariot de miel de Boris n'est jamais parti. Faut-il en renvoyer un deuxième ? Roux enquête, une requête à la fois, et découvre pourquoi les réponses ne reviennent plus et pourquoi deux signatures valent mieux qu'une. L'aventure suit 5 actes :
 
 | Acte | Titre | Régions |
 |---|---|---|
