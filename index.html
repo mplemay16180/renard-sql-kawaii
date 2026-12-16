@@ -481,6 +481,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .ecode code{font:600 15px "JetBrains Mono",monospace;color:var(--pink2)}
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
+.te .ti{width:52px;height:52px;object-fit:contain;display:block}
 </style>
 </head>
 <body>
@@ -2542,7 +2543,7 @@ function validate() {
     if (boss) {
       $('bossHp').style.width = '0%'; $('bossT').textContent = 'Vaincu ! Il est devenu ton ami.';
       const it = ITEM[R[5]];
-      setTimeout(() => story(gd(ex.s, 'gbig'), 'Région libérée : ' + R[0] + ' !', R[2] + ' te remet un cadeau', '« Bravo, tu m\'as eu à la loyale ! Prends ceci, ça te sera utile pour la suite. »', `${obj(it, 'li')} <b>${esc(it.n)}</b><br>${esc(fxText(it.fx))}`, 'L\'équiper tout de suite !', () => { S.eq[it.sl] = it.id; save(); renderHeader(); renderShop(); toast(it.n + ' équipé !', 'Kweri devient plus fort : ' + fxText(it.fx), it.e); setTimeout(checkActs, 600); }), 1100);
+      setTimeout(() => story(gd(ex.s, 'gbig'), 'Région libérée : ' + R[0] + ' !', R[2] + ' te remet un cadeau', '« Bravo, tu m\'as eu à la loyale ! Prends ceci, ça te sera utile pour la suite. »', `${obj(it, 'li')} <b>${esc(it.n)}</b><br>${esc(fxText(it.fx))}`, 'L\'équiper tout de suite !', () => { S.eq[it.sl] = it.id; save(); renderHeader(); renderShop(); toast(it.n + ' équipé !', 'Kweri devient plus fort : ' + fxText(it.fx), it); setTimeout(checkActs, 600); }), 1100);
     }
     if (after > before) { toast('Niveau ' + after + ' !', 'Tu es maintenant ' + TITLES[after - 1] + '.', '🎉'); confettis(); }
     renderHeader(); renderMap(); openChipsRefresh(); renderShop(); save();
@@ -2567,8 +2568,8 @@ function renderShop() {
 $('shop').addEventListener('click', e => {
   const b = e.target.closest('[data-eq],[data-buy],[data-heal]'); if (!b) return;
   if (b.dataset.heal) { if (S.gl < TARTE || S.hp >= HP_MAX) return; S.gl -= TARTE; S.hp = Math.min(HP_MAX, S.hp + 2); SON.fx('achat'); toast('Miam !', 'Kweri retrouve des cœurs : ' + S.hp + ' sur ' + HP_MAX + '.', '🥧'); }
-  else if (b.dataset.buy) { const it = ITEM[b.dataset.buy]; if (S.gl < it.p) return; S.gl -= it.p; S.items[it.id] = Date.now(); S.eq[it.sl] = it.id; SON.fx('achat'); toast('Merci, petite patte !', 'Mamie Hérisson te vend ' + it.n + '. Il est déjà équipé !', it.e); }
-  else { const it = ITEM[b.dataset.eq]; S.eq[it.sl] = S.eq[it.sl] === it.id ? null : it.id; SON.fx(S.eq[it.sl] ? 'equiper' : 'retirer'); if (S.eq[it.sl]) toast(it.n + ' équipé !', fxText(it.fx), it.e); }
+  else if (b.dataset.buy) { const it = ITEM[b.dataset.buy]; if (S.gl < it.p) return; S.gl -= it.p; S.items[it.id] = Date.now(); S.eq[it.sl] = it.id; SON.fx('achat'); toast('Merci, petite patte !', 'Mamie Hérisson te vend ' + it.n + '. Il est déjà équipé !', it); }
+  else { const it = ITEM[b.dataset.eq]; S.eq[it.sl] = S.eq[it.sl] === it.id ? null : it.id; SON.fx(S.eq[it.sl] ? 'equiper' : 'retirer'); if (S.eq[it.sl]) toast(it.n + ' équipé !', fxText(it.fx), it); }
   mood('happy'); awardBadges(); save(); renderHeader(); renderShop(); if (curEx) xpPill();
 });
 
@@ -2910,7 +2911,7 @@ $('bImport').onclick = () => {
 let toastT = 0;
 const tq = [];
 function toast(t, m, e) { if (/^Trophée/.test(t)) SON.fx('trophee'); tq.push([t, m, e || '🦊']); if (tq.length === 1) showToast(); }
-function showToast() { const [t, m, e] = tq[0]; $('toastT').textContent = t; $('toastM').textContent = m; $('toastE').textContent = e; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { $('toast').classList.remove('on'); setTimeout(() => { tq.shift(); if (tq.length) showToast(); }, 500); }, 3400); }
+function showToast() { const [t, m, e] = tq[0]; $('toastT').textContent = t; $('toastM').textContent = m; if (e && e.id) $('toastE').innerHTML = obj(e, 'ti'); else $('toastE').textContent = e; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { $('toast').classList.remove('on'); setTimeout(() => { tq.shift(); if (tq.length) showToast(); }, 500); }, 3400); }
 
 
 /* ---------- onglets ---------- */
