@@ -153,7 +153,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 #modeTip{margin:6px 0 10px}
 .kbd{font-size:13px;color:var(--mute);font-weight:600}
 .work{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}.qhead .qtip{flex:1;margin:0;font-weight:600}.btn[hidden]{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--ink)}.qhead .qtip{flex:1;margin:0;font-weight:600;font-style:italic;align-self:flex-end;padding-bottom:1px}.btn[hidden]{display:none}
 .fold{border:2px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .fold:hover{border-color:var(--pink)}
 .qprev{display:none;width:100%;text-align:left;background:var(--code);color:var(--codeink);border:2px solid var(--line2);border-radius:16px;padding:10px 14px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-variant-ligatures:none}
@@ -433,9 +433,39 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 :root[data-paysage="avance"]{--paysage:url("img/fonds/avance.webp");--h:258;--ancre:88%}
 :root[data-paysage="accueil"]{--paysage:url("img/fonds/accueil.webp");--h:305;--ancre:95%}
 
+
+/* menus regroupes, sous-onglets, mode concentration */
+.subs{display:flex;gap:6px;padding:6px 12px 0;overflow-x:auto;justify-content:center}.subs[hidden]{display:none}
+.stab{flex:none;border:0;background:none;color:var(--mute);font-weight:800;font-size:14px;padding:6px 12px;border-radius:12px;min-height:40px;white-space:nowrap;border-bottom:3px solid transparent}
+.stab[aria-pressed=true]{color:var(--pink2);border-bottom-color:var(--pink)}
+.focusb{flex:none;margin-left:auto;border:2px dashed var(--line2);background:none;color:var(--mute);padding:7px 12px;border-radius:99px;font-weight:800;white-space:nowrap;min-height:44px}
+.focusb[aria-pressed=true]{border-style:solid;border-color:var(--pink);color:var(--pink2);background:var(--pinkbg)}
+@media(min-width:861px){.focusb{margin-left:0}}
+@media(max-width:1100px){.focusb span{display:none}}
+@media(max-width:860px){.subs{justify-content:flex-start}.qhead .qtip{font-size:13px;line-height:1.25}}
+:root[data-focus] .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"main";max-width:1180px}
+:root[data-focus] .wrap>.map,:root[data-focus] .wrap>.roux{display:none}
+.opt{display:flex;align-items:center;gap:10px;font-weight:700;min-height:40px}.opt input{width:20px;height:20px;accent-color:var(--pink)}
+/* ambiance par region : petales (Champs SELECTs) et lucioles (Bois d'OU ?) */
+#amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+#amb i{position:absolute;left:var(--x);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ :root[data-paysage=select] #amb,:root[data-paysage=where] #amb{display:block}
+ :root[data-paysage=select] #amb i{top:-4%;width:11px;height:8px;border-radius:80% 10% 80% 10%;background:#ffc2d9;animation:petale var(--t) linear var(--d) infinite}
+ :root[data-paysage=where] #amb i{top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 2px #ffe97a;animation:luciole calc(var(--t) / 2) ease-in-out var(--d) infinite alternate}
+ @keyframes petale{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.55}90%{opacity:.5}100%{transform:translate(9vw,108vh) rotate(420deg);opacity:0}}
+ @keyframes luciole{0%{transform:translate(0,0);opacity:0}30%{opacity:.8}60%{opacity:.15}100%{transform:translate(46px,-34px);opacity:.7}}
+ .conf{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+ .conf i{position:absolute;top:-3%;width:9px;height:14px;border-radius:3px;animation:conf 2.2s ease-in forwards}
+ @keyframes conf{to{transform:translateY(108vh) rotate(calc(var(--r) + 540deg));opacity:.2}}
+}
+:root[data-calme] #amb,:root[data-calme] .conf{display:none!important}
+:root[data-calme] *{animation:none!important;transition:none!important}
+@media(min-width:861px){.nw .kbd{display:inline;margin-left:10px}.newwords{position:relative;gap:4px}.newwords #nwOk{position:absolute;right:12px;top:8px}}
 </style>
 </head>
 <body>
+<div id="amb" aria-hidden="true"></div>
 <header class="top">
  <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
@@ -461,16 +491,15 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 
  <section class="card play">
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" aria-selected="true" data-p="p-mission">🗺️ Aventure</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-shop">🎒 Sac et boutique</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-caps">✨ Capacités</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-carnet">📔 Carnet</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-sandbox">🏖️ Bac à sable</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-schema">📚 Schéma</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-cheat">📝 Aide-mémoire</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-badges">🏆 Trophées</button>
-   <button class="tab" role="tab" aria-selected="false" data-p="p-partie">💾 Sauvegarder / charger</button>
+   <button class="tab" role="tab" aria-selected="true" data-g="p-mission">🗺️ Aventure</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-shop p-caps">🦊 Personnage</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-carnet p-schema p-cheat">📖 Grimoire</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-sandbox">🧪 Atelier</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-badges">🏆 Collection</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-partie">⚙️ Options</button>
+   <button type="button" class="focusb" id="bFocus" aria-pressed="false" title="Mode concentration : cache la carte et le panneau de Kweri">🎯<span> Concentration</span></button>
   </div>
+  <div class="subs" id="subs" hidden></div>
 
   <div class="pane" id="p-mission" role="tabpanel">
    <div class="loading" id="boot">Kweri époussette la base de données de la coopérative…</div>
@@ -577,7 +606,12 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <p id="summary"></p>
   </div>
   <div class="pane" id="p-partie" role="tabpanel" hidden>
-   <h2>Ma partie</h2>
+   <h2>Options</h2>
+   <h3 class="ph3">🎬 Affichage</h3>
+   <label class="opt"><input type="checkbox" id="oCalme"> Réduire les animations</label>
+   <label class="opt"><input type="checkbox" id="oFocus"> Mode concentration</label>
+   <p class="kbd">Le son se règle avec le bouton 🔊 en haut.</p>
+   <h3 class="ph3">🦊 Ma partie</h3>
    <p class="kbd" id="partieEtat"></p>
    <h3 class="ph3">💾 Sauvegarder la partie</h3>
    <div id="saveFile"><p>Dans cette version, ta partie se garde toute seule (voir ci-dessus). Pour la copier ailleurs, utilise ton code de progression.</p></div>
@@ -2424,7 +2458,7 @@ function validate() {
   const go = nx && unlocked(SKILLS.find(s => s.id === nx.s)) ? nx : EX.find(e => e.id !== ex.id && !S.done[e.id] && unlocked(SKILLS.find(s => s.id === e.s)));
   fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${av('roux')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
   renderCaps(); finRefresh(); save();
-  $('fb').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); // le message de reussite remonte en haut de l'ecran
+  $('fb').scrollIntoView({block: 'start', behavior: calme() ? 'auto' : 'smooth'}); // le message de reussite remonte en haut de l'ecran
   if ($('goNext')) $('goNext').onclick = () => openEx(go.id);
   mood(first && (boss || ex.ph === 3) ? 'win' : 'happy');
   if (first) {
@@ -2436,13 +2470,13 @@ function validate() {
       const it = ITEM[R[5]];
       setTimeout(() => story(gd(ex.s, 'gbig'), 'Région libérée : ' + R[0] + ' !', R[2] + ' te remet un cadeau', '« Bravo, tu m\'as eu à la loyale ! Prends ceci, ça te sera utile pour la suite. »', `${obj(it, 'li')} <b>${esc(it.n)}</b><br>${esc(fxText(it.fx))}`, 'L\'équiper tout de suite !', () => { S.eq[it.sl] = it.id; save(); renderHeader(); renderShop(); toast(it.n + ' équipé !', 'Kweri devient plus fort : ' + fxText(it.fx), it.e); setTimeout(checkActs, 600); }), 1100);
     }
-    if (after > before) toast('Niveau ' + after + ' !', 'Tu es maintenant ' + TITLES[after - 1] + '.', '🎉');
+    if (after > before) { toast('Niveau ' + after + ' !', 'Tu es maintenant ' + TITLES[after - 1] + '.', '🎉'); confettis(); }
     renderHeader(); renderMap(); openChipsRefresh(); renderShop(); save();
   }
 }
 function openChipsRefresh() { const list = skillEx(curEx.s); list.forEach(e => { const b = document.querySelector(`[data-ex="${e.id}"]`); if (b) b.classList.toggle('ok', !!S.done[e.id]); }); xpPill(); }
 const MULT = {ordre: 1, libre: 1.1}, MODE_N = {puzzle: 'puzzle', ordre: 'réordonner', libre: 'écriture libre'};
-const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux.', libre: ''};
+const TIPS = {puzzle: 'Clique une case jaune, puis choisis le bon morceau. Rapporte 60 % des XP.', ordre: 'Glisse les morceaux, ajoute la ponctuation !', libre: ''};
 function xpPill() { $('mXp').textContent = S.done[curEx.id] ? 'Réussie · ' + S.done[curEx.id].xp + ' XP' : Math.round(curEx.xp * MULT[S.mode]) + ' XP · ' + Math.round(curEx.xp / 2 * (1 + stats().ch / 100)) * (isBoss(curEx) ? 2 : 1) + ' 🌰'; }
 
 /* ---------- sac et boutique ---------- */
@@ -2615,12 +2649,12 @@ function renderCaps() {
   }).join('') + '</div>').join('') || '<p class="kbd">Réussis ta première mission pour débloquer tes premières capacités !</p>';
 }
 $('caps').addEventListener('click', e => { const b = e.target.closest('[data-cap]'); if (!b) return; glossLine(b.dataset.cap, 'capInfo'); });
-function termsOf(sql) { const out = []; for (const t of CORE.sqlTokens(sql)) { const k = glKey(t); if (k && /^[A-Z]/.test(k) && !out.includes(k)) out.push(k); } return out; }
-function markSeen(ex) { S.seen = S.seen || {}; for (const k of termsOf(ex.sol)) S.seen[k] = 1; }
+function termsOf(sql, etoile) { const out = []; for (const t of CORE.sqlTokens(sql)) { const k = t === '*' && etoile ? '*' : glKey(t); if (k && (/^[A-Z]/.test(k) || k === '*' && etoile) && !out.includes(k)) out.push(k); } return out; }
+function markSeen(ex) { S.seen = S.seen || {}; for (const k of termsOf(ex.sol, true)) S.seen[k] = 1; }
 function newWords(ex) {
   S.seen = S.seen || {};
   if (!S.seenInit) { EX.forEach(e => { if (S.done[e.id]) markSeen(e); }); S.seenInit = 1; }
-  const nw = termsOf(ex.sol).filter(k => !S.seen[k]).slice(0, 4);
+  const nw = termsOf(ex.sol, /^SELECT \*/i.test(ex.sol)).filter(k => !S.seen[k]).slice(0, 4);
   if (!nw.length) { $('newWords').hidden = true; return; }
   $('newWords').hidden = false;
   $('newWords').innerHTML = `<div class="nwh">${pic('img/roux/roux-tete.webp', '🦊', 'rhead')}<b>${nw.length > 1 ? 'Nouveaux mots' : 'Nouveau mot'}</b></div>` + nw.map((k, j) => `<div class="nw"><code>${esc(k)}</code> ${esc(GL[k][0])}${nw.slice(0, j).some(p => GL[p][1] === GL[k][1]) ? '' : `<div class="kbd">Ex. <code>${esc(GL[k][1])}</code></div>`}</div>`).join('') + '<button type="button" class="btn ghost" id="nwOk" style="min-height:38px;padding:4px 14px">Compris !</button>';
@@ -2806,8 +2840,47 @@ function showToast() { const [t, m, e] = tq[0]; $('toastT').textContent = t; $('
 
 
 /* ---------- onglets ---------- */
-function tab(p) { document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.hidden = x.id !== p); }
-document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) tab(t.dataset.p); });
+// 6 menus ; un menu qui regroupe plusieurs pages montre une petite rangee de sous-onglets
+const SUBN = {'p-shop': '🎒 Sac et boutique', 'p-caps': '✨ Capacités', 'p-carnet': '📔 Carnet', 'p-schema': '📚 Schéma', 'p-cheat': '📝 Aide-mémoire'};
+const lastSub = {};
+function tab(p) {
+  document.querySelectorAll('.tab').forEach(t => {
+    const g = t.dataset.g.split(' '), on = g.includes(p);
+    t.setAttribute('aria-selected', on);
+    if (!on) return;
+    lastSub[g[0]] = p;
+    $('subs').hidden = g.length < 2;
+    $('subs').innerHTML = g.length < 2 ? '' : g.map(x => `<button type="button" class="stab" data-p="${x}" aria-pressed="${x === p}">${SUBN[x]}</button>`).join('');
+  });
+  document.querySelectorAll('.pane').forEach(x => x.hidden = x.id !== p);
+}
+document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { const g = t.dataset.g.split(' '); tab(lastSub[g[0]] || g[0]); } });
+$('subs').addEventListener('click', e => { const b = e.target.closest(".stab"); if (b) tab(b.dataset.p); });
+
+/* ---------- affichage : mode concentration, animations reduites, ambiance, confettis ---------- */
+const VUE = {focus: false, calme: false};
+try { Object.assign(VUE, JSON.parse(localStorage.getItem('kweri-vue') || '{}')); } catch (e) {}
+const calme = () => VUE.calme || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vueDraw() {
+  const r = document.documentElement;
+  r.toggleAttribute('data-focus', VUE.focus); r.toggleAttribute('data-calme', VUE.calme);
+  $('bFocus').setAttribute('aria-pressed', VUE.focus); $('oFocus').checked = VUE.focus; $('oCalme').checked = VUE.calme;
+  try { localStorage.setItem('kweri-vue', JSON.stringify(VUE)); } catch (e) {}
+}
+$('bFocus').onclick = () => { VUE.focus = !VUE.focus; vueDraw(); };
+$('oFocus').onchange = () => { VUE.focus = $('oFocus').checked; vueDraw(); };
+$('oCalme').onchange = () => { VUE.calme = $('oCalme').checked; vueDraw(); };
+// Ambiance : 12 petits elements, stylés par region dans le CSS (petales aux Champs, lucioles au Bois)
+$('amb').innerHTML = Array.from({length: 12}, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 17) % 80 + 8}%;--t:${14 + (i * 7) % 11}s;--d:-${(i * 5) % 17}s"></i>`).join('');
+vueDraw();
+// Confettis : reserves aux passages de niveau
+function confettis() {
+  if (calme()) return;
+  const c = document.createElement('div'); c.className = 'conf'; c.setAttribute('aria-hidden', 'true');
+  const col = ['#ff8fb8', '#ffd66b', '#8fe3c0', '#b9a5ff', '#ffb38a'];
+  c.innerHTML = Array.from({length: 32}, (_, i) => `<i style="left:${(i * 31 + 7) % 100}%;background:${col[i % 5]};animation-delay:${(i % 8) * .06}s;--r:${(i * 47) % 360}deg"></i>`).join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
+}
 
 /* ---------- bac à sable ---------- */
 let sdb = null;
