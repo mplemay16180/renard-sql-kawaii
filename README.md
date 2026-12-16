@@ -1,11 +1,11 @@
 # 🦊 Kweri
 
-Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Roux, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
+Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Kweri, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
 
 **Ouvrir l'application :** https://mplemay16180.github.io/kweri/
 
 - 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
-- Une histoire en 5 actes, illustrée et peinte, avec des gardiens à convaincre et des objets qui habillent Roux et le rendent plus fort
+- Une histoire en 5 actes, illustrée et peinte, avec des gardiens à convaincre et des objets qui habillent Kweri et le rendent plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
 - Interface large pour ordinateur, thème sombre pour tout le monde, paysages derrière des panneaux translucides
 
@@ -55,7 +55,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 ### Aides
 
 - **Colonnes attendues** : sous la consigne, les colonnes que le résultat doit contenir.
-- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Roux l'explique avec un exemple. Les mots soulignés en pointillé s'expliquent d'un clic.
+- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Kweri l'explique avec un exemple. Les mots soulignés en pointillé s'expliquent d'un clic.
 - **Définitions** : toucher un mot-clé montre sa définition, un exemple et la région où on l'a appris.
 - **Aide à la saisie** (mode écriture libre) : tables, colonnes, mots-clés et symboles à cliquer, débloqués au fil des régions.
 
@@ -64,11 +64,11 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 - **XP** : font monter de niveau, de « Renardeau en herbe » à « Légende de Datalune » (12 niveaux).
 - **Noix 🌰** : la moitié des XP de base de la mission, doublées pour un défi de gardien. Elles servent à la boutique.
 - **Série 🔥** : nombre de missions réussies du premier coup d'affilée. Elle donne +5 XP par réussite du premier coup, plus un bonus qui grandit avec la série.
-- **Puissance ✦** : la force de Roux, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Roux brille.
+- **Puissance ✦** : la force de Kweri, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Kweri brille.
 
 ## L'histoire
 
-Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les villages se prêtent. Au grenier, Roux retrouve le carnet de livraison de sa grand-maman : sur chaque page, deux cases, son nom à elle et une empreinte de renardeau. Au village, le registre dit que le chariot de miel de Boris n'est jamais parti. Faut-il en renvoyer un deuxième ? Roux enquête, une requête à la fois, et découvre pourquoi les réponses ne reviennent plus et pourquoi deux signatures valent mieux qu'une. L'aventure suit 5 actes :
+Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les villages se prêtent. Au grenier, Kweri retrouve le carnet de livraison de sa grand-maman : sur chaque page, deux cases, son nom à elle et une empreinte de renardeau. Au village, le registre dit que le chariot de miel de Boris n'est jamais parti. Faut-il en renvoyer un deuxième ? Kweri enquête, une requête à la fois, et découvre pourquoi les réponses ne reviennent plus et pourquoi deux signatures valent mieux qu'une. L'aventure suit 5 actes :
 
 | Acte | Titre | Régions |
 |---|---|---|
@@ -81,13 +81,13 @@ Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les vil
 - Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie Hérisson, Boris, Plume, Noctis…).
 - Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
 - L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
-- À chaque première réussite, Roux commente l'enquête en une phrase.
-- Le décor change avec la région : chaque région a son grand paysage peint, en fond de page et derrière Roux (un paysage d'accueil pendant le prologue). Chaque paysage est gardé pour le hors ligne dès la première visite de sa région.
-- Roux est peint : les objets équipés s'ajoutent sur lui en calques. Comme son visage est fixe, il réagit avec son corps et une petite bulle : il respire et se balance au repos, saute avec des étincelles quand une mission est réussie (✨ 💛), penche la tête quand ça rate (? 💧), fait un double saut sous une pluie d'étoiles après un défi de gardien (🎉) et montre une ampoule pour un indice (💡). Avec les animations réduites du système, seules les bulles restent.
+- À chaque première réussite, Kweri commente l'enquête en une phrase.
+- Le décor change avec la région : chaque région a son grand paysage peint, en fond de page et derrière Kweri (un paysage d'accueil pendant le prologue). Chaque paysage est gardé pour le hors ligne dès la première visite de sa région.
+- Kweri est peint : les objets équipés s'ajoutent sur lui en calques. Comme son visage est fixe, il réagit avec son corps et une petite bulle : il respire et se balance au repos, saute avec des étincelles quand une mission est réussie (✨ 💛), penche la tête quand ça rate (? 💧), fait un double saut sous une pluie d'étoiles après un défi de gardien (🎉) et montre une ampoule pour un indice (💡). Avec les animations réduites du système, seules les bulles restent.
 
 ## Les trucs de pro
 
-Une mission est réussie dès que le résultat est juste. Ensuite, Roux relit la requête : s'il y voit une habitude à améliorer, il ajoute un « 🦊 Truc de pro » au message de réussite (un seul, deux au plus). Il repère `SELECT *`, `YEAR(date) = …` dans un WHERE, la division entière, la division sans `NULLIF`, `NOT IN (SELECT …)`, le tri sans départage, les sous-requêtes empilées et les jointures sans alias. Toutes les bonnes pratiques sont résumées en haut de l'onglet **Aide-mémoire**.
+Une mission est réussie dès que le résultat est juste. Ensuite, Kweri relit la requête : s'il y voit une habitude à améliorer, il ajoute un « 🦊 Truc de pro » au message de réussite (un seul, deux au plus). Il repère `SELECT *`, `YEAR(date) = …` dans un WHERE, la division entière, la division sans `NULLIF`, `NOT IN (SELECT …)`, le tri sans départage, les sous-requêtes empilées et les jointures sans alias. Toutes les bonnes pratiques sont résumées en haut de l'onglet **Aide-mémoire**.
 
 ## La carte de Datalune
 
@@ -122,7 +122,7 @@ Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Nocti
 
 ## Les objets et les statistiques
 
-Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par emplacement ; les objets se voient sur Roux. On les gère dans l'onglet **🎒 Sac et boutique** ou en cliquant les cases sous Roux.
+Kweri a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par emplacement ; les objets se voient sur Kweri. On les gère dans l'onglet **🎒 Sac et boutique** ou en cliquant les cases sous Kweri.
 
 | Statistique | Effet |
 |---|---|
@@ -157,7 +157,7 @@ Roux a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par
 
 ## Les autres onglets
 
-- **✨ Capacités** : chaque mot SQL est une capacité de Roux. Elle gagne une étoile (jusqu'à 5) à 1, 3, 6, 10 et 15 utilisations dans des missions réussies. C'est de la révision espacée : plus une capacité a d'étoiles, plus Roux s'en souvient longtemps (8, 16, 32, puis 64 missions). Passé ce délai, elle se met à briller (3 au maximum à la fois) pour rappeler de la réutiliser, et Roux le souligne quand on le fait.
+- **✨ Capacités** : chaque mot SQL est une capacité de Kweri. Elle gagne une étoile (jusqu'à 5) à 1, 3, 6, 10 et 15 utilisations dans des missions réussies. C'est de la révision espacée : plus une capacité a d'étoiles, plus Kweri s'en souvient longtemps (8, 16, 32, puis 64 missions). Passé ce délai, elle se met à briller (3 au maximum à la fois) pour rappeler de la réutiliser, et Kweri le souligne quand on le fait.
 - **🏖️ Bac à sable** : une copie de la base pour essayer n'importe quoi, même créer ou supprimer des tables. Option pour voir le plan d'exécution. Rien n'y compte pour les missions.
 - **📚 Schéma** : les tables et leurs colonnes, avec un bouton Aperçu.
 - **📝 Aide-mémoire** : ce que le jeu traduit de SQL Server et les différences à connaître.
@@ -217,7 +217,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `manifest.webmanifest` | Le nom, les couleurs et les icônes de l'application installée |
 | `icon-192.png`, `icon-512.png` | Les icônes |
 | `img/` | Les 16 illustrations des scènes de l'histoire (format WebP) |
-| `img/roux/` | Roux peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
+| `img/roux/` | Kweri peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
 | `img/regions/` | Les vignettes des 15 régions (carte et introductions) |
 | `img/fonds/` | Les 16 grands paysages de fond (15 régions et l'accueil) |
 
