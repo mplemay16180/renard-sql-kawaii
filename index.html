@@ -482,12 +482,13 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
+.saveb{flex:none;position:relative}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
 </style>
 </head>
 <body>
 <div id="amb" aria-hidden="true"></div>
 <header class="top">
- <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
+ <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
   <div class="rank" id="rank">Niveau 1 · Renardeau en herbe</div>
   <div class="xpbar" role="progressbar" aria-label="Progression vers le prochain niveau" id="xpbar"><i id="xpfill"></i></div>
@@ -3195,6 +3196,27 @@ $('sonFx').oninput = () => SON.set('fx', +$('sonFx').value);
 $('sonFx').onchange = () => SON.fx('noix');
 document.addEventListener('click', e => { if (!$('sonP').hidden && !e.target.closest('#sonP')) { $('sonP').hidden = true; $('bSon').setAttribute('aria-expanded', 'false'); } });
 sonDraw();
+
+/* ---------- sauvegarde rapide : bouton 💾 de l'en-tete, relie au module Quotidien (version du site seulement) ---------- */
+// Le module dessine ses boutons dans .q-sauvegarde ; le 💾 appuie sur le bon ("Reprendre la sauvegarde" ou "Sauvegarder maintenant")
+let sauveAttente = false;
+function sauveEtat() {
+  const f = document.querySelector('.q-sauvegarde'); if (!f) return;
+  // « Reprendre la sauvegarde » se lisait comme « charger la partie » : libelle plus clair, ici seulement (le module est partage)
+  f.querySelectorAll('button').forEach(b => { if (b.textContent === 'Reprendre la sauvegarde') b.textContent = 'Réactiver la copie'; });
+  const pause = [...f.querySelectorAll('button')].some(b => /Réactiver/.test(b.textContent));
+  $('bSave').hidden = false; $('bSave').classList.toggle('warn', pause);
+  $('bSave').title = pause ? 'Copie en pause : clique pour la réactiver' : 'Sauvegarder maintenant';
+  $('bSave').setAttribute('aria-label', $('bSave').title);
+  if (sauveAttente && !pause && /copie automatique/.test(f.textContent)) { sauveAttente = false; toast('Partie sauvegardée', 'La copie dans ton dossier est à jour.', '💾'); }
+}
+$('bSave').onclick = () => {
+  const f = document.querySelector('.q-sauvegarde');
+  const b = f && [...f.querySelectorAll('button')].find(x => /Réactiver|Reprendre|Sauvegarder/.test(x.textContent));
+  if (!b) { tab('p-partie'); return; } // aucun dossier lie : on ouvre la page des options
+  sauveAttente = true; b.click();
+};
+addEventListener('load', () => { const f = document.querySelector('.q-sauvegarde'); if (!f) return; new MutationObserver(sauveEtat).observe(f, {childList: true, subtree: true}); sauveEtat(); });
 
 /* ---------- démarrage ---------- */
 function renderAll() { renderHeader(); renderMap(); renderBadges(); renderShop(); renderCaps(); renderCarnet(); }
