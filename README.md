@@ -51,6 +51,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand on essaie o
 - **💡 (l'ampoule à côté de la mission)** : un indice, qui réduit les XP de la mission (moins avec du Flair).
 - **Voir la solution** : apparaît après 3 erreurs. Débloque la suite, mais sans XP et en remettant la série à zéro.
 - **Cœurs ❤️** : Kweri en a 5. Chaque erreur (non pardonnée par le Courage) en coûte un. Il en regagne un à chaque réussite du premier coup, et tous quand un gardien est vaincu. À zéro, il est sonné : la prochaine mission réussie rapporte la moitié des XP, puis il repart avec 3 cœurs. La tarte au miel de la boutique (30 noix) en redonne 2.
+- **Son 🔊** (bouton dans l'en-tête, fermé au départ) : une musique par région, celle des gardiens pendant les défis, et des effets sonores. Deux réglages séparés, musique et effets. La musique d'une région se télécharge à la première visite, puis reste disponible hors ligne.
 
 ### Aides
 
@@ -220,6 +221,8 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `img/roux/` | Kweri peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
 | `img/regions/` | Les vignettes des 15 régions (carte et introductions) |
 | `img/fonds/` | Les 16 grands paysages de fond (15 régions et l'accueil) |
+| `audio/musique/` | Les 16 musiques en boucle (Ogg), une par région et une pour les gardiens |
+| `audio/sons/` | Les 22 effets sonores (WAV) |
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
