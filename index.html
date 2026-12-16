@@ -370,7 +370,8 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 /* ---------- Kweri : paysages de Datalune (fond de page et decor de Roux) ---------- */
 :root[data-paysage] {
  --brume: light-dark(#fff4de24,#100c31a6);
- --verre: light-dark(#fffaf0e6,#231c32eb);
+ --verre: light-dark(#fffaf0a8,#231c32a8);
+ --verre2: light-dark(#fffaf0cc,#231c32cc);
  --liseret: light-dark(#fff9e3c9,#e3cbff49);
  --ancre:50%;
 }
@@ -384,9 +385,10 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
  border-color:var(--liseret);box-shadow:0 9px 26px #120c3026,inset 0 1px 0 #ffffff36;
 }
 :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top) {
- background:var(--verre);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+ background:var(--verre);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
-:root[data-paysage] .wrap>.play {background:var(--panel)}
+:root[data-paysage] .wrap>.play {background:var(--verre2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+:root[data-paysage] .play .tabs {background:transparent}
 :root[data-paysage] .ed {background:var(--code)}
 :root[data-paysage] .roux .stage {
  background:radial-gradient(ellipse at 50% 56%,#ffe6b999,transparent 70%),var(--paysage,none) var(--ancre) center/cover;
@@ -400,10 +402,10 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 }
 @media(max-width:860px){
  :root[data-paysage] body{background-attachment:scroll;background-size:100% 100%,auto 100svh;background-position:center,center top}
- :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top){backdrop-filter:none;background:var(--panel)}
+ :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top,.wrap>.play){backdrop-filter:none;background:var(--verre2)}
 }
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
- :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top){background:var(--panel);backdrop-filter:none}
+ :root[data-paysage] :is(.wrap>.map,.wrap>.roux,.top,.wrap>.play){background:var(--panel);backdrop-filter:none}
 }
 /* Régions */
 :root[data-paysage="select"]{--paysage:url("img/fonds/select.webp");--ancre:12%}
