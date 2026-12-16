@@ -55,19 +55,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 .stat small{font-size:12px;color:var(--mute);font-weight:700}
 
 /* grille large */
-.wrap{max-width:1720px;margin:0 auto;padding:18px 14px 48px;display:grid;grid-template-columns:262px minmax(0,1fr) 300px;grid-template-areas:"map main roux";gap:18px;align-items:start}
+.wrap{max-width:1720px;margin:0 auto;padding:18px 14px 48px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"main roux";gap:18px;align-items:start}
 .map{grid-area:map;padding:16px 12px;position:sticky;top:12px}
 .play{grid-area:main;padding:0;overflow:hidden;container-type:inline-size}
 .roux{grid-area:roux;padding:16px;position:sticky;top:12px}
-@media(max-width:1300px){.wrap{grid-template-columns:262px minmax(0,1fr);grid-template-areas:"roux main" "map main"}.map,.roux{position:static}}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"roux" "main" "map"}.top{grid-template-columns:minmax(0,1fr);gap:10px}.lvl{justify-self:stretch;max-width:none}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stat{min-width:0}#fox{max-width:170px}}
+
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"roux" "main"}.top{grid-template-columns:minmax(0,1fr);gap:10px}.lvl{justify-self:stretch;max-width:none}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stat{min-width:0}#fox{max-width:170px}}
 
 /* carte */
 .map h2{font-size:21px;padding:0 6px;color:var(--pink2)}
 .map p.sub{font-size:13px;color:var(--mute);margin:2px 6px 10px}
 .path{display:grid;gap:4px;position:relative}
 .reg{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;border:0;background:none;text-align:left;padding:5px 8px;border-radius:18px;position:relative}
-.reg:nth-child(even){margin-left:18px}
+#p-carte .path{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 10px;margin-top:14px}
 .reg .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:var(--pinkbg);border:3px solid var(--rim);box-shadow:0 3px 0 var(--line2)}
 .reg b{display:block;font:600 14.5px/1.15 Fredoka}
 .reg small{display:block;font-size:12px;color:var(--mute);font-weight:700}
@@ -503,16 +503,11 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 </header>
 
 <main class="wrap">
- <aside class="card map" aria-label="Carte du royaume">
-  <h2>Carte de Datalune</h2>
-  <p class="sub">Libère chaque région pour ouvrir la route suivante.</p>
-  <div class="path" id="regions"></div>
-  <p class="save" id="save" hidden></p>
- </aside>
 
  <section class="card play">
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" aria-selected="true" data-g="p-mission">🗺️ Aventure</button>
+   <button class="tab" role="tab" aria-selected="true" data-g="p-mission">📜 Aventure</button>
+   <button class="tab" role="tab" aria-selected="false" data-g="p-carte">🗺️ Carte</button>
    <button class="tab" role="tab" aria-selected="false" data-g="p-shop p-caps">🦊 Personnage</button>
    <button class="tab" role="tab" aria-selected="false" data-g="p-carnet p-schema p-cheat">📖 Grimoire</button>
    <button class="tab" role="tab" aria-selected="false" data-g="p-sandbox">🧪 Atelier</button>
@@ -523,13 +518,9 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 
   <div class="pane" id="p-mission" role="tabpanel">
    <div class="loading" id="boot">Kweri époussette la base de données de la coopérative…</div>
-   <div id="monde" hidden>
-    <div class="mondeh"><h2>Carte de Datalune</h2><button type="button" class="btn ghost" id="bMondeX">← Retour à la mission</button></div>
-    <div class="mondes"><div class="mondew"><img src="img/monde.webp" alt="Carte illustrée de Datalune : un sentier relie les 15 régions" decoding="async"><div id="pins"></div></div></div>
-   </div>
    <div id="mission" hidden>
     <div class="newwords" id="newWords" hidden></div>
-    <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div><button type="button" class="btn ghost cartb" id="bMonde">🗺️ Carte</button></div>
+    <div class="regionbar"><span class="rpill" id="rPill"></span><div class="chips" id="chips"></div></div>
     <div class="mtitle"><h2 id="mTitle"></h2><span class="pill" id="mXp"></span></div>
     <div class="boss" id="boss" hidden><div class="be" id="bossE"></div><div><b id="bossN"></b><div class="hp"><i id="bossHp"></i></div><small id="bossT"></small></div></div>
     <div class="fincaps" id="finCaps" hidden></div>
@@ -569,6 +560,13 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
    </div>
   </div>
 
+  <div class="pane" id="p-carte" role="tabpanel" hidden>
+   <h2>Carte de Datalune</h2>
+   <p class="kbd">Touche une pastille ou une région pour l'ouvrir. Libère chaque région pour ouvrir la route suivante.</p>
+   <div class="mondes"><div class="mondew"><img src="img/monde.webp" alt="Carte illustrée de Datalune : un sentier relie les 15 régions" decoding="async"><div id="pins"></div></div></div>
+   <div class="path" id="regions"></div>
+   <p class="save" id="save" hidden></p>
+  </div>
   <div class="pane" id="p-shop" role="tabpanel" hidden>
    <h2>Sac et boutique de Mamie Hérisson</h2>
    <p>Chaque objet rend Kweri plus fort. Un seul objet par emplacement : choisis ta stratégie !</p>
@@ -2353,10 +2351,7 @@ function renderMonde() {
     return `<button type="button" class="pin ${st}${ici ? ' ici' : ''}" data-sk="${sk.id}" style="left:${(P[0] / 16.72).toFixed(2)}%;top:${(P[1] / 9.41).toFixed(2)}%" aria-label="${esc((i + 1) + '. ' + R[0] + ' : ' + (st === 'locked' ? 'dans la brume' : n + ' sur ' + ex.length))}" title="${esc(R[0] + ' · ' + n + '/' + ex.length)}">${st === 'locked' ? '<span class="brume"></span>🔒' : st === 'done' ? '<span class="etoile">⭐</span>' : ''}${ici ? pic('img/roux/roux-tete.webp', '🦊', 'ptete') : ''}</button>`;
   }).join('');
 }
-function monde(on) { $('monde').hidden = !on; $('mission').hidden = on || !ready; if (on) renderMonde(); }
-$('bMonde').onclick = () => monde(true);
-$('bMondeX').onclick = () => monde(false);
-$('pins').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; monde(false); $('regions').querySelector(`[data-sk="${b.dataset.sk}"]`).click(); });
+$('pins').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; $('regions').querySelector(`[data-sk="${b.dataset.sk}"]`).click(); });
 
 /* ---------- fenêtres d'histoire ---------- */
 let modalNext = null;
@@ -2929,6 +2924,7 @@ function tab(p) {
     $('subs').innerHTML = g.length < 2 ? '' : g.map(x => `<button type="button" class="stab" data-p="${x}" aria-pressed="${x === p}">${SUBN[x]}</button>`).join('');
   });
   document.querySelectorAll('.pane').forEach(x => x.hidden = x.id !== p);
+  if (p === 'p-carte') renderMonde();
 }
 document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { const g = t.dataset.g.split(' '); tab(lastSub[g[0]] || g[0]); } });
 $('subs').addEventListener('click', e => { const b = e.target.closest(".stab"); if (b) tab(b.dataset.p); });
