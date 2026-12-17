@@ -344,6 +344,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .fbe{font-style:normal}.rart .fbe.land{display:grid;place-items:center;font-size:80px;background:var(--pinkbg)}.fbe.gd,.fbe.gbig{font-size:52px}
 /* Kweri : gestes du corps et bulles d'emotion (la peinture est fixe) */
 #fox .rbody{transform-box:view-box;transform-origin:100px 214px}
+#fox .rvis{visibility:hidden}#fox .rvis.on{visibility:visible}
 .rbub{position:absolute;z-index:3;left:62%;top:6px;min-width:44px;height:44px;padding:0 8px;border-radius:22px;background:var(--panel);border:2px solid var(--line2);box-shadow:0 3px 0 var(--line2);display:grid;place-items:center;font:700 24px Fredoka;color:var(--pink2);opacity:0;pointer-events:none}
 .rbub::after{content:"";position:absolute;left:10px;bottom:-9px;width:14px;height:14px;background:var(--panel);border:2px solid var(--line2);border-top:0;border-left:0;transform:rotate(45deg)}
 .rbub.show{opacity:1}
@@ -2135,7 +2136,7 @@ const tries = {}, hinted = {}, shield = {}, errs = {};
 // Coeurs de Kweri : 5 au plus, -1 par erreur non pardonnee, +1 a une reussite du premier coup, tous au gardien vaincu.
 // A 0 : la prochaine mission reussie rapporte la moitie des XP, puis il repart avec 3.
 const HP_MAX = 5, TARTE = 30;
-const hpDraw = () => { const h = Math.max(0, Math.min(HP_MAX, S.hp)); $('rHp').textContent = '❤️'.repeat(h) + '🤍'.repeat(HP_MAX - h); $('rHp').setAttribute('aria-label', h + ' cœur' + (h > 1 ? 's' : '') + ' sur ' + HP_MAX); renderShop(); };
+const hpDraw = () => { const h = Math.max(0, Math.min(HP_MAX, S.hp)); $('rHp').textContent = '❤️'.repeat(h) + '🤍'.repeat(HP_MAX - h); $('rHp').setAttribute('aria-label', h + ' cœur' + (h > 1 ? 's' : '') + ' sur ' + HP_MAX); if (visM === 'normal') visage(visBase()); renderShop(); };
 // « Voir la solution » : seulement apres 3 erreurs (ou pour relire une mission deja reussie)
 const solBtn = () => { $('bSol').hidden = !(S.done[curEx.id] || (errs[curEx.id] || 0) >= 3); };
 let remote = null, saving = false, again = false, saveT = 0;
@@ -2249,6 +2250,25 @@ function foxVec(eq) {
 }
 /* ---------- Kweri peint (calques WebP), avec le dessin vectoriel en secours ---------- */
 let ROUX_VEC = false;
+// Expressions du grand Kweri : images en pied identiques au corps, posees par-dessus et montrees une a la fois
+const VISAGES = ['joie', 'emerveillement', 'surprise', 'clin-oeil', 'malice', 'etourdissement', 'mi-clos', 'ferme'];
+const VIS = {happy: 'joie', win: 'emerveillement', sad: 'surprise', hint: 'clin-oeil'};
+let visM = 'normal', visCur = '';
+const visBase = () => S.hp <= 0 ? 'etourdissement' : '';
+function visage(v) {
+  visCur = v || '';
+  document.querySelectorAll('#fox .rvis').forEach(el => el.classList.toggle('on', el.classList.contains('v-' + visCur)));
+}
+// Clignement au repos : mi-clos, ferme, mi-clos (pas si animations reduites, ni sonne, ni onglet cache)
+function cligner() {
+  const ok = () => visM === 'normal' && S.hp > 0;
+  if (!ok() || calme() || document.hidden) return;
+  visage('mi-clos');
+  setTimeout(() => ok() && visage('ferme'), 55);
+  setTimeout(() => ok() && visage('mi-clos'), 150);
+  setTimeout(() => ok() && visage(''), 205);
+}
+setInterval(cligner, 3700);
 const LAYERS = ['dos', '', 'cou', 'yeux', 'tete', 'comp'];
 function foxSVG(eq) {
   if (ROUX_VEC) return foxVec(eq);
@@ -2257,7 +2277,7 @@ function foxSVG(eq) {
   const MOTES = '<circle class="mote" cx="-2" cy="60" r="3.2" fill="#fff3a0"/><circle class="mote m2" cx="204" cy="48" r="2.6" fill="#c9f0ff"/><circle class="mote m3" cx="206" cy="150" r="2.2" fill="#fff3a0"/>';
   // Ordre des calques : dos, corps, cou, yeux, tete, compagnon. Chaque calque couvre tout le carre.
   const im = (f, cls) => `<image href="img/roux/${f}.webp" x="-14" y="-13" width="228" height="228" preserveAspectRatio="xMidYMid meet"${cls ? ' class="' + cls + '"' : ''}/>`;
-  return MOTES + '<g class="rbody">' + LAYERS.map(sl => !sl ? im('roux', 'rbase') : eq[sl] ? im(eq[sl] + '-calque', sl === 'comp' ? 'comp' : '') : '').join('') + '</g>' + SP;
+  return MOTES + '<g class="rbody">' + LAYERS.map(sl => !sl ? im('roux', 'rbase') + VISAGES.map(v => im('roux-' + v, 'rvis v-' + v)).join('') : eq[sl] ? im(eq[sl] + '-calque', sl === 'comp' ? 'comp' : '') : '').join('') + '</g>' + SP;
 }
 // Petites images avec repli : si le fichier manque, on affiche l'emoji (data-fb) ou le dessin SVG (data-svg)
 const pic = (src, fb, cls) => `<img class="${cls || ''}" src="${src}" alt="" draggable="false" loading="lazy" decoding="async" data-fb="${esc(fb || '')}">`;
@@ -2275,6 +2295,7 @@ document.addEventListener('error', e => {
 function renderRoux() {
   const eq = Object.fromEntries(Object.entries(S.eq).filter(([, id]) => id && owned(id)));
   $('fox').innerHTML = foxSVG(eq);
+  visage(visM === 'normal' ? visBase() : visCur);
   const t = stats();
   $('rPow').textContent = '✦ ' + power(); hpDraw();
   $('rStats').innerHTML = [
@@ -2286,7 +2307,7 @@ function renderRoux() {
   $('rSlots').innerHTML = SLOTS.map(([sl, n]) => { const id = eq[sl]; return `<button class="slot${id ? ' full' : ''}" data-sl="${sl}" title="${esc(n + ' : ' + (id ? ITEM[id].n : 'vide'))}" aria-label="${esc(n + ' : ' + (id ? ITEM[id].n : 'vide'))}">${id ? obj(ITEM[id], 'oi') : ''}</button>`; }).join('');
 }
 $('rSlots').addEventListener('click', () => tab('p-shop'));
-$('rTalk').onclick = () => { $('rTalk').textContent = pick(JOKES); mood('happy'); };
+$('rTalk').onclick = () => { $('rTalk').textContent = pick(JOKES); mood('happy', 'malice'); };
 let moodT = 0;
 // Plus de mimiques (la peinture est fixe) : gestes du corps + bulle d'emotion
 const BUB = {happy: ['✨', '💛'], sad: ['?', '💧'], win: ['🎉'], hint: ['💡']};
@@ -2294,12 +2315,13 @@ const BUB = {happy: ['✨', '💛'], sad: ['?', '💧'], win: ['🎉'], hint: ['
 const TETE = {happy: 'joie', win: 'joie', sad: 'surprise', hint: 'clin'};
 const tete = m => { const t = $('rTete'), n = 'img/roux/tete-' + (TETE[m] || (S.hp <= 0 ? 'miclos' : calme() ? 'ouvert' : 'cligne')) + '.webp'; if (t && !t.getAttribute('src').endsWith(n)) t.src = n; };
 Object.values(TETE).concat('cligne').forEach(n => { new Image().src = 'img/roux/tete-' + n + '.webp'; });
-function mood(m) {
+function mood(m, v) {
   const f = $('fox'), b = $('rBub'); clearTimeout(moodT); tete(m);
+  visM = m; visage(v || VIS[m] || visBase());
   f.dataset.mood = 'normal'; void f.getBoundingClientRect(); f.dataset.mood = m;
   if (b) { b.className = 'rbub'; void b.offsetWidth; if (BUB[m]) { b.textContent = pick(BUB[m]); b.className = 'rbub show ' + m; } }
   $('fxBurst') && ($('fxBurst').className = m === 'happy' || m === 'win' ? 'fxb ' + m : 'fxb');
-  if (m !== 'normal') moodT = setTimeout(() => { tete('normal'); f.dataset.mood = 'normal'; if (b) b.className = 'rbub'; if ($('fxBurst')) $('fxBurst').className = 'fxb'; }, m === 'win' ? 3200 : 2600);
+  if (m !== 'normal') moodT = setTimeout(() => { visM = 'normal'; visage(visBase()); tete('normal'); f.dataset.mood = 'normal'; if (b) b.className = 'rbub'; if ($('fxBurst')) $('fxBurst').className = 'fxb'; }, m === 'win' ? 3200 : 2600);
 }
 
 /* ---------- carte ---------- */
