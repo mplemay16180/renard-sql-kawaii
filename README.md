@@ -2,12 +2,14 @@
 
 Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le SQL à la façon **SQL Server (T-SQL)**, pensé pour le travail d'analyse et de rapports. On aide Kweri, un petit renard apprenti analyste, à libérer les 15 régions du royaume de Datalune, une requête à la fois.
 
-**Ouvrir l'application :** https://mplemay16180.github.io/kweri/
+**Ouvrir l'application :** https://mplemay16180.github.io/renard-sql-kawaii/
 
 - 111 missions, du premier `SELECT` jusqu'au tableau de bord trimestriel
 - Une histoire en 5 actes, illustrée et peinte, avec des gardiens à convaincre et des objets qui habillent Kweri et le rendent plus fort
 - Fonctionne dans le navigateur, sans compte ni serveur, même hors ligne
-- Interface large pour ordinateur, thème sombre pour tout le monde, paysages derrière des panneaux translucides
+- Une illustration pour chaque mission, un Kweri qui change d'expression, une musique par région
+- Un tutoriel guidé à la première mission
+- Pour l'ordinateur comme pour le cell, thème sombre pour tout le monde, paysages derrière des panneaux translucides
 
 ## Sommaire
 
@@ -17,7 +19,7 @@ Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le S
 - [Les trucs de pro](#les-trucs-de-pro)
 - [La carte de Datalune](#la-carte-de-datalune)
 - [Les objets et les statistiques](#les-objets-et-les-statistiques)
-- [Les autres onglets](#les-autres-onglets)
+- [Les menus](#les-menus)
 - [La base de données du jeu](#la-base-de-données-du-jeu)
 - [Le T-SQL dans le jeu](#le-t-sql-dans-le-jeu)
 - [Ma progression](#ma-progression)
@@ -26,7 +28,7 @@ Kweri (anciennement Renard SQL Kawaii) est un jeu d'aventure pour apprendre le S
 
 ## Installer l'application
 
-1. Ouvrir https://mplemay16180.github.io/kweri/ dans **Chrome** ou **Edge**.
+1. Ouvrir https://mplemay16180.github.io/renard-sql-kawaii/ dans **Chrome** ou **Edge**.
 2. Cliquer l'icône **Installer** à droite de la barre d'adresse (ou menu **⋮** puis **Installer Kweri**).
 3. Le jeu s'ouvre dans sa propre fenêtre et a son icône. Après la première visite, il marche sans Internet.
 
@@ -34,38 +36,73 @@ Sur un téléphone Android : menu **⋮** de Chrome, puis **Installer l'applicat
 
 ## Comment jouer
 
-Chaque mission commence par une réplique du personnage qui la confie, liée à l'enquête, puis la ligne **🎯 Ta mission** donne la consigne exacte, par exemple « Affiche les produits dont le prix est supérieur à 10 ». On écrit la requête, on l'essaie, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
+Chaque mission commence par une réplique du personnage qui la confie, liée à l'enquête, avec son illustration. La ligne **🎯 Ta mission** donne ensuite la consigne exacte, par exemple « Affiche les produits dont le prix est supérieur à 10 ». On compose la requête, puis on la valide. Le jeu compare le résultat à celui attendu : il n'y a pas une seule bonne façon d'écrire la requête, seul le résultat compte (et parfois un mot-clé exigé par la mission).
+
+### Le tutoriel
+
+À la toute première mission d'une nouvelle partie, six bulles guident pas à pas : la consigne, les morceaux à glisser, la ponctuation, le bouton Valider, le résultat, puis les cœurs et l'ampoule. Les bulles avancent quand on fait le geste demandé. Une erreur pendant le tutoriel ne coûte pas de cœur. On peut le passer à tout moment, et le revoir avec **🎓 Revoir le tutoriel** dans le menu Options.
 
 ### Les deux modes
 
 | Mode | Principe | XP |
 |---|---|---|
-| 🔀 Réordonner | Les morceaux (un mot ou un signe chacun) sont mélangés dans la requête : on les glisse entre les autres pour les remettre en ordre, à la souris ou au doigt. On peut aussi toucher un morceau, puis celui devant lequel le placer. La ponctuation `,` `(` `)` `;` n'est pas fournie : on l'ajoute avec le petit clavier (bloc vert menthe, ✕ pour l'enlever). Les très longues requêtes sont coupées en 32 morceaux au plus. | 100 % |
-| ⌨️ Écriture libre | Le mode défi : on écrit toute la requête, avec l'autocomplétion et des blocs à cliquer | 110 % |
+| 🔀 Réordonner | Les morceaux (un mot ou un signe chacun) sont mélangés dans la requête : on les glisse entre les autres pour les remettre en ordre, à la souris ou au doigt. On peut aussi toucher un morceau, puis celui devant lequel le placer. Les très longues requêtes sont coupées en 32 morceaux au plus. | 100 % |
+| ⌨️ Écriture libre | Le mode défi : on écrit toute la requête, avec l'autocomplétion et des blocs à cliquer (`Ctrl+Entrée` pour valider) | 110 % |
 
-La zone de la requête est au-dessus du tableau de résultats. Quand on essaie ou valide une requête qui renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.
+### La ponctuation (mode Réordonner)
+
+La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre piles sans fond : `,` `( )` `;` `↵`.
+
+- On **glisse** un signe depuis sa pile jusqu'à sa place dans la requête, autant de fois qu'on veut.
+- On peut aussi le **toucher** : il s'ajoute après le morceau sélectionné, sinon à la fin.
+- `( )` donne les deux parenthèses d'un coup. Elles restent deux morceaux séparés, à placer chacun.
+- `↵` est un retour à la ligne, pour aérer la requête. Il ne change rien au résultat.
+- Chaque signe ajouté a un ✕ pour l'enlever.
+- **Remélanger** demande deux touches, pour ne pas l'accrocher par accident.
+
+La zone de la requête est au-dessus du tableau de résultats. Quand une requête renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.
 
 ### Les boutons
 
-- **Valider la mission** (`Ctrl+Maj+Entrée`) : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution.
-- **💡 (l'ampoule à côté de la mission)** : un indice, qui réduit les XP de la mission (moins avec du Flair).
+- **✓ Valider la mission** : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution, et le bouton doré **Mission suivante** mène à la suite.
+- **💡 L'ampoule** (sous la requête) : un indice, qui réduit les XP de la mission (moins avec du Flair). Si on vient de se tromper, elle commence par dire ce qui cloche dans le dernier essai.
 - **Voir la solution** : apparaît après 3 erreurs. Débloque la suite, mais sans XP et en remettant la série à zéro.
+- **🔍 Voir les étapes** (dans le message de réussite) : montre comment le moteur a exécuté la requête, voir plus bas.
 - **Cœurs ❤️** : Kweri en a 5. Chaque erreur (non pardonnée par le Courage) en coûte un. Il en regagne un à chaque réussite du premier coup, et tous quand un gardien est vaincu. À zéro, il est sonné : la prochaine mission réussie rapporte la moitié des XP, puis il repart avec 3 cœurs. La tarte au miel de la boutique (30 noix) en redonne 2.
-- **Son 🔊** (bouton dans l'en-tête, fermé au départ) : une musique par région, celle des gardiens pendant les défis, et des effets sonores. Deux réglages séparés, musique et effets. La musique d'une région se télécharge à la première visite, puis reste disponible hors ligne.
+- **🔗 Partager** (en-tête) : copie l'adresse du jeu.
+- **💾 Sauvegarder** (en-tête) : enregistre la partie dans le dossier lié, voir « Ma progression ».
+- **🔊 Son** (en-tête, fermé au départ) : une musique par région, celle des gardiens pendant les défis, et des effets sonores. Deux réglages séparés, musique et effets. La musique d'une région se télécharge à la première visite, puis reste disponible hors ligne.
+- **La flèche à côté de Kweri** : replie son panneau pour gagner de la largeur.
+
+### Quand on se trompe
+
+La première erreur ne donne que le message du moteur : on cherche seul. À partir de la deuxième, le jeu compare la requête à la solution et nomme l'écart sur une ligne 🔎 : un morceau en trop, un morceau qui manque, ou des morceaux dans le mauvais ordre. Le morceau fautif s'allume en rouge. La même ligne apparaît dans l'ampoule et sous « Voir la solution ». En écriture libre, elle ne s'affiche que si la requête est à trois morceaux ou moins de la solution, puisqu'il existe plusieurs bonnes façons d'écrire.
+
+### Voir les étapes
+
+Après une réussite, les requêtes sur une seule table peuvent être rejouées étape par étape, dans l'ordre où le moteur les exécute, ce qui n'est pas l'ordre où on les écrit :
+
+1. `FROM` : la table s'ouvre.
+2. `WHERE` : les lignes écartées pâlissent.
+3. `GROUP BY` : les lignes sont rangées en paquets, un par valeur.
+4. Agrégats : chaque paquet est résumé en une ligne (`COUNT`, `SUM`, `AVG`…).
+5. `HAVING` : les paquets écartés pâlissent.
+6. `SELECT` : seules les colonnes demandées restent.
+7. `ORDER BY`, puis `TOP` ou `OFFSET … FETCH`.
+
+Les jointures, les sous-requêtes, les CTE et le fenêtrage n'ont pas encore leurs étapes.
 
 ### Aides
 
-- **Colonnes attendues** : sous la consigne, les colonnes que le résultat doit contenir.
-- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Kweri l'explique avec un exemple.
-- **Définitions** : toucher un mot-clé montre sa définition, un exemple et la région où on l'a appris.
+- **Nouveaux mots** : la première fois qu'un mot-clé apparaît, Kweri l'explique avec un exemple, en haut de la mission.
 - **Aide à la saisie** (mode écriture libre) : tables, colonnes, mots-clés et symboles à cliquer, débloqués au fil des régions.
+- **Trucs de pro** : voir plus bas.
 
 ### Récompenses
 
 - **XP** : font monter de niveau, de « Renardeau en herbe » à « Légende de Datalune » (12 niveaux).
-- **Noix 🌰** : la moitié des XP de base de la mission, doublées pour un défi de gardien. Elles servent à la boutique.
+- **Noix 🌰** : la moitié des XP de base de la mission, doublées pour un défi de gardien. Elles servent à la boutique. Un bouton **Acheter** doré veut dire qu'on a assez de noix ; sinon le bouton dit combien il en manque.
 - **Série 🔥** : nombre de missions réussies du premier coup d'affilée. Elle donne +5 XP par réussite du premier coup, plus un bonus qui grandit avec la série.
-- **Puissance ✦** : la force de Kweri, calculée à partir du niveau et des objets équipés. Plus elle monte, plus Kweri brille.
 
 ## L'histoire
 
@@ -79,16 +116,17 @@ Au-dessus de Datalune, une Lune veille sur la **Trame**, la mémoire que les vil
 | IV | Le Cœur de la Trame | Jardin d'INSERTitude, Forge de l'Index Pointé |
 | V | La Dernière Lumière | Palais du Tableau de Bord (défi final face à Noctis) |
 
-- Chaque acte s'ouvre et se ferme sur une **scène illustrée** (prologue, Mamie Hérisson, Boris, Plume, Noctis…).
-- Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie, Lila, Gaspard, Mina, Sacha.
-- L'onglet **📔 Carnet** garde toutes les scènes déjà vues (on peut les relire) et les indices sur la Trame.
+- La première partie s'ouvre sur une seule fenêtre d'histoire, pour jouer vite. Le prologue complet se relit dans le Carnet.
+- Chaque acte s'ouvre et se ferme sur une **scène illustrée** (Mamie Hérisson, Boris, Plume, Noctis…).
+- Dans chaque région, un personnage confie les missions : Boris le castor, Plume le hibou, Mamie Hérisson, Lila, Gaspard, Mina, Sacha.
+- Le **Carnet** (menu Grimoire) garde toutes les scènes déjà vues et les indices sur la Trame.
 - À chaque première réussite, Kweri commente l'enquête en une phrase.
-- Le décor change avec la région : chaque région a son grand paysage peint, en fond de page et derrière Kweri (un paysage d'accueil pendant le prologue). Chaque paysage est gardé pour le hors ligne dès la première visite de sa région.
-- Kweri est peint : les objets équipés s'ajoutent sur lui en calques. Comme son visage est fixe, il réagit avec son corps et une petite bulle : il respire et se balance au repos, saute avec des étincelles quand une mission est réussie (✨ 💛), penche la tête quand ça rate (? 💧), fait un double saut sous une pluie d'étoiles après un défi de gardien (🎉) et montre une ampoule pour un indice (💡). Avec les animations réduites du système, seules les bulles restent.
+- Le décor change avec la région : chaque région a son grand paysage peint, en fond de page et derrière Kweri. Chaque paysage est gardé pour le hors ligne dès la première visite de sa région.
+- Kweri est peint, et les objets équipés s'ajoutent sur lui en calques. Son visage change selon ce qui se passe : joie à la réussite, yeux en étoiles quand un gardien est vaincu, surprise à l'erreur, clin d'œil pour un indice, air malicieux quand on le touche pour une blague, yeux en spirale quand il est sonné. Au repos, il cligne des yeux. La petite tête de l'en-tête suit les mêmes humeurs. Avec **Réduire les animations** (menu Options), il reste immobile.
 
 ## Les trucs de pro
 
-Une mission est réussie dès que le résultat est juste. Ensuite, Kweri relit la requête : s'il y voit une habitude à améliorer, il ajoute un « 🦊 Truc de pro » au message de réussite (un seul, deux au plus). Il repère `SELECT *`, `YEAR(date) = …` dans un WHERE, la division entière, la division sans `NULLIF`, `NOT IN (SELECT …)`, le tri sans départage, les sous-requêtes empilées et les jointures sans alias. Toutes les bonnes pratiques sont résumées en haut de l'onglet **Aide-mémoire**.
+Une mission est réussie dès que le résultat est juste. Ensuite, Kweri relit la requête : s'il y voit une habitude à améliorer, il ajoute un « 🦊 Truc de pro » au message de réussite (un seul, deux au plus). Il repère `SELECT *`, `YEAR(date) = …` dans un WHERE, la division entière, la division sans `NULLIF`, `NOT IN (SELECT …)`, le tri sans départage, les sous-requêtes empilées et les jointures sans alias. Toutes les bonnes pratiques sont résumées en haut de l'**Aide-mémoire** (menu Grimoire).
 
 ## La carte de Datalune
 
@@ -123,7 +161,7 @@ Une liste des 28 capacités les plus utilisées du jeu se coche en direct. Nocti
 
 ## Les objets et les statistiques
 
-Kweri a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par emplacement ; les objets se voient sur Kweri. On les gère dans l'onglet **🎒 Sac et boutique** ou en cliquant les cases sous Kweri.
+Kweri a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet par emplacement ; les objets se voient sur Kweri. On les gère dans le menu **🦊 Personnage** ou en cliquant les cases sous Kweri.
 
 | Statistique | Effet |
 |---|---|
@@ -156,13 +194,17 @@ Kweri a cinq emplacements : tête, yeux, cou, dos et compagnon. Un seul objet pa
 | Compagnon | 🐉 Mini-Dragon Rapporteur | +10 % XP, Courage +1 | Défi de Pie Rapporteuse|
 | Compagnon | 🐱 Chat de Schrödin-NULL | Flair +2 | Boutique, 220 noix|
 
-## Les autres onglets
+## Les menus
 
-- **✨ Capacités** : chaque mot SQL est une capacité de Kweri. Elle gagne une étoile (jusqu'à 5) à 1, 3, 6, 10 et 15 utilisations dans des missions réussies. C'est de la révision espacée : plus une capacité a d'étoiles, plus Kweri s'en souvient longtemps (8, 16, 32, puis 64 missions). Passé ce délai, elle se met à briller (3 au maximum à la fois) pour rappeler de la réutiliser, et Kweri le souligne quand on le fait.
-- **🏖️ Bac à sable** : une copie de la base pour essayer n'importe quoi, même créer ou supprimer des tables. Option pour voir le plan d'exécution. Rien n'y compte pour les missions.
-- **📚 Schéma** : les tables et leurs colonnes, avec un bouton Aperçu.
-- **📝 Aide-mémoire** : ce que le jeu traduit de SQL Server et les différences à connaître.
-- **🏆 Trophées** : 14 trophées, le résumé de la progression et le transfert de progression.
+Sept menus en haut de l'écran :
+
+- **📜 Aventure** : la mission en cours.
+- **🗺️ Carte** : la carte illustrée de Datalune avec ses 15 pastilles (brume sur les régions fermées, étoile sur les régions terminées), et la liste des régions en dessous.
+- **🦊 Personnage** : le **Sac et la boutique**, et les **Capacités**. Chaque mot SQL est une capacité de Kweri : elle gagne une étoile (jusqu'à 5) à 1, 3, 6, 10 et 15 utilisations dans des missions réussies. C'est de la révision espacée : plus une capacité a d'étoiles, plus Kweri s'en souvient longtemps (8, 16, 32, puis 64 missions). Passé ce délai, elle se met à briller (3 au maximum à la fois) : on la touche, et le bouton **🔁 Réviser avec…** rouvre une mission déjà réussie qui l'utilise. La rejouer redonne les étoiles, sans XP ni noix.
+- **📖 Grimoire** : le **Carnet** de l'histoire, le **Schéma** des tables (avec un bouton Aperçu) et l'**Aide-mémoire** (bonnes pratiques, ce que le jeu traduit de SQL Server).
+- **🧪 Atelier** : une copie de la base pour essayer n'importe quoi, même créer ou supprimer des tables. Option pour voir le plan d'exécution. Rien n'y compte pour les missions.
+- **🏆 Collection** : les 14 trophées.
+- **⚙️ Options** : réduire les animations, revoir le tutoriel, et tout ce qui touche à la sauvegarde de la partie.
 
 ## La base de données du jeu
 
@@ -198,15 +240,16 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 ## Ma progression
 
 - Elle est gardée dans le navigateur de l'appareil (stockage local) et n'est envoyée nulle part.
-- Elle disparaît si on efface les données du site dans le navigateur. Le jeu utilise donc la même sauvegarde que les apps Quotidien (le module `commun/sauvegarde.js` du dépôt quotidien), dans l'onglet **💾 Sauvegarder / charger** :
+- Elle disparaît si on efface les données du site dans le navigateur. Le jeu utilise donc la même sauvegarde que les apps Quotidien (le module `commun/sauvegarde.js` du dépôt quotidien), dans le menu **⚙️ Options** :
   - **À l'ordinateur** (Chrome, Edge) : **Lier un dossier de sauvegarde**. C'est le même dossier que Quotidien : s'il est déjà lié, le jeu l'utilise tout seul et y écrit `quotidien-kweri.json` à l'ouverture et en quittant.
   - **Au cell** : **Sauvegarder vers…** ouvre le partage (Drive, Fichiers).
   - **Exporter mes données** / **Importer** : un fichier JSON, pour changer d'appareil.
   - Un rappel apparaît après 7 jours sans sauvegarde.
-- Le code de progression (même onglet, un code qui commence par `RENARDK1:`) reste disponible en dépannage. C'est aussi le seul moyen de passer de la version Claude du jeu à l'application.
-- Si le dépôt quotidien change de nom ou d'adresse, les boutons de fichier disparaissent de l'onglet, mais le jeu continue de fonctionner.
+  - Le bouton **💾** de l'en-tête sauvegarde tout de suite et confirme par un message. Une pastille orange signale que la copie dans le dossier est en pause : **Réactiver la copie** la relance.
+- Le code de progression (même menu, un code qui commence par `RENARDK1:`) reste disponible en dépannage. C'est aussi le seul moyen de passer de la version Claude du jeu à l'application.
+- Si le dépôt quotidien change de nom ou d'adresse, les boutons de fichier disparaissent du menu, mais le jeu continue de fonctionner.
 - Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en noix.
-- **Recommencer à zéro** (même onglet) efface tout, après confirmation.
+- **Recommencer à zéro** (même menu) efface tout, après confirmation.
 
 ## Comment il est fait
 
@@ -217,8 +260,9 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 | `sw.js` | Le service worker qui garde une copie des fichiers pour jouer hors ligne |
 | `manifest.webmanifest` | Le nom, les couleurs et les icônes de l'application installée |
 | `icon-192.png`, `icon-512.png` | Les icônes |
-| `img/` | Les 16 illustrations des scènes de l'histoire (format WebP) |
-| `img/roux/` | Kweri peint et ses calques d'objets, les objets de la boutique, les portraits, les gardiens et les trophées |
+| `img/` | Les illustrations des scènes de l'histoire et la carte du monde (format WebP) |
+| `img/roux/` | Kweri peint, ses 8 expressions, ses calques d'objets, les têtes de l'en-tête, les objets de la boutique, les portraits, les gardiens et les trophées |
+| `img/quetes/` | Les 111 illustrations de mission, une par mission |
 | `img/regions/` | Les vignettes des 15 régions (carte et introductions) |
 | `img/fonds/` | Les 16 grands paysages de fond (15 régions et l'accueil) |
 | `audio/musique/` | Les 16 musiques en boucle (Ogg), une par région et une pour les gardiens |
@@ -226,11 +270,11 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
 
 Aucun serveur, aucune installation, aucune donnée personnelle. Les polices viennent de Google Fonts. Hébergé gratuitement par GitHub Pages.
 
-Les solutions des 111 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner.
+Les solutions des 111 missions ont été vérifiées dans le vrai moteur sql.js, ainsi que le mode réordonner. Les nombres s'affichent comme dans SQL Server : une colonne décimale montre toujours deux décimales (9.50, 11.00).
 
 ## Mettre le jeu à jour
 
 1. Remplacer `index.html` (et les autres fichiers modifiés) dans le dépôt.
 2. Dans `sw.js`, changer la ligne `const VERSION = 'kweri-v…'` pour un nouveau numéro, sinon l'application installée garde l'ancienne copie.
    Les images et le moteur SQL sont gardés à part (`const FIXE = 'kweri-fixe-v1'`) pour ne pas être retéléchargés à chaque version : changer ce nom seulement si une image déjà publiée est remplacée sous le même nom de fichier.
-3. Publier (dans PowerShell, depuis le dossier du dépôt : `publier "message"`). GitHub Pages se met à jour en 1 à 2 minutes ; l'application installée prend la nouvelle version à la réouverture suivante.
+3. Publier (dans PowerShell, depuis le dossier du dépôt : `publier "message"`). GitHub Pages se met à jour en 1 à 10 minutes ; l'application installée prend la nouvelle version à la réouverture suivante.
