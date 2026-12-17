@@ -181,7 +181,7 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qfoot .modes{flex:none;grid-template-columns:auto auto;margin-left:auto}.qfoot #oShuf.sure{border-color:var(--sun2);color:var(--sun2)}.qfoot .modes button{font-size:14px;padding:6px 10px;white-space:nowrap}.qfoot #oShuf{font-size:14px;padding:6px 12px;white-space:nowrap}.qbar .opad .kbd{display:none}.modes .plus{font-size:11px;font-weight:800;color:var(--sun2);background:var(--sunbg);border-radius:99px;padding:1px 6px;margin-left:2px;vertical-align:1px}@media(max-width:600px){.qfoot .modes{flex:1 0 100%}.qfoot .qleft{order:3}.qfoot #oShuf{min-height:36px;padding:4px 10px;font-size:13px}.qbar #bCheck{padding-inline:14px}.qbar #bCheck .lg{display:none}}.bubble .cols{margin:8px 0 0;padding:0}.qfoot [hidden]{display:none}.qbox.folded .qfoot #oShuf{display:none}.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--code);border:3px solid transparent;border-top:0;border-radius:0 0 20px 20px;padding:6px 10px 10px}.qbar #bCheck{margin-left:auto}.qbar [hidden]{display:none}.qbox .oans,.qbox .ed{border-bottom-left-radius:0;border-bottom-right-radius:0}.qbox .ed{display:block;outline:0;border-bottom:0}#zFree:not([hidden])~.qbar{border-color:var(--rim)}.qbox.folded .qbar{background:none;border-color:transparent!important;padding:8px 0 0}.qbar #bCheck{white-space:nowrap}.qbox.folded .obank,.qbox.folded .help,.help[hidden]{display:none}.row.end{justify-content:flex-end}.btn.nxt{background:var(--sun);color:#3a2a05;box-shadow:0 4px 0 #b8902f}.btn.nxt:active{box-shadow:0 1px 0 #b8902f}.fb{scroll-margin-top:12px}.btn.val{background:var(--btn);color:#fff;box-shadow:0 4px 0 #0a4f4a}.btn.val:active{box-shadow:0 1px 0 #0a4f4a}.opad{display:flex;align-items:center;gap:6px}.opad .tile{min-width:44px;text-align:center;font-size:18px;padding:4px 12px}
 .tile.pt,.oans .tile.pt{background:var(--mintbg);color:var(--mint2);box-shadow:0 0 0 2px var(--mint) inset}.oans .tile.pt{padding-right:6px}.tile .px{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;font-size:11px;line-height:18px;background:var(--mint);color:#1d3b32;cursor:pointer;vertical-align:middle}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
-.oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}.oans .obr{flex-basis:100%;height:0}.obank .tile.pt{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.obank .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.br{opacity:.65}
+.oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}.oans .obr{flex-basis:100%;height:0}.oans .tile.fu{background:#3f3566;box-shadow:0 0 0 2px var(--pink) inset;white-space:normal}.oans .tile.fuse{outline:3px dashed var(--sun);outline-offset:2px;background:#6b5a2a}.tile .px.sc{background:var(--pink);color:#12312d}.obank .tile.pt{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.obank .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.br{opacity:.65}
 .oans .tile.bad{box-shadow:0 0 0 3px #ff6b81 inset;background:#6a2e45}.oans .tile.gap{box-shadow:6px 0 0 -2px #ff6b81}.oans .tile.gap0{box-shadow:-6px 0 0 -2px #ff6b81}.oans .tile.bad.gap{box-shadow:0 0 0 3px #ff6b81 inset,6px 0 0 -2px #ff6b81}
 #tutoSpot{position:fixed;z-index:17;border-radius:16px;box-shadow:0 0 0 3px var(--sun),0 0 0 9999px rgba(8,10,24,.55);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
 #tuto{position:fixed;z-index:18;background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}#tuto p{margin:0 0 10px;font-size:16px;line-height:1.4}.tutoF{display:flex;align-items:center;gap:10px}.tutoF small{opacity:.7;margin-right:auto}.tutoS{background:none;border:0;color:var(--ink);opacity:.75;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}#tutoOk{padding:8px 14px;font-size:15px}
@@ -3027,7 +3027,7 @@ $('opts').addEventListener('click', e => {
 // Mode Reordonner : les morceaux sont deja dans la requete, melanges ; on les glisse (ou touche) pour les ranger
 const orderText = () => CORE.joinToks(OR.ord.map(k => OR.bank[k].t).filter(Boolean));
 function drawOrder() {
-  $('oAns').innerHTML = OR.ord.map((k, j) => { const pt = OR.bank[k].p, br = OR.bank[k].br, tx = br ? '↵' : OR.bank[k].t; return `<button type="button" class="tile${pt ? ' pt' : ''}${br ? ' br' : ''}${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="${br ? 'Retour à la ligne' : (pt ? 'Ponctuation' : 'Morceau') + ' ' + (j + 1) + ' : ' + esc(tx)}">${esc(tx)}${pt ? '<span class="px" data-del="' + j + '" aria-label="Supprimer">✕</span>' : ''}</button>${br ? '<span class="obr"></span>' : ''}`; }).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
+  $('oAns').innerHTML = OR.ord.map((k, j) => { const pt = OR.bank[k].p, br = OR.bank[k].br, fu = OR.bank[k].f, tx = br ? '↵' : fu ? CORE.joinToks(CORE.sqlTokens(OR.bank[k].t)) : OR.bank[k].t; return `<button type="button" class="tile${pt ? ' pt' : ''}${br ? ' br' : ''}${fu ? ' fu' : ''}${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="${br ? 'Retour à la ligne' : (pt ? 'Ponctuation' : fu ? 'Bloc fusionné' : 'Morceau') + ' ' + (j + 1) + ' : ' + esc(tx)}">${esc(tx)}${pt ? '<span class="px" data-del="' + j + '" aria-label="Supprimer">✕</span>' : fu ? '<span class="px sc" data-split="' + j + '" aria-label="Séparer les morceaux" title="Séparer">✂</span>' : ''}</button>${br ? '<span class="obr"></span>' : ''}`; }).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
   $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ponctuation à glisser dans la requête"><span class="kbd">Ponctuation :</span>' + [',', '( )', ';', '↵'].map(c => `<button type="button" class="tile pt" data-k="${c}"${c === '( )' ? ' aria-label="Ajouter une paire de parenthèses"' : c === '↵' ? ' aria-label="Ajouter un retour à la ligne" title="Retour à la ligne"' : ''}>${c}</button>`).join('') + '</div>';
   finRefresh();
 }
@@ -3050,8 +3050,26 @@ function showCaret(to) {
   c.style.left = (left - box.left) + 'px'; c.style.top = (r.top - box.top) + 'px'; c.style.height = r.height + 'px'; c.hidden = false;
 }
 function punctDel(j) { OR.ord.splice(j, 1); OR.sel = -1; drawOrder(); }
+// Fusion a la main : glisser un morceau sur le milieu d'un autre les colle en un bloc lisible (a gauche ou a droite selon le cote ou on le lache) ; les ciseaux le redefont
+function fusionner(j, sur, avant) {
+  const a = OR.ord[sur], b = OR.ord[j]; if (j === sur || OR.bank[a].br || OR.bank[b].br) return;
+  const parts = k => OR.bank[k].f ? OR.bank[k].parts : [k];
+  const [g, d] = avant ? [b, a] : [a, b]; OR.bank.push({t: OR.bank[g].t + ' ' + OR.bank[d].t, f: 1, parts: parts(g).concat(parts(d))});
+  OR.ord[sur] = OR.bank.length - 1; OR.ord.splice(j, 1); OR.sel = -1; drawOrder();
+}
+function separer(j) { const k = OR.ord[j]; if (!OR.bank[k].f) return; OR.ord.splice(j, 1, ...OR.bank[k].parts); OR.sel = -1; drawOrder(); }
+// Le morceau survole en son milieu (40 % de sa largeur, 16 px au moins) : c'est une fusion, pas une insertion
+function cibleFusion(x, y) {
+  for (const el of $('oAns').querySelectorAll('.tile')) {
+    if (el === DR.el || el.classList.contains('br')) continue;
+    const r = el.getBoundingClientRect(), z = Math.max(16, r.width * .4) / 2, c = r.left + r.width / 2;
+    if (y >= r.top && y <= r.bottom && x >= c - z && x <= c + z) return el;
+  }
+  return null;
+}
 $('oAns').addEventListener('pointerdown', e => {
   const x = e.target.closest('[data-del]'); if (x) { e.preventDefault(); punctDel(+x.dataset.del); return; }
+  const sp = e.target.closest('[data-split]'); if (sp) { e.preventDefault(); tileUp = {t: Date.now(), x: e.clientX, y: e.clientY}; separer(+sp.dataset.split); return; }
   const b = e.target.closest('[data-p]'); if (!b || e.button > 0) return;
   DR = {j: +b.dataset.p, x: e.clientX, y: e.clientY, el: b, on: false, to: +b.dataset.p};
   b.setPointerCapture(e.pointerId);
@@ -3060,6 +3078,10 @@ $('oAns').addEventListener('pointermove', e => {
   if (!DR) return;
   if (!DR.on) { if (Math.hypot(e.clientX - DR.x, e.clientY - DR.y) < 6) return; DR.on = true; DR.el.classList.add('drag'); }
   DR.el.style.transform = `translate(${e.clientX - DR.x}px, ${e.clientY - DR.y}px)`;
+  const c = DR.el.classList.contains('br') ? null : cibleFusion(e.clientX, e.clientY);
+  $('oAns').querySelectorAll('.tile.fuse').forEach(t => t !== c && t.classList.remove('fuse'));
+  DR.sur = c ? +c.dataset.p : -1; if (c) { const r = c.getBoundingClientRect(); DR.avant = e.clientX < r.left + r.width / 2; }
+  if (c) { c.classList.add('fuse'); $('oCaret').hidden = true; return; }
   DR.to = dropIndex(e.clientX, e.clientY); showCaret(DR.to);
 });
 // au toucher, le « clic » qui suit peut tomber sur un autre bouton si la page a bouge : on l'ignore
@@ -3067,7 +3089,7 @@ let tileUp = {t: 0, x: 0, y: 0};
 document.addEventListener('click', e => { if (Date.now() - tileUp.t < 600 && Math.hypot(e.clientX - tileUp.x, e.clientY - tileUp.y) < 12) { e.stopPropagation(); e.preventDefault(); } }, true);
 $('oAns').addEventListener('pointerup', e => {
   if (!DR) return; const d = DR; DR = null; tileUp = {t: Date.now(), x: e.clientX, y: e.clientY};
-  if (d.on) { orderMove(d.j, d.to); return; }
+  if (d.on) { if (d.sur >= 0) fusionner(d.j, d.sur, d.avant); else orderMove(d.j, d.to); return; }
   // simple toucher : choisir un morceau, puis toucher celui devant lequel le mettre
   if (OR.sel < 0) { OR.sel = d.j; drawOrder(); }
   else if (OR.sel === d.j) { OR.sel = -1; drawOrder(); }

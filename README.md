@@ -60,6 +60,10 @@ La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre pil
 - Chaque signe ajouté a un ✕ pour l'enlever.
 - **Remélanger** demande deux touches, pour ne pas l'accrocher par accident.
 
+### Fusionner des morceaux
+
+Quand on pense que des morceaux vont ensemble, on glisse l'un sur le **milieu** de l'autre : ils se collent en un seul bloc qui se lit comme du texte, par exemple `SUM(stock)` au lieu de quatre carrés. Le morceau glissé se place à gauche ou à droite, selon le côté où on le lâche. Un contour doré pointillé montre qu'on va fusionner ; lâcher sur le bord d'un morceau l'insère à côté, comme avant. Le bloc se déplace d'un seul geste, et ses ciseaux ✂ le séparent. C'est le joueur qui décide : le jeu ne dit pas si la fusion est bonne.
+
 La zone de la requête est au-dessus du tableau de résultats. Quand une requête renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.
 
 ### Les boutons
