@@ -61,6 +61,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .play{grid-area:main;padding:0;overflow:hidden;container-type:inline-size}
 .roux{grid-area:roux;padding:16px;position:sticky;top:12px}
 
+@media(min-width:861px) and (max-width:1280px){.top{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.lvl{grid-column:1/-1;grid-row:2;justify-self:stretch;max-width:none}}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"roux" "main"}.roux{position:static}.top{grid-template-columns:minmax(0,1fr);gap:10px}.lvl{justify-self:stretch;max-width:none}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stat{min-width:0}#fox{max-width:170px}}
 
 /* carte */
@@ -497,7 +498,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 <body>
 <div id="amb" aria-hidden="true"></div>
 <header class="top">
- <div class="brand"><img class="rhead" id="rTete" src="img/roux/tete-ouvert.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
+ <div class="brand"><img class="rhead" id="rTete" src="img/roux/tete-ouvert.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP" aria-label="Activer le son" title="Son">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
   <div class="rank" id="rank">Niveau 1 · Renardeau en herbe</div>
   <div class="xpbar" role="progressbar" aria-label="Progression vers le prochain niveau" id="xpbar"><i id="xpfill"></i></div>
@@ -1437,6 +1438,27 @@ const SCENES = {
 [
 "roux",
 "Attends. Donne-moi le reçu. Et garde le deuxième chariot ici."
+]
+],
+"btn": "Ouvrir les registres"
+}
+],
+"court": [
+{
+"img": "village",
+"t": "Une livraison en moins",
+"l": [
+[
+"recit",
+"Dans le carnet de sa grand-maman, Kweri a trouvé une boussole à deux aiguilles. Ce soir, elles se séparent : quelque chose ne concorde pas à la Coopérative."
+],
+[
+"boris",
+"Kweri ! Le chariot de miel pour la fête : le registre dit qu’il n’est jamais parti."
+],
+[
+"roux",
+"Je t’ai aidé à le charger ! Donne-moi le reçu, on va vérifier."
 ]
 ],
 "btn": "Ouvrir les registres"
@@ -2422,7 +2444,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal'
 function sceneArt(pg) { return pg.img ? `<img class="scene" src="img/${pg.img}.webp" alt=""${SCENE_SVG[pg.img] ? ' data-svg="' + pg.img + '"' : ''}>` : `<div class="scene">${SCENE_SVG[pg.svg] || ''}</div>`; }
 const dlg = l => l.map(([w, t]) => w === 'recit' ? `<span class="dl recit">${esc(t)}</span>` : `<span class="dl">${av(w)}<span><b>${esc(NPC[w][0])}</b> « ${esc(t)} »</span></span>`).join('');
 function playScene(id, next, replay) {
-  const sc = SCENES[id]; if (!sc) { if (next) next(); return; }
+  const sc0 = SCENES[id]; if (!sc0) { if (next) next(); return; }
+  const sc = sc0.court && !replay ? Object.assign({}, sc0, {pages: sc0.court}) : sc0;
   const page = k => {
     const pg = sc.pages[k], last = k === sc.pages.length - 1, a = ACTS.find(x => x.n === sc.act);
     story(sceneArt(pg), pg.t, k === 0 && !replay ? 'Acte ' + a.n + ' · ' + a.t : '', dlg(pg.l), last && sc.clue && !replay ? '📔 Noté dans le carnet : ' + esc(sc.clue) : '', last ? (pg.btn || 'Continuer') : 'Suite →',
@@ -2431,7 +2454,7 @@ function playScene(id, next, replay) {
   page(0);
 }
 function prologue() {
-  playScene('prologue', () => { document.documentElement.dataset.paysage = curEx.s; const back = S.prologue; S.prologue = 1; S.sc.a1 = 1; save(); if (back && S.intro[curEx.s]) checkActs(); else introRegion(curEx.s); });
+  playScene('prologue', () => { document.documentElement.dataset.paysage = curEx.s; const back = S.prologue; S.prologue = 1; S.sc.a1 = 1; save(); if (!back && curEx.s === 'select') { S.intro.select = 1; save(); } if (S.intro[curEx.s]) checkActs(); else introRegion(curEx.s); });
 }
 function introRegion(id) {
   const a = actOf(id);
@@ -2465,11 +2488,14 @@ const mk = () => { const d = new sqlReady.Database(); return {close: () => d.clo
 
 function fb(kind, title, html, el = 'fb') { const f = $(el); f.className = 'fb show ' + kind; f.innerHTML = (title ? '<h3>' + esc(title) + '</h3>' : '') + html; }
 function clearFb(el = 'fb') { $(el).className = 'fb'; $(el).innerHTML = ''; }
-const num = v => { const r = Math.round(v * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, ''); };
+// Comme SQL Server : une colonne DECIMAL(10,2) du schema montre toujours 2 decimales (9.50, 11.00)
+const DEC2 = new Set(CORE.SCHEMA.flatMap(t => t[1].filter(c => /^DECIMAL\(\d+,\s*2\)/i.test(c[1])).map(c => c[0].toLowerCase())));
+const num = (v, dec) => { const r = Math.round(v * 100) / 100; return Number.isInteger(r) && !dec ? String(r) : r.toFixed(2); };
 function table(res, el, extra = '') {
   if (!res) { $(el).innerHTML = extra ? '<div class="meta">' + extra + '</div>' : ''; return; }
   const rows = res.values.slice(0, 200);
-  $(el).innerHTML = `<div class="meta">${res.values.length} ligne(s)${res.values.length > 200 ? ', 200 affichées' : ''}${extra ? ' · ' + extra : ''}</div><div class="scroll"><table><thead><tr>${res.columns.map(c => '<th>' + esc(c) + '</th>').join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.map(v => v === null ? '<td class="null">NULL</td>' : typeof v === 'number' ? '<td class="n">' + esc(num(v)) + '</td>' : '<td>' + esc(v) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
+  const dec = res.columns.map((c, j) => DEC2.has(String(c).toLowerCase()) || rows.some(r => typeof r[j] === 'number' && !Number.isInteger(Math.round(r[j] * 100) / 100)));
+  $(el).innerHTML = `<div class="meta">${res.values.length} ligne(s)${res.values.length > 200 ? ', 200 affichées' : ''}${extra ? ' · ' + extra : ''}</div><div class="scroll"><table><thead><tr>${res.columns.map(c => '<th>' + esc(c) + '</th>').join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.map((v, j) => v === null ? '<td class="null">NULL</td>' : typeof v === 'number' ? '<td class="n">' + esc(num(v, dec[j])) + '</td>' : '<td>' + esc(v) + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
 }
 const trNote = tr => tr && tr.notes.length ? `<details><summary>Traduction SQLite (${esc(tr.notes.join(', '))})</summary><pre>${esc(tr.stmts.join(';\n') + ';')}</pre></details>` : '';
 
