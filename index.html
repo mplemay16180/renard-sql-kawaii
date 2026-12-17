@@ -2674,7 +2674,7 @@ $('bTuto').onclick = () => { tab('p-mission'); openEx(EX[0].id); setMode('ordre'
 setInterval(() => {
   if (TU) return tutoDraw();
   if (S.tuto || !curEx || curEx.id !== EX[0].id || !S.prologue || S.mode !== 'ordre' || Object.keys(S.done).length) return;
-  if (!$('modal').hidden || !$('newWords').hidden || $('oAns').offsetParent === null) return;
+  if (!$('modal').hidden || $('oAns').offsetParent === null) return;
   tutoStart();
 }, 300);
 addEventListener('scroll', () => TU && tutoDraw(), {passive: true}); addEventListener('resize', () => TU && tutoDraw());
