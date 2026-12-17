@@ -249,7 +249,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .item b{font:600 15.5px/1.2 Fredoka;display:block}
 .item .fx{font-size:13px;font-weight:800;color:var(--lav2)}
 .item .ds{font-size:13px;color:var(--mute);margin:2px 0 6px}
-.item .btn{min-height:36px;padding:5px 12px;font-size:14px;border-radius:12px}
+.item .btn{min-height:36px;padding:5px 12px;font-size:14px;border-radius:12px}.item .btn.alt:not(:disabled){background:var(--sun);color:#3a2a05;box-shadow:0 4px 0 #b8892f}.item .btn.alt:disabled{background:var(--soft);color:var(--ink);box-shadow:none;opacity:.6}
 .item.eq{border-color:var(--pink);background:var(--soft)}
 .item.lock{opacity:.6}.item.lock .ie{filter:grayscale(.8)}
 .item .lk{font-size:13px;font-weight:800;color:var(--mute)}
@@ -2757,7 +2757,7 @@ function renderShop() {
   $('shop').innerHTML = `<div class="shelf"><h3>Garde-manger</h3><div class="items"><div class="item"><div class="ie">🥧</div><div><b>Tarte au miel de Mamie Hérisson</b><div class="fx">+2 ❤️</div><div class="ds">Encore tiède. Remet un renard sonné sur ses pattes.</div><button class="btn alt" data-heal="1"${full || S.gl < TARTE ? ' disabled' : ''}>${full ? 'Cœurs au complet' : 'Manger · ' + TARTE + ' 🌰'}</button></div></div></div></div>` + SLOTS.map(([sl, n]) => `<div class="shelf"><h3>${esc(n)}</h3><div class="items">${ITEMS.filter(i => i.sl === sl).map(it => {
     const own = owned(it.id), eq = S.eq[sl] === it.id;
     const bossReg = SKILLS.find(sk => REG[sk.id][5] === it.id);
-    const act = own ? `<button class="btn ${eq ? 'ghost' : 'go'}" data-eq="${it.id}">${eq ? 'Retirer' : 'Équiper'}</button>` : it.p ? `<button class="btn alt" data-buy="${it.id}"${S.gl < it.p ? ' disabled' : ''}>Acheter · ${it.p} 🌰</button>` : `<span class="lk">🔒 Remis par ${esc(REG[bossReg.id][2])} (${esc(REG[bossReg.id][0])})</span>`;
+    const act = own ? `<button class="btn ${eq ? 'ghost' : 'go'}" data-eq="${it.id}">${eq ? 'Retirer' : 'Équiper'}</button>` : it.p ? `<button class="btn alt" data-buy="${it.id}"${S.gl < it.p ? ' disabled' : ''}>${S.gl < it.p ? 'Il manque ' + (it.p - S.gl) + ' 🌰 · ' + it.p : 'Acheter · ' + it.p + ' 🌰'}</button>` : `<span class="lk">🔒 Remis par ${esc(REG[bossReg.id][2])} (${esc(REG[bossReg.id][0])})</span>`;
     return `<div class="item${eq ? ' eq' : ''}${own ? '' : ' lock'}"><div class="ie">${obj(it)}</div><div><b>${esc(it.n)}</b><div class="fx">${esc(fxText(it.fx))}</div><div class="ds">${esc(it.d)}</div>${act}</div></div>`;
   }).join('')}</div></div>`).join('');
 }
