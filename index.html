@@ -181,6 +181,8 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .tile.pt,.oans .tile.pt{background:var(--mintbg);color:var(--mint2);box-shadow:0 0 0 2px var(--mint) inset}.oans .tile.pt{padding-right:6px}.tile .px{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;font-size:11px;line-height:18px;background:var(--mint);color:#1d3b32;cursor:pointer;vertical-align:middle}.obank .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}
+.oans .tile.bad{box-shadow:0 0 0 3px #ff6b81 inset;background:#6a2e45}.oans .tile.gap{box-shadow:6px 0 0 -2px #ff6b81}.oans .tile.gap0{box-shadow:-6px 0 0 -2px #ff6b81}.oans .tile.bad.gap{box-shadow:0 0 0 3px #ff6b81 inset,6px 0 0 -2px #ff6b81}
+.diag{border-left:3px solid #ff6b81}.diag1{margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .btn{border:0;border-radius:16px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--line);transition:transform .1s}
 .btn:active{transform:translateY(2px)}
@@ -2534,6 +2536,63 @@ function foldQ(on) {
 }
 $('bFold').onclick = () => foldQ(!$('qbox').classList.contains('folded'));
 $('qprev').onclick = () => { foldQ(false); if (S.mode === 'libre') $('ed').focus(); };
+
+/* ---------- Indice lie a l'erreur : compare la requete a la solution, morceau par morceau ---------- */
+const nfail = {}, lastBad = {};
+function ecart(q, sol) {
+  const norm = t => t[0] === "'" ? t : t.toUpperCase();
+  const cut = T => { while (T.length && T[T.length - 1] === ';') T.pop(); return T; };
+  const A = cut(CORE.sqlTokens(q)), B = cut(CORE.sqlTokens(sol)), a = A.map(norm), b = B.map(norm), n = a.length, m = b.length;
+  const L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const extra = [], miss = [];
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { miss.push({t: B[j], at: i - 1, prev: j ? B[j - 1] : ''}); j++; }
+    else { extra.push({t: A[i], i, prev: i ? A[i - 1] : ''}); i++; }
+  }
+  let first = -1;
+  for (let k = 0; k < n && first < 0; k++) if (a[k] !== b[k]) first = k;
+  return {A, a, extra, miss, first};
+}
+// Renvoie {html, bad: positions des morceaux fautifs, gap: positions apres lesquelles il manque quelque chose} ou null
+function diag(q, sol, libre) {
+  if (!q || !CORE.mask(q).trim()) return null;
+  const d = ecart(q, sol), X = d.extra, M = d.miss;
+  if (!X.length && !M.length) return null;
+  if (libre && X.length + M.length > 3) return null;
+  const g = t => '<b>« ' + esc(t) + ' »</b>', ou = p => p ? ' après ' + g(p) : ' au début';
+  const key = l => l.map(x => x.t[0] === "'" ? x.t : x.t.toUpperCase()).sort().join('\u0001');
+  let html, bad = X.map(x => x.i), gap = M.map(x => x.at);
+  if (X.length && key(X) === key(M)) {
+    html = 'Tous les morceaux sont là, mais pas dans le bon ordre. Le premier qui n\'est pas à sa place : ' + g(d.A[d.first]) + (d.first ? ', après ' + g(d.A[d.first - 1]) : ', au début') + '.';
+    bad = [d.first]; gap = [];
+  } else {
+    const parts = [];
+    const par = X.filter(x => x.t === '(' || x.t === ')');
+    const cas = par.find(x => x.t === '(' && x.prev.toUpperCase() === 'CASE');
+    if (cas) parts.push('Parenthèses en trop après ' + g('CASE') + ' : CASE s\'écrit sans parenthèses, de WHEN jusqu\'à END.');
+    const reste = X.filter(x => !(cas && par.includes(x)));
+    if (reste.length) parts.push('En trop : ' + reste.slice(0, 4).map(x => g(x.t) + ou(x.prev)).join(', ') + (reste.length > 4 ? '…' : '.'));
+    if (M.length) parts.push('Il manque : ' + M.slice(0, 4).map(x => g(x.t) + ou(x.prev)).join(', ') + (M.length > 4 ? '…' : '.'));
+    html = parts.join(' ');
+  }
+  return {html: (libre ? 'Par rapport à la solution de Kweri. ' : '') + html, bad, gap};
+}
+// Allume en rouge les morceaux fautifs (mode Reordonner) ; un deplacement redessine et efface
+function diagMark(d) {
+  if (!d || S.mode !== 'ordre' || !OR) return;
+  const els = [...$('oAns').querySelectorAll('.tile')];
+  let pos = 0;
+  OR.ord.forEach((k, j) => {
+    const len = CORE.sqlTokens(OR.bank[k].t).length;
+    for (let x = pos; x < pos + len; x++) { if (d.bad.includes(x)) els[j].classList.add('bad'); if (d.gap.includes(x) && x === pos + len - 1) els[j].classList.add('gap'); }
+    pos += len;
+  });
+  if (d.gap.includes(-1) && els[0]) els[0].classList.add('gap0');
+}
+const diagBox = d => d ? '<div class="tip diag">🔎 ' + d.html + '</div>' : '';
 function validate() {
   if (!ready) return;
   const ex = curEx, q = getQuery(); if (q === null) return;
@@ -2548,7 +2607,10 @@ function validate() {
       else { tries[ex.id] = (tries[ex.id] || 0) + 1; S.streak = 0; if (S.hp > 0) { S.hp--; saved = '<div class="tip">' + (S.hp ? '💔 Kweri perd un cœur (' + S.hp + ' sur ' + HP_MAX + ').' : '💫 Kweri est sonné : plus de cœurs ! La prochaine mission réussie ne rapportera que la moitié des XP, puis il repartira avec 3 cœurs. Une tarte au miel de la boutique peut le remettre sur pattes.') + '</div>'; } renderHeader(); save(); }
     }
     if (boss && !S.done[ex.id]) { $('boss').classList.remove('hit'); void $('boss').offsetWidth; $('boss').classList.add('hit'); $('bossT').textContent = R[2] + ' : « ' + pick(['Ha ! Même pas mal !', 'Essaie encore, petite patte !', 'Mes données sont plus rusées que toi !', 'Raté ! Tu veux un indice ?']) + ' »'; }
-    fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Touche l\'ampoule 💡 à côté de la mission.' + (errs[ex.id] === 3 ? ' Le bouton « Voir la solution » est aussi apparu.' : '') + '</div>' : ''));
+    nfail[ex.id] = (nfail[ex.id] || 0) + 1; lastBad[ex.id] = q;
+    const dg = nfail[ex.id] >= 2 ? diag(q, ex.sol, S.mode !== 'ordre') : null;
+    if (dg) { foldQ(false); diagMark(dg); }
+    fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + diagBox(dg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Touche l\'ampoule 💡 à côté de la mission.' + (errs[ex.id] === 3 ? ' Le bouton « Voir la solution » est aussi apparu.' : '') + '</div>' : ''));
     SON.fx(saved.includes('🛡️') ? 'bouclier' : r.err ? 'syntaxe' : 'erreur');
     mood('sad'); return;
   }
@@ -2903,12 +2965,13 @@ function getQuery() {
   return $('ed').value;
 }
 $('bCheck').onclick = validate;
-$('bHint').onclick = () => { hinted[curEx.id] = true; SON.fx('indice'); fb('info', 'Indice de Kweri', esc(curEx.h) + (S.done[curEx.id] ? '' : '<div class="kbd">' + (hintCut() ? 'Cette mission rapportera ' + hintCut() + ' % d\'XP en moins. Équipe des objets de Flair pour réduire la pénalité !' : 'Indice gratuit grâce à ton Flair 👃 !') + '</div>')); mood('hint'); };
+$('bHint').onclick = () => { hinted[curEx.id] = true; SON.fx('indice'); const dg = diag(lastBad[curEx.id], curEx.sol, S.mode !== 'ordre'); if (dg && curText() === lastBad[curEx.id]) { foldQ(false); diagMark(dg); } fb('info', 'Indice de Kweri', (dg ? '<div class="diag1"><b>Ton dernier essai :</b> ' + dg.html + '</div>' : '') + esc(curEx.h) + (S.done[curEx.id] ? '' : '<div class="kbd">' + (hintCut() ? 'Cette mission rapportera ' + hintCut() + ' % d\'XP en moins. Équipe des objets de Flair pour réduire la pénalité !' : 'Indice gratuit grâce à ton Flair 👃 !') + '</div>')); mood('hint'); };
 $('bSol').onclick = () => {
   const ex = curEx;
   if (!S.done[ex.id] && $('bSol').dataset.sure !== ex.id) { $('bSol').dataset.sure = ex.id; fb('info', 'Sûr ?', 'Voir la solution valide la mission pour débloquer la suite, mais sans XP et en remettant ta série à zéro. Clique encore sur « Voir la solution » pour confirmer.'); return; }
   $('bSol').dataset.sure = ''; SON.fx('solution');
-  fb('info', 'Solution', '<pre>' + esc(ex.sol) + '</pre><div class="tip"><b>Le conseil de Kweri :</b> ' + esc(ex.n) + '</div><div class="kbd">Astuce : retape-la toi-même pour l\'ancrer dans tes doigts.</div>');
+  const dS = diag(lastBad[ex.id], ex.sol, S.mode !== 'ordre');
+  fb('info', 'Solution', '<pre>' + esc(ex.sol) + '</pre>' + (dS ? '<div class="tip diag"><b>Ton dernier essai :</b> ' + dS.html + '</div>' : '') + '<div class="tip"><b>Le conseil de Kweri :</b> ' + esc(ex.n) + '</div><div class="kbd">Astuce : retape-la toi-même pour l\'ancrer dans tes doigts.</div>');
   if (!S.done[ex.id]) { S.done[ex.id] = {xp: 0, q: ex.sol, at: Date.now(), sol: 1}; S.streak = 0; renderHeader(); renderMap(); openChipsRefresh(); awardBadges(); save(); setTimeout(checkActs, 300); }
 };
 $('ed').addEventListener('keydown', e => {
