@@ -62,7 +62,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .roux{grid-area:roux;padding:16px;position:sticky;top:12px}
 
 @media(min-width:861px) and (max-width:1280px){.top{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.lvl{grid-column:1/-1;grid-row:2;justify-self:stretch;max-width:none}}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"roux" "main"}.roux{position:static}.top{grid-template-columns:minmax(0,1fr);gap:10px}.lvl{justify-self:stretch;max-width:none}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.stat{min-width:0}#fox{max-width:170px}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"roux" "main"}.roux{position:static}.top{grid-template-columns:minmax(0,1fr);gap:10px}.lvl{justify-self:stretch;max-width:none}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-width:0}#fox{max-width:170px}}
 
 /* carte */
 .map h2{font-size:21px;padding:0 6px;color:var(--pink2)}
@@ -507,7 +507,6 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
  <div class="stats">
   <div class="stat"><b id="sGl">0</b><small>🌰 noix</small></div>
   <div class="stat"><b id="sStreak">0</b><small>🔥 série</small></div>
-  <div class="stat"><b id="sPow">0</b><small>✦ puissance</small></div>
   <div class="stat"><b id="sDone">0</b><small>✓ missions</small></div>
  </div>
 </header>
@@ -662,7 +661,7 @@ ORDER BY c.date_commande DESC;</textarea></div>
  <aside class="card roux" id="kwPanel" aria-label="Kweri et son équipement">
   <div class="rtalk" id="rTalk" title="Clique pour une autre blague">Psst… clique-moi pour une blague SQL !</div>
   <div class="stage"><svg id="fox" viewBox="-14 -26 228 254" data-mood="normal" role="img" aria-label="Kweri, le renard aventurier"></svg><div class="rbub" id="rBub" aria-hidden="true"></div><div class="fxb" id="fxBurst" aria-hidden="true"><i>✦</i><i>✦</i><i>⭐</i><i>✦</i><i>⭐</i><i>✦</i></div></div>
-  <div class="rname"><h2>Kweri</h2><span class="hp" id="rHp" role="img"></span><span class="power" id="rPow">✦ 0</span></div>
+  <div class="rname"><h2>Kweri</h2><span class="hp" id="rHp" role="img"></span></div>
   <div class="sts" id="rStats"></div>
   <div class="slots" id="rSlots"></div>
   <div class="slotlbl"><span>Tête</span><span>Yeux</span><span>Cou</span><span>Dos</span><span>Ami</span></div>
@@ -2226,7 +2225,7 @@ function renderHeader() {
   $('xpfill').style.width = (hi ? Math.min(100, (S.xp - lo) / (hi - lo) * 100) : 100) + '%';
   $('xpbar').setAttribute('aria-valuenow', S.xp);
   $('xptxt').textContent = hi ? S.xp + ' XP · encore ' + (hi - S.xp) + ' XP pour devenir ' + TITLES[l] : S.xp + ' XP · niveau maximum, chapeau (WITH-ch) !';
-  $('sGl').textContent = S.gl; $('sStreak').textContent = S.streak; $('sPow').textContent = power(); $('sDone').textContent = doneCount() + '/' + EX.length;
+  $('sGl').textContent = S.gl; $('sStreak').textContent = S.streak; $('sDone').textContent = doneCount() + '/' + EX.length;
   renderRoux();
 }
 
@@ -2325,7 +2324,7 @@ function renderRoux() {
   $('fox').innerHTML = foxSVG(eq);
   visage(visM === 'normal' ? visBase() : visCur);
   const t = stats();
-  $('rPow').textContent = '✦ ' + power(); hpDraw();
+  hpDraw();
   $('rStats').innerHTML = [
     ['xp', '+' + t.xp + ' %', 'd\'XP à chaque mission'],
     ['fl', t.fl, hintCut() ? 'indice : −' + hintCut() + ' % d\'XP' : 'indices gratuits !'],
