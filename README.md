@@ -54,7 +54,7 @@ Chaque mission commence par une réplique du personnage qui la confie, liée à 
 La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre piles sans fond : `,` `( )` `;` `↵`.
 
 - On **glisse** un signe depuis sa pile jusqu'à sa place dans la requête, autant de fois qu'on veut.
-- On peut aussi le **toucher** : il s'ajoute après le morceau sélectionné, sinon à la fin.
+- Toucher une pile n'ajoute rien : la ponctuation se place seulement en la glissant. (Au clavier, Entrée sur une pile ajoute le signe à la fin.)
 - `( )` donne les deux parenthèses d'un coup. Elles restent deux morceaux séparés, à placer chacun.
 - `↵` est un retour à la ligne, pour aérer la requête. Il ne change rien au résultat.
 - Chaque signe ajouté a un ✕ pour l'enlever.
@@ -62,7 +62,7 @@ La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre pil
 
 ### Fusionner des morceaux
 
-Quand on pense que des morceaux vont ensemble, on glisse l'un sur le **milieu** de l'autre : ils se collent en un seul bloc qui se lit comme du texte, par exemple `SUM(stock)` au lieu de quatre carrés. Le morceau glissé se place à gauche ou à droite, selon le côté où on le lâche. Des pointillés dorés apparaissent du côté où le morceau va se coller ; lâcher sur le bord d'un morceau l'insère à côté, comme avant. Le bloc se déplace d'un seul geste, et ses ciseaux ✂ le séparent. C'est le joueur qui décide : le jeu ne dit pas si la fusion est bonne.
+Le bouton **🧩 Fusion**, à côté du choix du mode, active la fusion (éteint au départ, le choix est gardé). Une fois allumé, quand on pense que des morceaux vont ensemble, on glisse l'un sur le **milieu** de l'autre : ils se collent en un seul bloc qui se lit comme du texte, par exemple `SUM(stock)` au lieu de quatre carrés. Le morceau glissé se place à gauche ou à droite, selon le côté où on le lâche. Des pointillés dorés apparaissent du côté où le morceau va se coller ; lâcher sur le bord d'un morceau l'insère à côté, comme avant. Le bloc se déplace d'un seul geste, et ses ciseaux ✂ le séparent. C'est le joueur qui décide : le jeu ne dit pas si la fusion est bonne.
 
 La zone de la requête est au-dessus du tableau de résultats. Quand une requête renvoie un tableau, la zone se réduit à une seule ligne pour laisser la place au résultat. Le bouton **Agrandir / Réduire** (ou un clic sur la ligne) la rouvre.
 
