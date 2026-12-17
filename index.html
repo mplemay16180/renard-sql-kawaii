@@ -2971,7 +2971,7 @@ $('opts').addEventListener('click', e => {
 const orderText = () => CORE.joinToks(OR.ord.map(k => OR.bank[k].t));
 function drawOrder() {
   $('oAns').innerHTML = OR.ord.map((k, j) => { const pt = OR.bank[k].p; return `<button type="button" class="tile${pt ? ' pt' : ''}${OR.sel === j ? ' sel' : ''}" data-p="${j}" aria-label="${pt ? 'Ponctuation' : 'Morceau'} ${j + 1} : ${esc(OR.bank[k].t)}">${esc(OR.bank[k].t)}${pt ? '<span class="px" data-del="' + j + '" aria-label="Supprimer">✕</span>' : ''}</button>`; }).join('') + '<div class="ocaret" id="oCaret" hidden></div>';
-  $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')', ';'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div>';
+  $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '( )', ';'].map(c => `<button type="button" class="tile pt" data-k="${c}"${c === '( )' ? ' aria-label="Ajouter une paire de parenthèses"' : ''}>${c}</button>`).join('') + '</div>';
   finRefresh();
 }
 function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); tutoEv('move'); }
@@ -3032,8 +3032,9 @@ document.addEventListener('keydown', e => {
 });
 $('oBank').addEventListener('click', e => {
   const k = e.target.closest('[data-k]'); if (!k) return;
-  OR.bank.push({t: k.dataset.k, p: 1}); const at = OR.sel >= 0 ? OR.sel + 1 : OR.ord.length;
-  OR.ord.splice(at, 0, OR.bank.length - 1); OR.sel = -1; drawOrder(); tutoEv('punct');
+  const at = OR.sel >= 0 ? OR.sel + 1 : OR.ord.length;
+  k.dataset.k.split(' ').forEach((t, n) => { OR.bank.push({t, p: 1}); OR.ord.splice(at + n, 0, OR.bank.length - 1); });
+  OR.sel = -1; drawOrder(); tutoEv('punct');
 });
 // Remelanger demande deux touches (on l'accrochait par accident au cell)
 let shufT = 0;
