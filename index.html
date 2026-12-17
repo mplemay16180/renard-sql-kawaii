@@ -490,6 +490,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .ecode code{font:600 15px "JetBrains Mono",monospace;color:var(--pink2)}
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
+.epqs{display:grid;gap:8px}.epq{border:2px solid var(--line2);border-left:6px solid var(--pink);border-radius:14px;padding:8px 10px;display:grid;gap:6px;min-width:0;transition:opacity .5s}.epq:nth-child(4n+2){border-left-color:var(--sun)}.epq:nth-child(4n+3){border-left-color:var(--peach)}.epq:nth-child(4n+4){border-left-color:var(--mint)}.epq.out{opacity:.3}.epqt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.epqt small{opacity:.7;white-space:nowrap}.epsum{padding:6px 10px;border-radius:10px;background:#ffd58022;color:var(--sun);font-size:14px}.epsum b{color:#fff}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
 .saveb{flex:none;position:relative}.brand .sonb{flex:none}@media(max-width:600px){.brand{gap:6px}.brand .sonb{width:38px;height:38px;font-size:17px}.brand h1 small{display:none}}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
 .capRev{font-size:14px;padding:5px 12px;margin:6px 0 0;display:block}.qleft{display:flex;align-items:center;gap:8px}.qfoot .hintb{width:38px;height:38px;font-size:18px;align-self:center}.qbar{flex-wrap:wrap}.say{grid-template-columns:minmax(0,1fr)}.say>.avatar{display:none}.say .bubble{border-radius:20px}.qimg{float:right;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:120px;height:120px}}
@@ -2377,10 +2378,66 @@ function etapesLire(q) {
   if (E.distinct && (E.ordre || E.top !== null)) return null; // DISTINCT fusionne des lignes : on ne peut plus les suivre une a une
   return E;
 }
-const etapesBtn = q => etapesLire(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Voir les étapes</button></div><div class="etapes" id="etapes" hidden></div>' : '';
+/* ---------- Etapes des requetes a agregats : FROM, WHERE, GROUP BY (paquets), agregats, HAVING, SELECT, ORDER BY, TOP ---------- */
+function etapesLireG(q) {
+  const m = /^\s*SELECT\s+(?:TOP\s+(\d+)\s+)?([\s\S]+?)\s+FROM\s+([A-Za-z_]\w*)(?:\s+WHERE\s+([\s\S]+?))?(?:\s+GROUP\s+BY\s+([\s\S]+?))?(?:\s+HAVING\s+([\s\S]+?))?(?:\s+ORDER\s+BY\s+([\s\S]+?))?\s*;?\s*$/i.exec(q);
+  if (!m || /^DISTINCT\b/i.test(m[2])) return null;
+  if ([m[2], m[4], m[5], m[6], m[7]].some(x => x && /\b(JOIN|UNION|OVER|SELECT|FROM|WHERE|GROUP|HAVING|ORDER|OFFSET|FETCH|PERCENT|TIES|TOP)\b/i.test(x))) return null;
+  if (!m[5] && !/\b(COUNT|SUM|AVG|MIN|MAX|STRING_AGG)\s*\(/i.test(m[2])) return null;
+  const t = x => x ? x.trim() : '';
+  return {top: m[1] ? +m[1] : null, liste: t(m[2]), table: m[3], where: t(m[4]), groupe: t(m[5]), having: t(m[6]), ordre: t(m[7])};
+}
+// Coupe une liste aux virgules qui ne sont pas dans des parentheses
+function couperListe(x) { const out = []; let n = 0, cur = ''; for (const c of x) { if (c === '(') n++; if (c === ')') n--; if (c === ',' && !n) { out.push(cur.trim()); cur = ''; } else cur += c; } if (cur.trim()) out.push(cur.trim()); return out; }
+function etapesG(E, ex, el) {
+  const W = E.where ? ' WHERE ' + E.where : '', GB = E.groupe ? ' GROUP BY ' + E.groupe : '', gx = E.groupe ? ', ' + E.groupe : '';
+  const run = (d, q) => CORE.runAll(d, q).res || {columns: [], values: []};
+  let all, flags, groupes, cols, ordre, d;
+  try {
+    d = CORE.makeDB(mk); if (ex.setup) CORE.runAll(d, ex.setup);
+    const brut = run(d, 'SELECT rowid AS k_etape, * FROM ' + E.table + ';');
+    all = {columns: brut.columns.slice(1), values: brut.values.map(v => v.slice(1))};
+    const ids = brut.values.map(v => v[0]);
+    flags = E.where ? run(d, 'SELECT CASE WHEN ' + E.where + ' THEN 1 ELSE 0 END AS k FROM ' + E.table + ';').values.map(v => v[0]) : ids.map(() => 1);
+    const cle = {};
+    if (E.groupe) run(d, 'SELECT rowid AS k_etape, ' + E.groupe + ' FROM ' + E.table + W + ';').values.forEach(v => { cle[v[0]] = JSON.stringify(v.slice(1)); });
+    else ids.forEach((k, i) => { if (flags[i]) cle[k] = '[]'; });
+    const ng = E.groupe ? couperListe(E.groupe).length : 0, noms = couperListe(E.groupe);
+    const som = run(d, 'SELECT ' + E.liste + gx + ' FROM ' + E.table + W + GB + ';');
+    const nl = som.columns.length - ng; cols = som.columns.slice(0, nl);
+    const garde = {};
+    if (E.having) run(d, 'SELECT CASE WHEN ' + E.having + ' THEN 1 ELSE 0 END AS k' + gx + ' FROM ' + E.table + W + GB + ';').values.forEach(v => { garde[JSON.stringify(v.slice(1))] = v[0]; });
+    groupes = som.values.map(v => { const k = JSON.stringify(v.slice(nl)), kv = v.slice(nl); return {k, titre: ng ? noms.map((n, j) => n + ' = ' + (kv[j] === null ? 'NULL' : kv[j])).join(' · ') : 'Toute la table', sum: v.slice(0, nl), out: E.having ? !garde[k] : false, rows: all.values.filter((r, i) => cle[ids[i]] === k)}; });
+    const kept = groupes.filter(g => !g.out);
+    ordre = E.ordre ? run(d, 'SELECT ' + E.liste + gx + ' FROM ' + E.table + W + GB + (E.having ? ' HAVING ' + E.having : '') + ' ORDER BY ' + E.ordre + ';').values.map(v => kept.find(g => g.k === JSON.stringify(v.slice(nl)))) : kept;
+    if (ordre.some(g => !g)) throw new Error('groupe introuvable');
+  } catch (e) { el.hidden = false; el.innerHTML = '<p class="kbd">Je n\'arrive pas à découper cette requête en étapes.</p>'; return; }
+  finally { if (d) d.close(); }
+  const pl = n => n > 1 ? 's' : '', fv = v => v === null ? 'NULL' : typeof v === 'number' ? num(v) : String(v);
+  const nk = flags.filter(Boolean).length, kept = groupes.filter(g => !g.out), np = groupes.length;
+  const tbl = (C, lignes, max) => { const vues = lignes.length > max && lignes.some(x => x[1]) ? lignes.filter((x, i) => lignes.slice(0, i).filter(y => !y[1] === !x[1]).length < max / 2) : lignes.slice(0, max); return `<div class="scroll"><table><thead><tr>${C.map(c => '<th>' + esc(c) + '</th>').join('')}</tr></thead><tbody>${vues.map(([r, k]) => `<tr class="${k ? 'out' : ''}">${r.map(v => '<td>' + esc(fv(v)) + '</td>').join('')}</tr>`).join('')}</tbody></table></div>` + (lignes.length > vues.length ? `<p class="kbd">… et ${lignes.length - vues.length} autre${pl(lignes.length - vues.length)} ligne${pl(lignes.length - vues.length)}.</p>` : ''); };
+  const paquets = (nr, sum, hav) => { const vus = groupes.length > 8 && hav ? groupes.filter((g, i) => groupes.slice(0, i).filter(y => y.out === g.out).length < 4) : groupes.slice(0, 8); return '<div class="epqs">' + vus.map(g => `<div class="epq${hav && g.out ? ' out' : ''}"><div class="epqt"><b>${esc(g.titre)}</b><small>${g.rows.length} ligne${pl(g.rows.length)}</small></div>${nr ? tbl(all.columns, g.rows.map(r => [r, 0]), nr) : ''}${sum ? '<div class="epsum">➜ ' + cols.map((c, j) => esc(c) + ' = <b>' + esc(fv(g.sum[j])) + '</b>').join(' · ') + '</div>' : ''}</div>`).join('') + '</div>' + (groupes.length > vus.length ? `<p class="kbd">… et ${groupes.length - vus.length} autres paquets.</p>` : ''); };
+  const plat = (L, cut) => tbl(cols, L.map((g, i) => [g.sum, cut !== null && i >= cut]), 12);
+  const pas = [['FROM', 'FROM ' + E.table, `Le registre <b>${esc(E.table)}</b> s'ouvre : ${all.values.length} lignes.`, () => tbl(all.columns, all.values.map(r => [r, 0]), 8)]];
+  if (E.where) pas.push(['WHERE', 'WHERE ' + E.where, `Le filtre garde <b>${nk}</b> ligne${pl(nk)} sur ${all.values.length}, <b>avant</b> de regrouper.`, () => tbl(all.columns, all.values.map((r, i) => [r, !flags[i]]), 12)]);
+  pas.push([E.groupe ? 'GROUP BY' : 'Un paquet', E.groupe ? 'GROUP BY ' + E.groupe : '(pas de GROUP BY)', E.groupe ? `Les ${nk} lignes sont rangées en <b>${np}</b> paquet${pl(np)} : un par valeur de <b>${esc(E.groupe)}</b>.` : `Sans GROUP BY, les ${nk} lignes forment <b>un seul paquet</b>.`, () => paquets(5, 0, 0)]);
+  pas.push(['Agrégats', 'SELECT ' + E.liste, `Chaque paquet est résumé en <b>une seule ligne</b> : les fonctions d'agrégat calculent sur toutes ses lignes.`, () => paquets(3, 1, 0)]);
+  if (E.having) pas.push(['HAVING', 'HAVING ' + E.having, `HAVING filtre les <b>paquets</b>, pas les lignes : il en reste <b>${kept.length}</b> sur ${np}.`, () => paquets(0, 1, 1)]);
+  pas.push(['SELECT', 'SELECT ' + E.liste, `Il reste <b>${kept.length}</b> ligne${pl(kept.length)}, une par paquet, avec les colonnes demandées.`, () => plat(kept, null)]);
+  if (E.ordre) pas.push(['ORDER BY', 'ORDER BY ' + E.ordre, `Les lignes de résumé se replacent dans l'ordre demandé.`, () => plat(ordre, null)]);
+  if (E.top !== null) pas.push(['TOP', 'TOP ' + E.top, `TOP garde les <b>${Math.min(E.top, ordre.length)}</b> première${pl(Math.min(E.top, ordre.length))}. Les autres pâlissent.`, () => plat(ordre, E.top)]);
+  pas[pas.length - 1][2] += ' Le résultat final est le tableau plus bas.';
+  let n = 0;
+  const draw = () => { el.innerHTML = `<div class="epas">${pas.map((x, i) => `<button type="button" class="epa" data-n="${i}" aria-pressed="${i === n}">${i + 1}. ${x[0]}</button>`).join('<span>→</span>')}</div><p class="ecode"><code>${esc(pas[n][1])}</code></p><p>${pas[n][2]}</p>` + pas[n][3](); };
+  el.hidden = false; draw();
+  el.onclick = e => { const b = e.target.closest('.epa'); if (b) { n = +b.dataset.n; draw(); } };
+  el._fin = (E.top !== null ? ordre.slice(0, E.top) : ordre).map(g => g.sum);
+}
+const etapesBtn = q => etapesLire(q) || etapesLireG(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Voir les étapes</button></div><div class="etapes" id="etapes" hidden></div>' : '';
 // Etapes dans l'ordre ou le moteur les execute : FROM, WHERE, SELECT, ORDER BY, puis TOP ou OFFSET / FETCH
 function etapes(q, ex) {
   const el = $('etapes'); if (!el.hidden) { el.hidden = true; return; }
+  if (!etapesLire(q)) return etapesG(etapesLireG(q), ex, el);
   const E = etapesLire(q); let all, ids, flags, rang = null, d;
   const cond = E.where ? ' WHERE ' + E.where : '';
   try {
