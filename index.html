@@ -184,7 +184,7 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}.oans .obr{flex-basis:100%;height:0}.oans .tile.fu{background:#3f3566;box-shadow:0 0 0 2px var(--pink) inset;white-space:normal}.qfoot .fusb{margin-left:auto;min-height:38px;padding:6px 12px;font-size:14px}.qfoot .fusb:not([hidden])+.modes{margin-left:0}.qfoot .fusb.on{border-color:var(--sun);color:var(--sun);background:#ffd58022}.oans .tile.fuse{background:#6b5a2a}.oans .tile.fuse.fg{border-left:4px dashed var(--sun);margin-left:-4px;border-top-left-radius:4px;border-bottom-left-radius:4px}.oans .tile.fuse.fd{border-right:4px dashed var(--sun);margin-right:-4px;border-top-right-radius:4px;border-bottom-right-radius:4px}.tile .px.sc{background:var(--pink);color:#12312d}.obank .tile.pt{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.obank .tile.drag{position:relative;z-index:5;cursor:grabbing;opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.35)}.oans .tile.br{opacity:.65}
 .oans .tile.bad{box-shadow:0 0 0 3px #ff6b81 inset;background:#6a2e45}.oans .tile.gap{box-shadow:6px 0 0 -2px #ff6b81}.oans .tile.gap0{box-shadow:-6px 0 0 -2px #ff6b81}.oans .tile.bad.gap{box-shadow:0 0 0 3px #ff6b81 inset,6px 0 0 -2px #ff6b81}
 #tutoSpot{position:fixed;z-index:17;border-radius:16px;box-shadow:0 0 0 3px var(--sun),0 0 0 9999px rgba(8,10,24,.55);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
-#tuto{position:fixed;z-index:18;background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}#tuto p{margin:0 0 10px;font-size:16px;line-height:1.4}.tutoF{display:flex;align-items:center;gap:10px}.tutoF small{opacity:.7;margin-right:auto}.tutoS{background:none;border:0;color:var(--ink);opacity:.75;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}#tutoOk{padding:8px 14px;font-size:15px}
+#tuto{position:fixed;z-index:18;background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tutoA{display:block;margin-top:6px;color:var(--sun);font-weight:700;animation:tutoA 1.2s ease-in-out infinite}@keyframes tutoA{50%{opacity:.55}}html[data-calme] .tutoA{animation:none}#tuto p{margin:0 0 10px;font-size:16px;line-height:1.4}.tutoF{display:flex;align-items:center;gap:10px}.tutoF small{opacity:.7;margin-right:auto}.tutoS{background:none;border:0;color:var(--ink);opacity:.75;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}#tutoOk{padding:8px 14px;font-size:15px}
 .diag{border-left:3px solid #ff6b81}.diag1{margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .btn{border:0;border-radius:16px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--line);transition:transform .1s}
@@ -2627,9 +2627,9 @@ $('qprev').onclick = () => { foldQ(false); if (S.mode === 'libre') $('ed').focus
 // [cible, texte, evenement qui fait avancer ('' = bouton), texte du bouton]
 const TUTO = [
   ['.say .bubble', 'Boris te dit quoi chercher. La ligne 🎯 est ta consigne.', '', 'Compris'],
-  ['#oAns', 'Glisse les morceaux pour les remettre en ordre.', 'move'],
-  ['#oBank', 'La ponctuation se prend ici, autant que tu veux. Glisse <b>;</b> jusqu\'au bout de ta requête.', 'punct'],
-  ['#bCheck', 'Quand ta requête est en ordre, valide !', 'valid'],
+  ['#oAns', 'Les morceaux sont mêlés. <span class="tutoA">👆 À toi : glisse un morceau ailleurs pour continuer.</span>', 'move'],
+  ['#oBank', 'La ponctuation se prend ici, autant que tu veux. <span class="tutoA">👆 À toi : glisse <b>;</b> jusqu\'au bout de ta requête.</span>', 'punct'],
+  ['#bCheck', 'Finis de placer les morceaux. <span class="tutoA">👆 À toi : quand c\'est en ordre, appuie sur Valider.</span>', 'valid'],
   ['#res', 'Voici ce que ta requête a trouvé.', '', 'Suivant'],
   ['#rHp', 'Une erreur coûte un cœur. L\'ampoule 💡 donne un indice.', '', 'C\'est parti !']
 ];
@@ -3057,7 +3057,7 @@ function fusionner(j, sur, avant) {
   const a = OR.ord[sur], b = OR.ord[j]; if (j === sur || OR.bank[a].br || OR.bank[b].br) return;
   const parts = k => OR.bank[k].f ? OR.bank[k].parts : [k];
   const [g, d] = avant ? [b, a] : [a, b]; OR.bank.push({t: OR.bank[g].t + ' ' + OR.bank[d].t, f: 1, parts: parts(g).concat(parts(d))});
-  OR.ord[sur] = OR.bank.length - 1; OR.ord.splice(j, 1); OR.sel = -1; drawOrder();
+  OR.ord[sur] = OR.bank.length - 1; OR.ord.splice(j, 1); OR.sel = -1; drawOrder(); tutoEv('move');
 }
 function separer(j) { const k = OR.ord[j]; if (!OR.bank[k].f) return; OR.ord.splice(j, 1, ...OR.bank[k].parts); OR.sel = -1; drawOrder(); }
 // Le morceau survole en son milieu (40 % de sa largeur, 16 px au moins) : c'est une fusion, pas une insertion
