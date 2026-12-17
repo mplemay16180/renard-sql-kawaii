@@ -182,6 +182,8 @@ pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:18px;
 .tile{border:0;border-radius:12px;padding:6px 11px;min-height:40px;font:600 14px "JetBrains Mono",monospace;background:var(--pinkbg);color:var(--pink2);text-align:left;box-shadow:0 3px 0 var(--line2)}
 .oans .tile{background:#54406a;color:#fff0f6;box-shadow:none}
 .oans .tile.bad{box-shadow:0 0 0 3px #ff6b81 inset;background:#6a2e45}.oans .tile.gap{box-shadow:6px 0 0 -2px #ff6b81}.oans .tile.gap0{box-shadow:-6px 0 0 -2px #ff6b81}.oans .tile.bad.gap{box-shadow:0 0 0 3px #ff6b81 inset,6px 0 0 -2px #ff6b81}
+#tutoSpot{position:fixed;z-index:17;border-radius:16px;box-shadow:0 0 0 3px var(--sun),0 0 0 9999px rgba(8,10,24,.55);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+#tuto{position:fixed;z-index:18;background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}#tuto p{margin:0 0 10px;font-size:16px;line-height:1.4}.tutoF{display:flex;align-items:center;gap:10px}.tutoF small{opacity:.7;margin-right:auto}.tutoS{background:none;border:0;color:var(--ink);opacity:.75;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}#tutoOk{padding:8px 14px;font-size:15px}
 .diag{border-left:3px solid #ff6b81}.diag1{margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .btn{border:0;border-radius:16px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--line);transition:transform .1s}
@@ -639,6 +641,7 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <h3 class="ph3">🎬 Affichage</h3>
    <label class="opt"><input type="checkbox" id="oCalme"> Réduire les animations</label>
    <p class="kbd">Le son se règle avec le bouton 🔊 en haut.</p>
+   <p><button type="button" class="btn ghost" id="bTuto">🎓 Revoir le tutoriel</button></p>
    <h3 class="ph3">🦊 Ma partie</h3>
    <p class="kbd" id="partieEtat"></p>
    <h3 class="ph3">💾 Sauvegarder la partie</h3>
@@ -665,6 +668,7 @@ ORDER BY c.date_commande DESC;</textarea></div>
  </aside>
 </main>
 
+<div id="tutoSpot" hidden></div><div id="tuto" role="dialog" aria-live="polite" hidden><p id="tutoT"></p><div class="tutoF"><small id="tutoN"></small><button type="button" class="tutoS" id="tutoSkip">Passer</button><button type="button" class="btn val" id="tutoOk"></button></div></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mH"><div id="mArt"></div><h2 id="mH"></h2><div class="who" id="mWho"></div><p id="mP"></p><div id="mLoot"></div><button class="btn go" id="mOk">C'est parti !</button></div></div>
 <div id="toast" role="status" aria-live="polite"><span class="te" id="toastE">🦊</span><div><b id="toastT"></b><span id="toastM"></span></div></div>
 <script src="sql-wasm.js"></script>
@@ -2537,6 +2541,60 @@ function foldQ(on) {
 $('bFold').onclick = () => foldQ(!$('qbox').classList.contains('folded'));
 $('qprev').onclick = () => { foldQ(false); if (S.mode === 'libre') $('ed').focus(); };
 
+/* ---------- Tutoriel de la premiere mission : bulles qui pointent un element et avancent au geste ---------- */
+// [cible, texte, evenement qui fait avancer ('' = bouton), texte du bouton]
+const TUTO = [
+  ['.say .bubble', 'Boris te dit quoi chercher. La ligne 🎯 est ta consigne.', '', 'Compris'],
+  ['#oAns', 'Glisse les morceaux pour les remettre en ordre.', 'move'],
+  ['#oBank', 'Touche <b>;</b> pour finir ta requête.', 'punct'],
+  ['#bCheck', 'Quand ta requête est en ordre, valide !', 'valid'],
+  ['#res', 'Voici ce que ta requête a trouvé.', '', 'Suivant'],
+  ['#rHp', 'Une erreur coûte un cœur. L\'ampoule 💡 donne un indice.', '', 'C\'est parti !']
+];
+let TU = null;
+function tutoDraw() {
+  const box = $('tuto'), spot = $('tutoSpot'), st = TUTO[TU.i], el = document.querySelector(st[0]);
+  const vis = el && el.offsetParent !== null && $('modal').hidden;
+  box.hidden = spot.hidden = !vis; if (!vis) return;
+  if (TU.drawn !== TU.i + (TU.ko ? 'k' : '')) {
+    TU.drawn = TU.i + (TU.ko ? 'k' : '');
+    $('tutoT').innerHTML = TU.ko ? 'Pas tout à fait. Replace les morceaux et valide encore : pas de cœur perdu pendant le tutoriel.' : st[1];
+    $('tutoN').textContent = (TU.i + 1) + ' / ' + TUTO.length;
+    $('tutoOk').hidden = !!st[2]; $('tutoOk').textContent = st[3] || '';
+    el.scrollIntoView({block: 'center', behavior: calme() ? 'auto' : 'smooth'});
+  }
+  const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 6;
+  spot.style.left = (r.left - m) + 'px'; spot.style.top = (r.top - m) + 'px'; spot.style.width = (r.width + 2 * m) + 'px'; spot.style.height = (r.height + 2 * m) + 'px';
+  const bw = Math.min(320, W - 20), bh = box.offsetHeight, sous = r.bottom + m + 12 + bh < H || r.top - m - 12 - bh < 0;
+  box.style.width = bw + 'px';
+  box.style.left = Math.max(10, Math.min(W - bw - 10, r.left + r.width / 2 - bw / 2)) + 'px';
+  box.style.top = Math.max(10, Math.min(H - bh - 10, sous ? r.bottom + m + 12 : r.top - m - 12 - bh)) + 'px';
+}
+function tutoGo(i) {
+  if (i >= TUTO.length) return tutoEnd();
+  TU.i = i; TU.ko = false;
+  if (TUTO[i][2] === 'punct' && OR && OR.ord.some(k => OR.bank[k].p && OR.bank[k].t === ';')) return tutoGo(i + 1);
+  tutoDraw();
+}
+function tutoEnd() { TU = null; S.tuto = 1; save(); $('tuto').hidden = $('tutoSpot').hidden = true; }
+function tutoEv(ev) {
+  if (!TU) return;
+  if (ev === 'ko') { if (TUTO[TU.i][2] === 'valid') { TU.ko = true; tutoDraw(); } return; }
+  if (ev === 'ok') { const k = TUTO.findIndex(t => t[2] === 'valid'); if (TU.i <= k) tutoGo(k + 1); return; }
+  if (TUTO[TU.i][2] === ev) tutoGo(TU.i + 1);
+}
+function tutoStart() { TU = {i: 0}; tutoGo(0); }
+$('tutoOk').onclick = () => TU && tutoGo(TU.i + 1);
+$('tutoSkip').onclick = tutoEnd;
+$('bTuto').onclick = () => { tab('p-mission'); openEx(EX[0].id); setMode('ordre'); $('newWords').hidden = true; tutoStart(); };
+setInterval(() => {
+  if (TU) return tutoDraw();
+  if (S.tuto || !curEx || curEx.id !== EX[0].id || !S.prologue || S.mode !== 'ordre' || Object.keys(S.done).length) return;
+  if (!$('modal').hidden || !$('newWords').hidden || $('oAns').offsetParent === null) return;
+  tutoStart();
+}, 300);
+addEventListener('scroll', () => TU && tutoDraw(), {passive: true}); addEventListener('resize', () => TU && tutoDraw());
+
 /* ---------- Indice lie a l'erreur : compare la requete a la solution, morceau par morceau ---------- */
 const nfail = {}, lastBad = {};
 function ecart(q, sol) {
@@ -2601,13 +2659,14 @@ function validate() {
   const boss = isBoss(ex), R = REG[ex.s];
   if (!r.ok) {
     let saved = '';
-    if (CORE.mask(q).trim() && !S.done[ex.id]) {
+    if (CORE.mask(q).trim() && !S.done[ex.id] && !TU) {
       errs[ex.id] = (errs[ex.id] || 0) + 1; solBtn();
       if ((shield[ex.id] || 0) < stats().co) { shield[ex.id] = (shield[ex.id] || 0) + 1; saved = '<div class="tip">🛡️ Ton Courage te protège : ta série et ton bonus du premier coup sont saufs (' + shield[ex.id] + '/' + stats().co + ').</div>'; }
       else { tries[ex.id] = (tries[ex.id] || 0) + 1; S.streak = 0; if (S.hp > 0) { S.hp--; saved = '<div class="tip">' + (S.hp ? '💔 Kweri perd un cœur (' + S.hp + ' sur ' + HP_MAX + ').' : '💫 Kweri est sonné : plus de cœurs ! La prochaine mission réussie ne rapportera que la moitié des XP, puis il repartira avec 3 cœurs. Une tarte au miel de la boutique peut le remettre sur pattes.') + '</div>'; } renderHeader(); save(); }
     }
     if (boss && !S.done[ex.id]) { $('boss').classList.remove('hit'); void $('boss').offsetWidth; $('boss').classList.add('hit'); $('bossT').textContent = R[2] + ' : « ' + pick(['Ha ! Même pas mal !', 'Essaie encore, petite patte !', 'Mes données sont plus rusées que toi !', 'Raté ! Tu veux un indice ?']) + ' »'; }
     nfail[ex.id] = (nfail[ex.id] || 0) + 1; lastBad[ex.id] = q;
+    tutoEv('ko');
     const dg = nfail[ex.id] >= 2 ? diag(q, ex.sol, S.mode !== 'ordre') : null;
     if (dg) { foldQ(false); diagMark(dg); }
     fb('bad', r.err ? 'Le moteur fait la moue' : pick(FAIL), esc(r.msg) + diagBox(dg) + saved + (tries[ex.id] >= 2 && !hinted[ex.id] ? '<div class="tip">Besoin d\'un coup de patte ? Touche l\'ampoule 💡 à côté de la mission.' + (errs[ex.id] === 3 ? ' Le bouton « Voir la solution » est aussi apparu.' : '') + '</div>' : ''));
@@ -2641,6 +2700,7 @@ function validate() {
   // Suite : la mission suivante si sa region est ouverte, sinon la premiere mission ouverte pas encore reussie
   const go = nx && unlocked(SKILLS.find(s => s.id === nx.s)) ? nx : EX.find(e => e.id !== ex.id && !S.done[e.id] && unlocked(SKILLS.find(s => s.id === e.s)));
   fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${pic('img/roux/tete-joie.webp', '🦊', 'av')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + etapesBtn(q) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
+  tutoEv('ok');
   renderCaps(); finRefresh(); save();
   $('fb').scrollIntoView({block: 'start', behavior: calme() ? 'auto' : 'smooth'}); // le message de reussite remonte en haut de l'ecran
   if ($('bEtapes')) $('bEtapes').onclick = () => etapes(q, ex);
@@ -2889,7 +2949,7 @@ function drawOrder() {
   $('oBank').innerHTML = '<div class="opad" role="group" aria-label="Ajouter de la ponctuation"><span class="kbd">Ponctuation :</span>' + [',', '(', ')', ';'].map(c => `<button type="button" class="tile pt" data-k="${c}">${c}</button>`).join('') + '</div>';
   finRefresh();
 }
-function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); }
+function orderMove(j, to) { const k = OR.ord.splice(j, 1)[0]; OR.ord.splice(to, 0, k); OR.sel = -1; drawOrder(); tutoEv('move'); }
 let DR = null; // glisser-deposer en cours
 function dropIndex(x, y) {
   const els = [...$('oAns').querySelectorAll('.tile')].filter(t => t !== DR.el);
@@ -2948,7 +3008,7 @@ document.addEventListener('keydown', e => {
 $('oBank').addEventListener('click', e => {
   const k = e.target.closest('[data-k]'); if (!k) return;
   OR.bank.push({t: k.dataset.k, p: 1}); const at = OR.sel >= 0 ? OR.sel + 1 : OR.ord.length;
-  OR.ord.splice(at, 0, OR.bank.length - 1); OR.sel = -1; drawOrder();
+  OR.ord.splice(at, 0, OR.bank.length - 1); OR.sel = -1; drawOrder(); tutoEv('punct');
 });
 // Remelanger demande deux touches (on l'accrochait par accident au cell)
 let shufT = 0;
