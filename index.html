@@ -490,7 +490,11 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .ecode code{font:600 15px "JetBrains Mono",monospace;color:var(--pink2)}
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
-.epqs{display:grid;gap:8px}.epq{border:2px solid var(--line2);border-left:6px solid var(--pink);border-radius:14px;padding:8px 10px;display:grid;gap:6px;min-width:0;transition:opacity .5s}.epq:nth-child(4n+2){border-left-color:var(--sun)}.epq:nth-child(4n+3){border-left-color:var(--peach)}.epq:nth-child(4n+4){border-left-color:var(--mint)}.epq.out{opacity:.3}.epqt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.epqt small{opacity:.7;white-space:nowrap}.epsum{padding:6px 10px;border-radius:10px;background:#ffd58022;color:var(--sun);font-size:14px}.epsum b{color:#fff}
+.epqs{display:grid;gap:8px}
+.ejx{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.ejt{border:2px solid var(--line2);border-radius:14px;padding:8px 10px;display:grid;gap:6px;min-width:0}
+@media (max-width:700px){.ejx{grid-template-columns:1fr}}
+.etapes th.cle{color:var(--sun);text-decoration:underline}.etapes td.nul{color:var(--sun);font-style:italic}
+.etapes td.k0{background:#5EEAD440;box-shadow:inset 4px 0 #5EEAD4}.etapes td.k1{background:#FFD58040;box-shadow:inset 4px 0 #FFD580}.etapes td.k2{background:#F58A4540;box-shadow:inset 4px 0 #F58A45}.etapes td.k3{background:#C4A1FF40;box-shadow:inset 4px 0 #C4A1FF}.etapes td.k4{background:#FF8FB140;box-shadow:inset 4px 0 #FF8FB1}.etapes td.k5{background:#8FC7FF40;box-shadow:inset 4px 0 #8FC7FF}.epq{border:2px solid var(--line2);border-left:6px solid var(--pink);border-radius:14px;padding:8px 10px;display:grid;gap:6px;min-width:0;transition:opacity .5s}.epq:nth-child(4n+2){border-left-color:var(--sun)}.epq:nth-child(4n+3){border-left-color:var(--peach)}.epq:nth-child(4n+4){border-left-color:var(--mint)}.epq.out{opacity:.3}.epqt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.epqt small{opacity:.7;white-space:nowrap}.epsum{padding:6px 10px;border-radius:10px;background:#ffd58022;color:var(--sun);font-size:14px}.epsum b{color:#fff}
 .te .ti{width:52px;height:52px;object-fit:contain;display:block}
 .saveb{flex:none;position:relative}.brand .sonb{flex:none}@media(max-width:600px){.brand{gap:6px}.brand .sonb{width:38px;height:38px;font-size:17px}.brand h1 small{display:none}}.saveb[hidden]{display:none}.saveb.warn{border-color:var(--peach)}.saveb.warn::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--bg)}
 .capRev{font-size:14px;padding:5px 12px;margin:6px 0 0;display:block}.qleft{display:flex;align-items:center;gap:8px}.qfoot .hintb{width:38px;height:38px;font-size:18px;align-self:center}.qbar{flex-wrap:wrap}.say{grid-template-columns:minmax(0,1fr)}.say>.avatar{display:none}.say .bubble{border-radius:20px}.qimg{float:right;width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 0 6px 12px;border:2px solid var(--line2)}.qimg[hidden]{display:none}.bubble::after{content:"";display:block;clear:both}@media(max-width:600px){.qimg{width:120px;height:120px}}
@@ -2436,11 +2440,87 @@ function etapesG(E, ex, el) {
   el.onclick = e => { const b = e.target.closest('.epa'); if (b) { n = +b.dataset.n; draw(); } };
   el._fin = (E.top !== null ? ordre.slice(0, E.top) : ordre).map(g => g.sum);
 }
-const etapesBtn = q => etapesLire(q) || etapesLireG(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Comprendre la recette</button></div><div class="etapes" id="etapes" hidden></div>' : '';
+/* ---------- Etapes d'une jointure a deux tables (INNER ou LEFT) : FROM (2 tables), ON (cles de meme couleur), table jointe, WHERE, puis SELECT ou regroupement, ORDER BY, TOP ---------- */
+function etapesLireJ(q) {
+  const m = /^\s*SELECT\s+(?:TOP\s+(\d+)\s+)?([\s\S]+?)\s+FROM\s+([A-Za-z_]\w*)(?:\s+(?:AS\s+)?(?!INNER\b|LEFT\b|JOIN\b)([A-Za-z_]\w*))?\s+(INNER\s+|LEFT\s+(?:OUTER\s+)?)?JOIN\s+([A-Za-z_]\w*)(?:\s+(?:AS\s+)?(?!ON\b)([A-Za-z_]\w*))?\s+ON\s+([\s\S]+?)(?:\s+WHERE\s+([\s\S]+?))?(?:\s+GROUP\s+BY\s+([\s\S]+?))?(?:\s+HAVING\s+([\s\S]+?))?(?:\s+ORDER\s+BY\s+([\s\S]+?))?\s*;?\s*$/i.exec(q);
+  if (!m || /^DISTINCT\b/i.test(m[2])) return null;
+  if ([m[2], m[8], m[9], m[10], m[11], m[12]].some(x => x && /\b(JOIN|UNION|OVER|SELECT|FROM|WHERE|GROUP|HAVING|ORDER|OFFSET|FETCH|PERCENT|TIES|TOP|ON)\b/i.test(x))) return null;
+  const t = x => x ? x.trim() : '';
+  const E = {top: m[1] ? +m[1] : null, liste: t(m[2]), t1: m[3], a1: m[4] || m[3], gauche: /^LEFT/i.test(m[5] || ''), t2: m[6], a2: m[7] || m[6], on: t(m[8]), where: t(m[9]), groupe: t(m[10]), having: t(m[11]), ordre: t(m[12])};
+  if (E.a1.toLowerCase() === E.a2.toLowerCase()) return null;
+  E.agg = !!E.groupe || /\b(COUNT|SUM|AVG|MIN|MAX|STRING_AGG)\s*\(/i.test(E.liste);
+  return E;
+}
+function etapesJ(E, ex, el) {
+  const run = (d, q) => CORE.runAll(d, q).res || {columns: [], values: []};
+  const src = ' FROM ' + E.t1 + ' ' + E.a1 + ' LEFT JOIN ' + E.t2 + ' ' + E.a2 + ' ON ' + E.on;
+  const vrai = ' FROM ' + E.t1 + ' ' + E.a1 + (E.gauche ? ' LEFT' : '') + ' JOIN ' + E.t2 + ' ' + E.a2 + ' ON ' + E.on;
+  const W = E.where ? ' WHERE ' + E.where : '', cles = E.a1 + '.rowid AS k1_etape, ' + E.a2 + '.rowid AS k2_etape';
+  let T1, T2, id1, id2, paires, large, flags = {}, fin, cols, ordre, d;
+  try {
+    d = CORE.makeDB(mk); if (ex.setup) CORE.runAll(d, ex.setup);
+    const b1 = run(d, 'SELECT rowid AS k_etape, * FROM ' + E.t1 + ';'), b2 = run(d, 'SELECT rowid AS k_etape, * FROM ' + E.t2 + ';');
+    id1 = b1.values.map(v => v[0]); id2 = b2.values.map(v => v[0]);
+    T1 = {columns: b1.columns.slice(1), values: b1.values.map(v => v.slice(1))}; T2 = {columns: b2.columns.slice(1), values: b2.values.map(v => v.slice(1))};
+    paires = run(d, 'SELECT ' + cles + src + ';').values;
+    large = run(d, 'SELECT ' + cles + ', ' + E.a1 + '.*, ' + E.a2 + '.*' + vrai + ';').values;
+    if (E.where) run(d, 'SELECT ' + cles + ', CASE WHEN ' + E.where + ' THEN 1 ELSE 0 END AS k' + vrai + ';').values.forEach(v => { flags[v[0] + '|' + v[1]] = v[2]; });
+    if (E.agg) {
+      const G = (E.groupe ? ' GROUP BY ' + E.groupe : '') + (E.having ? ' HAVING ' + E.having : '');
+      const r = run(d, 'SELECT ' + E.liste + vrai + W + G + ';'); cols = r.columns; fin = r.values;
+      ordre = E.ordre ? run(d, 'SELECT ' + E.liste + vrai + W + G + ' ORDER BY ' + E.ordre + ';').values : fin;
+    } else {
+      const r = run(d, 'SELECT ' + cles + ', ' + E.liste + vrai + W + ';'); cols = r.columns.slice(2); fin = r.values.map(v => v.slice(2));
+      ordre = E.ordre ? run(d, 'SELECT ' + cles + ', ' + E.liste + vrai + W + ' ORDER BY ' + E.ordre + ';').values.map(v => v.slice(2)) : fin;
+    }
+  } catch (e) { el.hidden = false; el.innerHTML = '<p class="kbd">Je n\'arrive pas à découper cette requête en étapes.</p>'; return; }
+  finally { if (d) d.close(); }
+  const pl = n => n > 1 ? 's' : '', fv = v => v === null ? 'NULL' : typeof v === 'number' ? num(v) : String(v);
+  // colonnes de cle : a.col = b.col dans le ON
+  const mk2 = /([A-Za-z_]\w*)\.([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\.([A-Za-z_]\w*)/.exec(E.on), low = x => x.toLowerCase();
+  let c1 = -1, c2 = -1;
+  if (mk2) [[mk2[1], mk2[2]], [mk2[3], mk2[4]]].forEach(([a, c]) => { if (low(a) === low(E.a1)) c1 = T1.columns.findIndex(x => low(x) === low(c)); if (low(a) === low(E.a2)) c2 = T2.columns.findIndex(x => low(x) === low(c)); });
+  const avec1 = new Set(paires.filter(v => v[1] !== null).map(v => v[0])), avec2 = new Set(paires.filter(v => v[1] !== null).map(v => v[1]));
+  const seul1 = id1.filter(k => !avec1.has(k)).length, seul2 = id2.filter(k => !avec2.has(k)).length;
+  // lignes montrees : les premieres, plus quelques lignes sans partenaire pour qu'on les voie
+  const choix = (ids, avec, max) => { const a = ids.map((k, i) => i).filter(i => avec.has(ids[i])).slice(0, max - 2), b = ids.map((k, i) => i).filter(i => !avec.has(ids[i])).slice(0, 2); return a.concat(b).sort((x, y) => x - y); };
+  const vus1 = choix(id1, avec1, 8), teintes = [];
+  if (c1 >= 0) vus1.forEach(i => { const v = String(T1.values[i][c1]); if (avec1.has(id1[i]) && !teintes.includes(v)) teintes.push(v); });
+  const dans = new Set(vus1.map(i => id1[i])), liees = new Set(paires.filter(v => dans.has(v[0]) && v[1] !== null).map(v => v[1]));
+  const i2 = id2.map((k, i) => i), vus2 = i2.filter(i => liees.has(id2[i])).slice(0, 6).concat(i2.filter(i => !avec2.has(id2[i])).slice(0, 2)).sort((x, y) => x - y);
+  const tab = (C, L, o) => `<div class="scroll"><table><thead><tr>${C.map((c, j) => `<th class="${o.cle === j ? 'cle' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr class="${x.out ? 'out' : ''}">${x.r.map((v, j) => `<td class="${o.cle === j && x.t >= 0 ? 'k' + x.t % 6 : ''}${v === null && x.nul && j >= x.nul ? ' nul' : ''}">${esc(fv(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const bloc = (titre, n, html, vu) => `<div class="ejt"><div class="epqt"><b>${esc(titre)}</b><small>${n} ligne${pl(n)}</small></div>${html}${n > vu ? `<p class="kbd">… et ${n - vu} autres.</p>` : ''}</div>`;
+  const nom = (t, a) => t + (low(a) === low(t) ? '' : ' ' + a);
+  const deux = on => { const L1 = (on ? vus1 : id1.map((k, i) => i).slice(0, 6)), L2 = (on ? vus2 : i2.slice(0, 6));
+    return '<div class="ejx">' + bloc(nom(E.t1, E.a1), id1.length, tab(T1.columns, L1.map(i => ({r: T1.values[i], t: on && avec1.has(id1[i]) && c1 >= 0 ? teintes.indexOf(String(T1.values[i][c1])) : -1, out: on && !E.gauche && !avec1.has(id1[i])})), {cle: on ? c1 : -1}), L1.length)
+      + bloc(nom(E.t2, E.a2), id2.length, tab(T2.columns, L2.map(i => ({r: T2.values[i], t: on && avec2.has(id2[i]) && c2 >= 0 ? teintes.indexOf(String(T2.values[i][c2])) : -1, out: on && !avec2.has(id2[i])})), {cle: on ? c2 : -1}), L2.length) + '</div>'; };
+  const LC = T1.columns.map(c => E.a1 + '.' + c).concat(T2.columns.map(c => E.a2 + '.' + c)), n1 = T1.columns.length;
+  const kept = E.where ? large.filter(v => flags[v[0] + '|' + v[1]]).length : large.length;
+  const largeVue = filtre => { const L = large.map(v => ({r: v.slice(2), nul: v[1] === null ? n1 : 0, out: filtre && !flags[v[0] + '|' + v[1]], seul: v[1] === null}));
+    const prio = x => filtre ? !x.out : x.seul, vues = L.length > 10 ? L.filter((x, i) => L.slice(0, i).filter(y => prio(y) === prio(x)).length < (prio(x) ? 4 : 6)) : L;
+    return tab(LC, vues, {cle: -1}) + (L.length > vues.length ? `<p class="kbd">… et ${L.length - vues.length} autres lignes.</p>` : ''); };
+  const plat = (L, cut) => tab(cols, L.slice(0, 12).map((r, i) => ({r, out: cut !== null && i >= cut})), {cle: -1}) + (L.length > 12 ? `<p class="kbd">… et ${L.length - 12} autres lignes.</p>` : '');
+  const mot = E.gauche ? 'LEFT JOIN' : 'JOIN';
+  const pas = [['FROM', 'FROM ' + nom(E.t1, E.a1) + ' ' + mot + ' ' + nom(E.t2, E.a2), `Deux registres s'ouvrent : <b>${esc(E.t1)}</b> (${id1.length} lignes) et <b>${esc(E.t2)}</b> (${id2.length} lignes).`, () => deux(0)]];
+  pas.push(['ON', 'ON ' + E.on, `Pour chaque ligne de gauche, le moteur cherche les lignes de droite où la condition est vraie. <b>Même couleur = même clé.</b>` + (seul1 ? ` ${seul1} ligne${pl(seul1)} de gauche ${seul1 > 1 ? 'sont' : 'est'} sans partenaire : ${E.gauche ? '<b>LEFT JOIN les garde quand même</b>.' : '<b>INNER JOIN les écarte</b>.'}` : ' Chaque ligne de gauche a trouvé un partenaire.') + (seul2 ? ` ${seul2} ligne${pl(seul2)} de droite ne ${seul2 > 1 ? 'servent' : 'sert'} à personne.` : ''), () => deux(1)]);
+  pas.push(['Table jointe', mot, `Chaque paire devient <b>une ligne large</b> : ${large.length} ligne${pl(large.length)}.` + (large.length > id1.length ? ' Une ligne de gauche revient une fois par partenaire.' : '') + (E.gauche && seul1 ? ' Les lignes sans partenaire ont des <b>NULL</b> à droite.' : ''), () => largeVue(0)]);
+  if (E.where) pas.push(['WHERE', 'WHERE ' + E.where, `Le filtre passe <b>après</b> la jointure : il garde <b>${kept}</b> ligne${pl(kept)} sur ${large.length}.`, () => largeVue(1)]);
+  if (E.agg) pas.push([E.groupe ? 'GROUP BY' : 'Agrégats', (E.groupe ? 'GROUP BY ' + E.groupe + ' · ' : '') + 'SELECT ' + E.liste, (E.groupe ? `Les ${kept} lignes jointes sont rangées en paquets, un par valeur de <b>${esc(E.groupe)}</b>, puis chaque paquet est résumé en une ligne` : `Les ${kept} lignes jointes forment un seul paquet, résumé en une ligne`) + (E.having ? ', et HAVING écarte des paquets' : '') + ` : <b>${fin.length}</b> ligne${pl(fin.length)}.`, () => plat(fin, null)]);
+  else pas.push(['SELECT', 'SELECT ' + E.liste, `On garde seulement les colonnes demandées, pour les <b>${fin.length}</b> ligne${pl(fin.length)}.`, () => plat(fin, null)]);
+  if (E.ordre) pas.push(['ORDER BY', 'ORDER BY ' + E.ordre, `Les lignes se replacent dans l'ordre demandé.`, () => plat(ordre, null)]);
+  if (E.top !== null) pas.push(['TOP', 'TOP ' + E.top, `TOP garde les <b>${Math.min(E.top, ordre.length)}</b> première${pl(Math.min(E.top, ordre.length))}. Les autres pâlissent.`, () => plat(ordre, E.top)]);
+  pas[pas.length - 1][2] += ' Le résultat final est le tableau plus bas.';
+  let n = 0;
+  const draw = () => { el.innerHTML = `<div class="epas">${pas.map((x, i) => `<button type="button" class="epa" data-n="${i}" aria-pressed="${i === n}">${i + 1}. ${x[0]}</button>`).join('<span>→</span>')}</div><p class="ecode"><code>${esc(pas[n][1])}</code></p><p>${pas[n][2]}</p>` + pas[n][3](); };
+  el.hidden = false; draw();
+  el.onclick = e => { const b = e.target.closest('.epa'); if (b) { n = +b.dataset.n; draw(); } };
+  el._fin = E.top !== null ? ordre.slice(0, E.top) : ordre;
+}
+const etapesBtn = q => etapesLire(q) || etapesLireG(q) || etapesLireJ(q) ? '<div class="row"><button type="button" class="btn ghost" id="bEtapes">🔍 Comprendre la recette</button></div><div class="etapes" id="etapes" hidden></div>' : '';
 // Etapes dans l'ordre ou le moteur les execute : FROM, WHERE, SELECT, ORDER BY, puis TOP ou OFFSET / FETCH
 function etapes(q, ex) {
   const el = $('etapes'); if (!el.hidden) { el.hidden = true; return; }
-  if (!etapesLire(q)) return etapesG(etapesLireG(q), ex, el);
+  if (!etapesLire(q)) return etapesLireG(q) ? etapesG(etapesLireG(q), ex, el) : etapesJ(etapesLireJ(q), ex, el);
   const E = etapesLire(q); let all, ids, flags, rang = null, d;
   const cond = E.where ? ' WHERE ' + E.where : '';
   try {

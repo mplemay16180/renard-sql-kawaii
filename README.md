@@ -94,7 +94,9 @@ Après une réussite, les requêtes sur une seule table peuvent être rejouées 
 6. `SELECT` : seules les colonnes demandées restent.
 7. `ORDER BY`, puis `TOP` ou `OFFSET … FETCH`.
 
-Les jointures, les sous-requêtes, les CTE et le fenêtrage n'ont pas encore leurs étapes.
+Pour une jointure de deux tables (INNER ou LEFT) : les deux tables côte à côte, puis ON avec les clés de même couleur des deux côtés et les lignes sans partenaire pâlies, puis la table jointe (les NULL d'un LEFT JOIN bien visibles), et la suite comme d'habitude.
+
+Les jointures à trois tables et plus, les sous-requêtes, les CTE et le fenêtrage n'ont pas encore leur recette.
 
 ### Aides
 
