@@ -3143,7 +3143,7 @@ $('oBank').addEventListener('click', e => {
 // Remelanger demande deux touches (on l'accrochait par accident au cell)
 let shufT = 0;
 const shufReset = () => { clearTimeout(shufT); $('oShuf').classList.remove('sure'); $('oShuf').textContent = '🔀 Remélanger'; };
-$('oShuf').addEventListener('click', () => { if (!$('oShuf').classList.contains('sure')) { $('oShuf').classList.add('sure'); $('oShuf').textContent = 'Touche encore pour remélanger'; shufT = setTimeout(shufReset, 2500); return; } shufReset(); for (let i = OR.ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [OR.ord[i], OR.ord[j]] = [OR.ord[j], OR.ord[i]]; } OR.sel = -1; drawOrder(); });
+$('oShuf').addEventListener('click', () => { if (!$('oShuf').classList.contains('sure')) { $('oShuf').classList.add('sure'); $('oShuf').textContent = 'Touche encore pour remélanger'; shufT = setTimeout(shufReset, 2500); return; } shufReset(); OR.ord = OR.ord.flatMap(k => OR.bank[k].f ? OR.bank[k].parts : [k]).filter(k => !OR.bank[k].p); for (let i = OR.ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [OR.ord[i], OR.ord[j]] = [OR.ord[j], OR.ord[i]]; } OR.sel = -1; drawOrder(); });
 function getQuery() {
   if (S.mode === 'puzzle') {
     if (PZ.fill.some(f => !f)) { fb('info', '', 'Remplis d\'abord toutes les cases jaunes.'); return null; }

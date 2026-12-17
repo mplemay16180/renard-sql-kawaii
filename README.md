@@ -58,7 +58,7 @@ La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre pil
 - `( )` donne les deux parenthèses d'un coup. Elles restent deux morceaux séparés, à placer chacun.
 - `↵` est un retour à la ligne, pour aérer la requête. Il ne change rien au résultat.
 - Chaque signe ajouté a un ✕ pour l'enlever.
-- **Remélanger** demande deux touches, pour ne pas l'accrocher par accident.
+- **Remélanger** demande deux touches, pour ne pas l'accrocher par accident. Il retire la ponctuation ajoutée et défait les blocs fusionnés : on repart des morceaux d'origine.
 
 ### Fusionner des morceaux
 
