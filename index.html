@@ -3062,7 +3062,7 @@ function separer(j) { const k = OR.ord[j]; if (!OR.bank[k].f) return; OR.ord.spl
 function cibleFusion(x, y) {
   if (!VUE.fusion) return null;
   for (const el of $('oAns').querySelectorAll('.tile')) {
-    if (el === DR.el || el.classList.contains('br')) continue;
+    if ((DR && el === DR.el) || el.classList.contains('br')) continue;
     const r = el.getBoundingClientRect(), z = Math.max(16, r.width * .4) / 2, c = r.left + r.width / 2;
     if (y >= r.top && y <= r.bottom && x >= c - z && x <= c + z) return el;
   }
@@ -3118,7 +3118,7 @@ function padAdd(key, at) {
 let PD = null, padT = 0;
 $('oBank').addEventListener('pointerdown', e => {
   const k = e.target.closest('[data-k]'); if (!k || e.button > 0) return;
-  PD = {k: k.dataset.k, x: e.clientX, y: e.clientY, el: k, on: false, to: -1};
+  PD = {k: k.dataset.k, x: e.clientX, y: e.clientY, el: k, on: false, to: -1, sur: -1};
   k.setPointerCapture(e.pointerId);
 });
 $('oBank').addEventListener('pointermove', e => {
@@ -3126,6 +3126,10 @@ $('oBank').addEventListener('pointermove', e => {
   if (!PD.on) { if (Math.hypot(e.clientX - PD.x, e.clientY - PD.y) < 6) return; PD.on = true; PD.el.classList.add('drag'); }
   PD.el.style.transform = `translate(${e.clientX - PD.x}px, ${e.clientY - PD.y}px)`;
   const r = $('oAns').getBoundingClientRect(), dedans = e.clientX >= r.left - 10 && e.clientX <= r.right + 10 && e.clientY >= r.top - 10 && e.clientY <= r.bottom + 10;
+  const c = dedans && PD.k !== '↵' ? cibleFusion(e.clientX, e.clientY) : null;
+  $('oAns').querySelectorAll('.tile.fuse').forEach(t => t !== c && t.classList.remove('fuse', 'fg', 'fd'));
+  PD.sur = c ? +c.dataset.p : -1;
+  if (c) { const r = c.getBoundingClientRect(); PD.avant = e.clientX < r.left + r.width / 2; c.classList.add('fuse'); c.classList.toggle('fg', PD.avant); c.classList.toggle('fd', !PD.avant); $('oCaret').hidden = true; PD.to = -1; return; }
   PD.to = dedans ? dropIndex(e.clientX, e.clientY) : -1;
   if (PD.to >= 0) showCaret(PD.to); else $('oCaret').hidden = true;
 });
@@ -3134,7 +3138,9 @@ const padFin = e => {
   d.el.style.transform = ''; d.el.classList.remove('drag');
   if (!d.on) return;
   padT = Date.now(); if (e.type === 'pointerup') tileUp = {t: Date.now(), x: e.clientX, y: e.clientY};
-  if (e.type === 'pointerup' && d.to >= 0) padAdd(d.k, d.to); else $('oCaret').hidden = true;
+  if (e.type === 'pointerup' && d.sur >= 0) { const n = d.k.split(' ').length; padAdd(d.k, d.avant ? d.sur : d.sur + 1); for (let i = 0; i < n; i++) fusionner(d.sur + 1, d.sur, false); }
+  else if (e.type === 'pointerup' && d.to >= 0) padAdd(d.k, d.to);
+  else { $('oCaret').hidden = true; $('oAns').querySelectorAll('.tile.fuse').forEach(t => t.classList.remove('fuse', 'fg', 'fd')); }
 };
 $('oBank').addEventListener('pointerup', padFin); $('oBank').addEventListener('pointercancel', padFin);
 $('oBank').addEventListener('click', e => {
