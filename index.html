@@ -382,8 +382,8 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 @property --h{syntax:'<number>';inherits:true;initial-value:305}
 :root[data-paysage] {
  --brume: #100c31a6;
- --verre:#171B3580;
- --verre2:#171B35a6;
+ --verre:#171B3559;
+ --verre2:#171B3580;
  --liseret:#FFF4DF30;
  transition:--h .9s ease;
  --ancre:50%;
@@ -2635,13 +2635,13 @@ const TUTO = [
 ];
 let TU = null;
 function tutoDraw() {
-  const box = $('tuto'), spot = $('tutoSpot'), st = TUTO[TU.i], el = document.querySelector(st[0]);
+  const box = $('tuto'), spot = $('tutoSpot'), st = TU.solo || TUTO[TU.i], el = document.querySelector(st[0]);
   const vis = el && el.offsetParent !== null && $('modal').hidden;
   box.hidden = spot.hidden = !vis; if (!vis) return;
   if (TU.drawn !== TU.i + (TU.ko ? 'k' : '')) {
     TU.drawn = TU.i + (TU.ko ? 'k' : '');
     $('tutoT').innerHTML = TU.ko ? 'Pas tout à fait. Replace les morceaux et valide encore : pas de cœur perdu pendant le tutoriel.' : st[1];
-    $('tutoN').textContent = (TU.i + 1) + ' / ' + TUTO.length;
+    $('tutoN').textContent = TU.solo ? '' : (TU.i + 1) + ' / ' + TUTO.length; $('tutoSkip').hidden = !!TU.solo;
     $('tutoOk').hidden = !!st[2]; $('tutoOk').textContent = st[3] || '';
     el.scrollIntoView({block: 'center', behavior: calme() ? 'auto' : 'smooth'});
   }
@@ -2653,19 +2653,21 @@ function tutoDraw() {
   box.style.top = Math.max(10, Math.min(H - bh - 10, sous ? r.bottom + m + 12 : r.top - m - 12 - bh)) + 'px';
 }
 function tutoGo(i) {
-  if (i >= TUTO.length) return tutoEnd();
+  if (i >= TUTO.length || (TU.solo && i > 0)) return tutoEnd();
   TU.i = i; TU.ko = false;
   if (TUTO[i][2] === 'punct' && OR && OR.ord.some(k => OR.bank[k].p && OR.bank[k].t === ';')) return tutoGo(i + 1);
   tutoDraw();
 }
-function tutoEnd() { TU = null; S.tuto = 1; save(); $('tuto').hidden = $('tutoSpot').hidden = true; }
+function tutoEnd() { const solo = TU && TU.solo; TU = null; if (!solo) { S.tuto = 1; save(); } $('tuto').hidden = $('tutoSpot').hidden = true; }
 function tutoEv(ev) {
-  if (!TU) return;
+  if (!TU || TU.solo) return;
   if (ev === 'ko') { if (TUTO[TU.i][2] === 'valid') { TU.ko = true; tutoDraw(); } return; }
   if (ev === 'ok') { const k = TUTO.findIndex(t => t[2] === 'valid'); if (TU.i <= k) tutoGo(k + 1); return; }
   if (TUTO[TU.i][2] === ev) tutoGo(TU.i + 1);
 }
 function tutoStart() { TU = {i: 0}; tutoGo(0); }
+// Bulle d'information seule (meme cadre que le tutoriel), montree une fois
+function bulle(sel, html) { if (TU) return; TU = {i: 0, solo: [sel, html, '', 'Compris']}; tutoDraw(); }
 $('tutoOk').onclick = () => TU && tutoGo(TU.i + 1);
 $('tutoSkip').onclick = tutoEnd;
 $('bTuto').onclick = () => { tab('p-mission'); openEx(EX[0].id); setMode('ordre'); $('newWords').hidden = true; tutoStart(); };
@@ -3262,7 +3264,7 @@ function vueDraw() {
   try { localStorage.setItem('kweri-vue', JSON.stringify(VUE)); } catch (e) {}
 }
 $('bFocus').onclick = () => { VUE.focus = !VUE.focus; vueDraw(); };
-$('oFus').onclick = () => { VUE.fusion = !VUE.fusion; vueDraw(); };
+$('oFus').onclick = () => { VUE.fusion = !VUE.fusion; const neuf = VUE.fusion && !VUE.fusVu; if (neuf) VUE.fusVu = 1; vueDraw(); if (neuf) bulle('#oAns', '<b>Fusion</b> : glisse un morceau sur le <b>milieu</b> d\'un autre pour les coller en un bloc. Les pointillés dorés montrent de quel côté. La ponctuation se colle aussi. Les ciseaux ✂ séparent.'); };
 $('oCalme').onchange = () => { VUE.calme = $('oCalme').checked; vueDraw(); tete('normal'); };
 tete('normal');
 // Ambiance : 12 petits elements, stylés par region dans le CSS (petales aux Champs, lucioles au Bois)
