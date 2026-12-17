@@ -492,7 +492,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 <body>
 <div id="amb" aria-hidden="true"></div>
 <header class="top">
- <div class="brand"><img class="rhead" src="img/roux/roux-tete.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
+ <div class="brand"><img class="rhead" id="rTete" src="img/roux/tete-ouvert.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
   <div class="rank" id="rank">Niveau 1 · Renardeau en herbe</div>
   <div class="xpbar" role="progressbar" aria-label="Progression vers le prochain niveau" id="xpbar"><i id="xpfill"></i></div>
@@ -2290,12 +2290,16 @@ $('rTalk').onclick = () => { $('rTalk').textContent = pick(JOKES); mood('happy')
 let moodT = 0;
 // Plus de mimiques (la peinture est fixe) : gestes du corps + bulle d'emotion
 const BUB = {happy: ['✨', '💛'], sad: ['?', '💧'], win: ['🎉'], hint: ['💡']};
+// Visage de Kweri dans l'en-tete : cligne des yeux au repos (image animee), change d'expression selon l'humeur
+const TETE = {happy: 'joie', win: 'joie', sad: 'surprise', hint: 'clin'};
+const tete = m => { const t = $('rTete'), n = 'img/roux/tete-' + (TETE[m] || (S.hp <= 0 ? 'miclos' : calme() ? 'ouvert' : 'cligne')) + '.webp'; if (t && !t.getAttribute('src').endsWith(n)) t.src = n; };
+Object.values(TETE).concat('cligne').forEach(n => { new Image().src = 'img/roux/tete-' + n + '.webp'; });
 function mood(m) {
-  const f = $('fox'), b = $('rBub'); clearTimeout(moodT);
+  const f = $('fox'), b = $('rBub'); clearTimeout(moodT); tete(m);
   f.dataset.mood = 'normal'; void f.getBoundingClientRect(); f.dataset.mood = m;
   if (b) { b.className = 'rbub'; void b.offsetWidth; if (BUB[m]) { b.textContent = pick(BUB[m]); b.className = 'rbub show ' + m; } }
   $('fxBurst') && ($('fxBurst').className = m === 'happy' || m === 'win' ? 'fxb ' + m : 'fxb');
-  if (m !== 'normal') moodT = setTimeout(() => { f.dataset.mood = 'normal'; if (b) b.className = 'rbub'; if ($('fxBurst')) $('fxBurst').className = 'fxb'; }, m === 'win' ? 3200 : 2600);
+  if (m !== 'normal') moodT = setTimeout(() => { tete('normal'); f.dataset.mood = 'normal'; if (b) b.className = 'rbub'; if ($('fxBurst')) $('fxBurst').className = 'fxb'; }, m === 'win' ? 3200 : 2600);
 }
 
 /* ---------- carte ---------- */
@@ -2552,7 +2556,7 @@ function validate() {
   const nx = EX[EX.indexOf(ex) + 1];
   // Suite : la mission suivante si sa region est ouverte, sinon la premiere mission ouverte pas encore reussie
   const go = nx && unlocked(SKILLS.find(s => s.id === nx.s)) ? nx : EX.find(e => e.id !== ex.id && !S.done[e.id] && unlocked(SKILLS.find(s => s.id === e.s)));
-  fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${av('roux')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + etapesBtn(q) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
+  fb('ok', first ? pick(WIN) : 'Toujours réussie !', (r.extra ? '<div class="kbd">Accepté : tu as des colonnes en plus, celles demandées sont toutes là.</div>' : '') + (r.subset ? '<div class="kbd">Accepté : tu as choisi tes colonnes, et les bonnes lignes sont là.</div>' : '') + (first && SUCCES[ex.id] ? `<div class="rsay">${pic('img/roux/tete-joie.webp', '🦊', 'av')}<span><b>Kweri</b> « ${esc(SUCCES[ex.id])} »</span></div>` : '') + (first ? `<div><span class="xp">+${gain} XP</span><span class="loot">+${gl} 🌰</span></div><div class="kbd">${esc(parts.join(' · '))}</div>` : '') + capMsg + `<div class="tip"><b>Le conseil de Kweri :</b> ${esc(ex.n)}</div>` + proHtml(q, ex) + etapesBtn(q) + (r.plan ? `<details><summary>Plan d'exécution</summary><pre>${esc(r.plan)}</pre></details>` : '') + (go ? `<div class="row end"><button class="btn nxt" id="goNext">Mission suivante →</button></div>` : ''));
   renderCaps(); finRefresh(); save();
   $('fb').scrollIntoView({block: 'start', behavior: calme() ? 'auto' : 'smooth'}); // le message de reussite remonte en haut de l'ecran
   if ($('bEtapes')) $('bEtapes').onclick = () => etapes(q, ex);
@@ -2975,7 +2979,8 @@ function vueDraw() {
   try { localStorage.setItem('kweri-vue', JSON.stringify(VUE)); } catch (e) {}
 }
 $('bFocus').onclick = () => { VUE.focus = !VUE.focus; vueDraw(); };
-$('oCalme').onchange = () => { VUE.calme = $('oCalme').checked; vueDraw(); };
+$('oCalme').onchange = () => { VUE.calme = $('oCalme').checked; vueDraw(); tete('normal'); };
+tete('normal');
 // Ambiance : 12 petits elements, stylés par region dans le CSS (petales aux Champs, lucioles au Bois)
 $('amb').innerHTML = Array.from({length: 12}, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 17) % 80 + 8}%;--t:${14 + (i * 7) % 11}s;--d:-${(i * 5) % 17}s"></i>`).join('');
 vueDraw();
