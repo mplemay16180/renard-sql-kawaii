@@ -51,7 +51,7 @@ Chaque mission commence par une réplique du personnage qui la confie, liée à 
 
 ### La ponctuation (mode Réordonner)
 
-La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre piles sans fond : `,` `( )` `;` `↵`.
+La ponctuation n'est pas fournie avec les morceaux. Sous la requête, quatre piles sans fond : `,` `( )` `;` `↵`. Le balai 🧹, qui apparaît à côté dès qu'un signe est posé, efface toute la ponctuation d'un coup sans déplacer les morceaux.
 
 - On **glisse** un signe depuis sa pile jusqu'à sa place dans la requête, autant de fois qu'on veut.
 - Toucher une pile n'ajoute rien : la ponctuation se place seulement en la glissant. (Au clavier, Entrée sur une pile ajoute le signe à la fin.)
@@ -71,7 +71,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand une requêt
 - **✓ Valider la mission** : vérifie le résultat. En cas de réussite, le message explique la bonne pratique professionnelle cachée dans la solution, et le bouton doré **Mission suivante** mène à la suite.
 - **💡 L'ampoule** (sous la requête) : un indice, qui réduit les XP de la mission (moins avec du Flair). Si on vient de se tromper, elle commence par dire ce qui cloche dans le dernier essai.
 - **Voir la solution** : apparaît après 3 erreurs. Débloque la suite, mais sans XP et en remettant la série à zéro.
-- **🔍 Voir les étapes** (dans le message de réussite) : montre comment le moteur a exécuté la requête, voir plus bas.
+- **🔍 Comprendre la recette** (dans le message de réussite) : montre comment le moteur a exécuté la requête, voir plus bas.
 - **Cœurs ❤️** : Kweri en a 5. Chaque erreur (non pardonnée par le Courage) en coûte un. Il en regagne un à chaque réussite du premier coup, et tous quand un gardien est vaincu. À zéro, il est sonné : la prochaine mission réussie rapporte la moitié des XP, puis il repart avec 3 cœurs. La tarte au miel de la boutique (30 noix) en redonne 2.
 - **🔗 Partager** (en-tête) : copie l'adresse du jeu.
 - **💾 Sauvegarder** (en-tête) : enregistre la partie dans le dossier lié, voir « Ma progression ».
@@ -82,7 +82,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand une requêt
 
 La première erreur ne donne que le message du moteur : on cherche seul. À partir de la deuxième, le jeu compare la requête à la solution et nomme l'écart sur une ligne 🔎 : un morceau en trop, un morceau qui manque, ou des morceaux dans le mauvais ordre. Le morceau fautif s'allume en rouge. La même ligne apparaît dans l'ampoule et sous « Voir la solution ». En écriture libre, elle ne s'affiche que si la requête est à trois morceaux ou moins de la solution, puisqu'il existe plusieurs bonnes façons d'écrire.
 
-### Voir les étapes
+### Comprendre la recette
 
 Après une réussite, les requêtes sur une seule table peuvent être rejouées étape par étape, dans l'ordre où le moteur les exécute, ce qui n'est pas l'ordre où on les écrit :
 
