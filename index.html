@@ -490,7 +490,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 .ecode code{font:600 15px "JetBrains Mono",monospace;color:var(--pink2)}
 .etapes table{font-size:14px}.etapes tr.out td{opacity:.28}.etapes .off{opacity:.2;text-decoration:line-through}
 .etapes tr,.etapes td,.etapes th{transition:opacity .5s}
-.epqs{display:grid;gap:8px}
+.epqs{display:grid;gap:8px}.ordrel{font-size:17px;line-height:2}.ordrel code{background:var(--soft);border:1px solid var(--line2);border-radius:8px;padding:3px 8px;color:var(--pink)}
 .ejx{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.ejt{border:2px solid var(--line2);border-radius:14px;padding:8px 10px;display:grid;gap:6px;min-width:0}
 @media (max-width:700px){.ejx{grid-template-columns:1fr}}
 .etapes th.cle{color:var(--sun);text-decoration:underline}.etapes td.nul{color:var(--sun);font-style:italic}
@@ -617,6 +617,10 @@ ORDER BY c.date_commande DESC;</textarea></div>
    <h2>Bonnes pratiques d'analyste</h2>
    <p>Ta requête est acceptée dès que le résultat est juste. Quand Kweri repère une de ces habitudes à améliorer, il te glisse un « Truc de pro » à la réussite.</p>
    <div class="pros" id="pros"></div>
+   <h2>L'ordre logique d'une requête</h2>
+   <p>On écrit SELECT en premier, mais le moteur le lit presque en dernier :</p>
+   <p class="ordrel"><code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code></p>
+   <p>Un alias créé dans le SELECT n'existe donc pas encore dans WHERE, GROUP BY et HAVING. Il sert seulement dans le ORDER BY. WHERE filtre les lignes avant de regrouper, HAVING filtre les paquets après.</p>
    <h2>T-SQL dans ce jeu</h2>
    <p>Le jeu tourne dans ton navigateur avec SQLite. Kweri traduit au vol la syntaxe SQL Server la plus courante, pour que tu prennes les bons réflexes pour le travail.</p>
    <div class="scroll" style="max-height:none"><table class="cheat"><thead><tr><th>T-SQL</th><th>Dans le jeu</th><th>À savoir</th></tr></thead><tbody id="cheat"></tbody></table></div>
@@ -1286,6 +1290,57 @@ function proTips(userSql, solSql) {
   return keep.map(k => ({k, t: PRO[k][0], why: PRO[k][1], ex: PRO[k][2]})).concat(!u.semiEnd && !keep.includes('semi') ? [{k: 'semiMini'}] : []);
 }
 
+/* ---------- Regles de SQL Server que SQLite laisse passer (alias du SELECT dans WHERE / GROUP BY / HAVING, colonne hors GROUP BY et hors agregat).
+   Prudent : une seule instruction SELECT simple sur des tables du schema ; au moindre doute (CTE, sous-requete, fenetre, UNION, table temporaire), on laisse passer. ---------- */
+function strict(sql) {
+  let m = mask(sql).replace(/;\s*$/, '').trim();
+  if (!/^SELECT\b/i.test(m) || /;/.test(m) || /\b(UNION|EXCEPT|INTERSECT|OVER|INTO|WITH|DISTINCT)\b/i.test(m) || /\(\s*SELECT\b/i.test(m)) return null;
+  // decoupe au niveau 0 des parentheses
+  const pos = {}; let n = 0;
+  const re = /\(|\)|\b(SELECT|FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY)\b/gi; let x;
+  while ((x = re.exec(m))) { if (x[0] === '(') n++; else if (x[0] === ')') n--; else if (!n) { const k = x[1].toUpperCase().replace(/\s+/g, ' '); if (k in pos) return null; pos[k] = [x.index, x.index + x[0].length]; } }
+  if (n || !pos.FROM) return null;
+  const ordre = ['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY'].filter(k => pos[k]);
+  for (let i = 1; i < ordre.length; i++) if (pos[ordre[i]][0] < pos[ordre[i - 1]][0]) return null;
+  const part = k => { if (!pos[k]) return ''; const i = ordre.indexOf(k); return m.slice(pos[k][1], i + 1 < ordre.length ? pos[ordre[i + 1]][0] : m.length).trim(); };
+  const brut = k => { if (!pos[k]) return ''; const i = ordre.indexOf(k), d = sql.length - sql.replace(/^\s+/, '').length; return sql.slice(d + pos[k][1], d + (i + 1 < ordre.length ? pos[ordre[i + 1]][0] : m.length)).trim(); };
+  const couper = t => { const out = []; let d = 0, cur = ''; for (const c of t) { if (c === '(') d++; if (c === ')') d--; if (c === ',' && !d) { out.push(cur.trim()); cur = ''; } else cur += c; } if (cur.trim()) out.push(cur.trim()); return out; };
+  // tables du FROM : toutes doivent etre dans le schema
+  const tables = []; const rt = /(?:\bFROM|\bJOIN|,)\s+(?:dbo\.)?([#@]?[A-Za-z_]\w*)/gi; let t;
+  const from = part('FROM'); if (/\(/.test(from.replace(/\bON\b[\s\S]*?(?=\b(?:INNER|LEFT|RIGHT|FULL|CROSS|JOIN)\b|$)/gi, ''))) return null;
+  while ((t = rt.exec('FROM ' + from))) { const s = SCHEMA.find(z => z[0].toLowerCase() === t[1].toLowerCase()); if (!s) return null; tables.push(s); }
+  if (!tables.length) return null;
+  const colonnes = new Set(tables.flatMap(z => z[1].map(c => c[0].toLowerCase())));
+  let liste = part('SELECT').replace(/^TOP\s+\d+\s+/i, ''); const listeB = couper(brut('SELECT').replace(/^TOP\s+\d+\s+/i, ''));
+  const items = couper(liste).map((it, i) => { const a = /^([\s\S]+?)\s+AS\s+\[?([A-Za-z_À-ÿ]\w*)\]?$/i.exec(it), b = /^([\s\S]+?)\s+AS\s+/i.exec(listeB[i] || ''); return {expr: a ? a[1].trim() : it, alias: a ? a[2] : '', vrai: b ? b[1].trim() : (a ? a[1].trim() : it)}; });
+  const mot = (txt, w) => new RegExp('(^|[^\\w.@#])' + w + '(?![\\w.]|\\s*\\()', 'i').test(txt);
+  // 1 a 3 : alias du SELECT utilise avant que le SELECT soit calcule
+  for (const it of items) {
+    if (!it.alias || colonnes.has(it.alias.toLowerCase()) || it.expr.toLowerCase() === it.alias.toLowerCase()) continue;
+    for (const [k, nom, quoi] of [['WHERE', 'le WHERE', 'le calcul'], ['GROUP BY', 'le GROUP BY', 'le calcul'], ['HAVING', 'le HAVING', 'l\'agrégat']]) {
+      if (mot(part(k), it.alias)) return 'SQL Server refuserait cette requête : il lit ' + nom + ' avant le SELECT, donc l\'alias « ' + it.alias + ' » n\'existe pas encore à ce moment-là. Répète ' + quoi + ' à la place de l\'alias : ' + it.vrai + '. (Un alias du SELECT ne sert que dans le ORDER BY.)';
+    }
+  }
+  // 4 : colonne du SELECT ni dans le GROUP BY ni dans un agregat
+  const AGG = /\b(COUNT|SUM|AVG|MIN|MAX|STRING_AGG)\s*\(/i;
+  if (!pos['GROUP BY'] && !AGG.test(liste)) return null;
+  const sansAgg = e => { let out = '', i = 0; const r = /\b(COUNT|SUM|AVG|MIN|MAX|STRING_AGG)\s*\(/gi; let a; while ((a = r.exec(e))) { if (a.index < i) continue; out += e.slice(i, a.index) + ' 0 '; let d = 1, j = a.index + a[0].length; while (j < e.length && d) { if (e[j] === '(') d++; if (e[j] === ')') d--; j++; } i = j; r.lastIndex = j; } return out + e.slice(i); };
+  const norm = e => e.toLowerCase().replace(/\s+/g, '');
+  const gb = couper(part('GROUP BY')), gbN = gb.map(norm).filter(Boolean);
+  const gbCols = new Set(gb.map(g => /^(?:[A-Za-z_]\w*\.)?([A-Za-z_]\w*)$/.exec(g)).filter(Boolean).map(g => g[1].toLowerCase()));
+  for (const it of items) {
+    if (/\*/.test(it.expr) && !/\(/.test(it.expr)) continue; // SELECT * avec agregat : on laisse le moteur juger
+    let e = norm(sansAgg(it.expr));
+    if (gbN.includes(e)) continue;
+    for (const g of gbN.slice().sort((a, b) => b.length - a.length)) if (g.length > 3 || /\W/.test(g)) e = e.split(g).join(' 0 ');
+    const rc = /(?:[a-z_]\w*\.)?([a-z_]\w*)(?![\w.]|\()/g; let c;
+    while ((c = rc.exec(e))) {
+      const av = e[c.index - 1]; if (av && /[\w.@#']/.test(av)) continue;
+      if (colonnes.has(c[1]) && !gbCols.has(c[1])) return 'SQL Server refuserait cette requête : la colonne « ' + c[1] + ' » est dans le SELECT, mais elle n\'est ni dans le GROUP BY ni dans un agrégat. ' + (pos['GROUP BY'] ? 'Ajoute-la au GROUP BY' : 'Ajoute un GROUP BY ' + c[1]) + ', ou place-la dans un agrégat comme MIN ou MAX. Ici, le moteur afficherait une valeur prise au hasard dans le paquet, sans avertir.';
+    }
+  }
+  return null;
+}
 // Chaque base sql.js garde de la memoire tant qu'on ne la ferme pas : on ferme tout a la fin de la validation.
 function check(mk0, ex, userSql) {
   const ouvertes = [];
@@ -1300,6 +1355,7 @@ function check0(mk, ex, userSql) {
   if (ex.setup) runAll(u, ex.setup);
   let run;
   try { run = runAll(u, userSql); } catch (e) { return {ok: false, err: true, msg: friendly(e.message)}; }
+  const st = strict(userSql); if (st) return {ok: false, strict: true, msg: st, run};
   let got = run.res;
   const s = makeDB(mk); if (ex.setup) runAll(s, ex.setup);
   let exp = runAll(s, ex.sol).res;
@@ -1335,7 +1391,7 @@ function friendly(m) {
   for (const [re, to] of r) if (re.test(m)) { t = m.replace(re, to); break; }
   return t === m ? 'Erreur : ' + m : t + ' (' + m + ')';
 }
-return {sqlTokens, joinToks, puzzle, tiles, seedSQL, SCHEMA, SKILLS, EX, translate, makeDB, runAll, check, friendly, mask, FUNCS, proTips, proFlags, PRO};
+return {sqlTokens, joinToks, puzzle, tiles, seedSQL, SCHEMA, SKILLS, EX, translate, makeDB, runAll, check, strict, friendly, mask, FUNCS, proTips, proFlags, PRO};
 })();
 </script><script>
 {
@@ -2823,6 +2879,8 @@ function validate() {
   const ex = curEx, q = getQuery(); if (q === null) return;
   const r = CORE.check(mk, ex, q);
   if (r.run) { table(r.run.res, 'res'); $('res').insertAdjacentHTML('beforeend', trNote(r.run.tr)); if (r.run.res) foldQ(true); } else $('res').innerHTML = '';
+  // regle de SQL Server que SQLite laisse passer : refus explique, sans coeur perdu ni erreur comptee (difference de moteur, son choix)
+  if (r.strict) { fb('info', 'SQL Server dirait non', esc(r.msg) + '<div class="tip">Pas de cœur perdu : c\'est une différence entre le moteur du jeu et SQL Server. L\'ordre logique est dans le Grimoire.</div>'); mood('hint'); return; }
   const boss = isBoss(ex), R = REG[ex.s];
   if (!r.ok) {
     let saved = '';
@@ -3372,6 +3430,7 @@ function sRun() {
   const q = $('sed').value;
   try {
     const r = CORE.runAll(sdb, q);
+    const st = CORE.strict(q); if (st) { $('sres').innerHTML = ''; fb('info', 'SQL Server dirait non', esc(st), 'sfb'); return; }
     clearFb('sfb');
     let extra = r.res ? '' : r.nonSelect + ' instruction(s) exécutée(s)';
     table(r.res, 'sres', extra);
@@ -3408,6 +3467,8 @@ const CH = [
   ['BEGIN TRAN / COMMIT / ROLLBACK', 'e', 'Traduits. TRY…CATCH n\'est pas disponible.'],
   ['CREATE [NON]CLUSTERED INDEX … INCLUDE (…)', 'e', 'Devient un index ordinaire, INCLUDE est ignoré. Le plan d\'exécution est au format SQLite.'],
   ['#table temporaire, INT IDENTITY(1,1)', 'e', '#t devient tmp_t, IDENTITY devient INTEGER PRIMARY KEY.'],
+  ['Alias du SELECT dans WHERE, GROUP BY ou HAVING', 'x', 'SQLite l\'accepte, SQL Server non : le SELECT est lu après. Kweri refuse comme SQL Server, sans cœur perdu. Répète le calcul, ou passe par une CTE.'],
+  ['Colonne du SELECT absente du GROUP BY et hors agrégat', 'x', 'SQLite affiche une valeur au hasard sans avertir, SQL Server refuse (erreur 8120). Kweri refuse aussi dans les requêtes simples.'],
   ['AVG sur une colonne INT', 'x', 'SQL Server tronque le résultat (AVG d\'entiers = entier), SQLite garde les décimales. Au travail : AVG(col * 1.0).'],
   ['CAST(x AS DATE), CONVERT(type, x, style), FORMAT()', 'x', 'CAST en date garde le texte tel quel. CONVERT et FORMAT ne sont pas émulés : utilise CAST.'],
   ['GROUP BY ROLLUP / CUBE / GROUPING SETS, PIVOT', 'x', 'Non disponibles ici. La piste Rapports d\'analyse t\'apprend l\'équivalent avec CASE et les fenêtres.'],
@@ -3636,10 +3697,14 @@ $('svSave').onclick = () => {
   const b = bs.find(x => /Réactiver|Reprendre|Sauvegarder maintenant/.test(x.textContent));
   save();
   if (b) { sauveAttente = true; b.click(); saveFerme(); return; }
-  const a = document.createElement('a'), jour = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: 'kweri', date: jour, donnees: {[KEY]: JSON.stringify(S)}}, null, 2)], {type: 'application/json'}));
-  a.download = 'kweri-partie-' + jour + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  saveFerme(); toast('Partie sauvegardée', 'Fichier ' + a.download + ' dans tes téléchargements.', '💾');
+  const jour = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), nom = 'kweri-partie-' + jour + '.json';
+  const blob = new Blob([JSON.stringify({app: 'kweri', date: jour, donnees: {[KEY]: JSON.stringify(S)}}, null, 2)], {type: 'application/json'});
+  const telecharger = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Partie sauvegardée', 'Fichier ' + nom + ' dans les téléchargements de CET appareil.', '💾'); };
+  saveFerme();
+  // Au cell : feuille de partage (Drive, courriel…) pour que le fichier sorte du telephone ; sinon telechargement
+  let fichier = null; try { fichier = new File([blob], nom, {type: 'application/json'}); } catch (e) {}
+  if (fichier && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({files: [fichier]})) navigator.share({files: [fichier], title: 'Partie de Kweri'}).then(() => toast('Partie envoyée', 'Ouvre ce fichier sur l\'autre appareil avec 💾 puis « Charger une partie ».', '💾'), e => { if (!e || e.name !== 'AbortError') telecharger(); });
+  else telecharger();
 };
 // Charger : lit un fichier de sauvegarde (celui du dossier, un export, ou un code RENARDK1 colle dans un fichier texte), dit toujours ce qui se passe
 function lirePartie(txt) {

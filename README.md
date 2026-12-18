@@ -82,6 +82,10 @@ La zone de la requête est au-dessus du tableau de résultats. Quand une requêt
 
 La première erreur ne donne que le message du moteur : on cherche seul. À partir de la deuxième, le jeu compare la requête à la solution et nomme l'écart sur une ligne 🔎 : un morceau en trop, un morceau qui manque, ou des morceaux dans le mauvais ordre. Le morceau fautif s'allume en rouge. La même ligne apparaît dans l'ampoule et sous « Voir la solution ». En écriture libre, elle ne s'affiche que si la requête est à trois morceaux ou moins de la solution, puisqu'il existe plusieurs bonnes façons d'écrire.
 
+### Comme SQL Server, pas comme SQLite
+
+Le jeu roule sur SQLite, plus permissif que SQL Server. Kweri refuse donc, comme le ferait SQL Server, quatre écritures que SQLite laisse passer : un alias du SELECT utilisé dans WHERE, dans GROUP BY ou dans HAVING, et une colonne du SELECT qui n'est ni dans le GROUP BY ni dans un agrégat. Le message explique la règle et montre la correction. Ce refus ne coûte pas de cœur. Dans le doute (CTE, sous-requête, fenêtrage), la requête passe. L'ordre logique (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) est dans le Grimoire.
+
 ### Comprendre la recette
 
 Après une réussite, les requêtes sur une seule table peuvent être rejouées étape par étape, dans l'ordre où le moteur les exécute, ce qui n'est pas l'ordre où on les écrit :
@@ -251,7 +255,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
   - **Au cell** : **Sauvegarder vers…** ouvre le partage (Drive, Fichiers).
   - **Exporter mes données** / **Importer** : un fichier JSON, pour changer d'appareil.
   - Un rappel apparaît après 7 jours sans sauvegarde.
-  - Le bouton **💾** de l'en-tête offre deux choix. **Sauvegarder** copie la partie dans le dossier lié, ou télécharge un fichier `kweri-partie-AAAA-MM-JJ.json` s'il n'y a pas de dossier. **Charger une partie** lit un fichier de sauvegarde, montre ce qu'il contient et demande de confirmer avant de remplacer la partie. Une pastille orange signale que la copie dans le dossier est en pause : **Réactiver la copie** la relance.
+  - Le bouton **💾** de l'en-tête offre deux choix. **Sauvegarder** copie la partie dans le dossier lié. Sans dossier, il produit un fichier `kweri-partie-AAAA-MM-JJ.json` : téléchargé à l'ordinateur, proposé par la feuille de partage au téléphone (Drive, courriel) pour l'envoyer vers un autre appareil. **Charger une partie** lit un fichier de sauvegarde, montre ce qu'il contient et demande de confirmer avant de remplacer la partie. Une pastille orange signale que la copie dans le dossier est en pause : **Réactiver la copie** la relance.
 - Le code de progression (même menu, un code qui commence par `RENARDK1:`) reste disponible en dépannage. C'est aussi le seul moyen de passer de la version Claude du jeu à l'application.
 - Si le dépôt quotidien change de nom ou d'adresse, les boutons de fichier disparaissent du menu, mais le jeu continue de fonctionner.
 - Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en noix.
