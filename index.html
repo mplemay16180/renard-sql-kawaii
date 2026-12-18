@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .xptxt{font-size:13px;color:var(--mute);font-weight:700}
 .stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 
-.top{position:relative;z-index:16}.son{position:relative;margin-left:6px}.sonb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);background:var(--panel);font-size:20px;padding:0;cursor:pointer;box-shadow:0 3px 0 var(--line2)}.sonp{position:absolute;z-index:15;top:52px;left:0;width:230px;display:grid;gap:10px;padding:14px;background:var(--panel);border:2px solid var(--line2);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.4);font-weight:700;font-size:14px}.sonp[hidden]{display:none}@media(max-width:860px){.son{margin-left:auto}.sonp{left:auto;right:0}}.sonp label{display:grid;gap:4px}.sonp .sonl{display:flex;gap:8px;align-items:center}.sonp input[type=range]{width:100%;accent-color:var(--pink)}.sonp input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink)}
+.top{position:relative;z-index:16}.son{position:relative;margin-left:6px}.sonb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);background:var(--panel);font-size:20px;padding:0;cursor:pointer;box-shadow:0 3px 0 var(--line2)}.sonp{position:absolute;z-index:15;top:52px;left:0;width:230px;display:grid;gap:10px;padding:14px;background:var(--panel);border:2px solid var(--line2);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.4);font-weight:700;font-size:14px}.sonp[hidden]{display:none}.savep .btn{width:100%;justify-content:center}.savep .kbd:empty{display:none}.savep .row{display:flex;gap:8px}@media(max-width:860px){.son{margin-left:auto}.sonp{left:auto;right:0}}.sonp label{display:grid;gap:4px}.sonp .sonl{display:flex;gap:8px;align-items:center}.sonp input[type=range]{width:100%;accent-color:var(--pink)}.sonp input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink)}
 .stat{background:var(--panel);border-radius:18px;padding:6px 12px;text-align:center;min-width:78px;box-shadow:0 3px 0 var(--line2)}
 .stat b{display:block;font:700 20px/1.1 Fredoka,sans-serif;white-space:nowrap}
 .stat small{font-size:12px;color:var(--mute);font-weight:700}
@@ -503,7 +503,7 @@ details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 <body>
 <div id="amb" aria-hidden="true"></div>
 <header class="top">
- <div class="brand"><img class="rhead" id="rTete" src="img/roux/tete-ouvert.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><button type="button" class="sonb saveb" id="bSave" hidden aria-label="Sauvegarder la partie" title="Sauvegarder maintenant">💾</button><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP" aria-label="Activer le son" title="Son">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
+ <div class="brand"><img class="rhead" id="rTete" src="img/roux/tete-ouvert.webp" alt="" data-fb="🦊"><h1>Kweri <small>Les aventures SQL d'un petit renard à Datalune</small></h1><button type="button" class="sonb saveb" id="bShare" hidden aria-label="Partager : copier le lien du jeu" title="Copier le lien du jeu">🔗</button><div class="son"><button type="button" class="sonb saveb" id="bSave" hidden aria-expanded="false" aria-controls="saveP" aria-label="Sauvegarder ou charger une partie" title="Sauvegarder ou charger une partie">💾</button><div class="sonp savep" id="saveP" hidden><button type="button" class="btn val" id="svSave">💾 Sauvegarder</button><button type="button" class="btn ghost" id="svLoad">📂 Charger une partie</button><input type="file" id="svFile" accept="application/json,.json,.txt" hidden><div id="svMsg" class="kbd" role="status"></div></div></div><div class="son"><button type="button" class="sonb" id="bSon" aria-expanded="false" aria-controls="sonP" aria-label="Activer le son" title="Son">🔇</button><div class="sonp" id="sonP" hidden><label class="sonl"><input type="checkbox" id="sonOn"> Son activé</label><label>🎵 Musique<input type="range" id="sonMus" min="0" max="100" step="5"></label><label>✨ Effets<input type="range" id="sonFx" min="0" max="100" step="5"></label></div></div></div>
  <div class="lvl">
   <div class="rank" id="rank">Niveau 1 · Renardeau en herbe</div>
   <div class="xpbar" role="progressbar" aria-label="Progression vers le prochain niveau" id="xpbar"><i id="xpfill"></i></div>
@@ -3613,7 +3613,7 @@ function sauveEtat() {
   f.querySelectorAll('button').forEach(b => { if (b.textContent === 'Reprendre la sauvegarde') b.textContent = 'Réactiver la copie'; });
   const pause = [...f.querySelectorAll('button')].some(b => /Réactiver/.test(b.textContent));
   $('bSave').hidden = false; $('bSave').classList.toggle('warn', pause);
-  $('bSave').title = pause ? 'Copie en pause : clique pour la réactiver' : 'Sauvegarder maintenant';
+  $('bSave').title = pause ? 'Sauvegarder ou charger une partie (copie en pause)' : 'Sauvegarder ou charger une partie';
   $('bSave').setAttribute('aria-label', $('bSave').title);
   if (sauveAttente && !pause && /copie automatique/.test(f.textContent)) { sauveAttente = false; toast('Partie sauvegardée', 'La copie dans ton dossier est à jour.', '💾'); }
 }
@@ -3626,11 +3626,42 @@ $('bShare').onclick = async () => {
   catch (e) { try { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e2) {} }
   toast(ok ? 'Lien copié !' : 'Voici le lien du jeu', ok ? 'Colle-le où tu veux pour partager Kweri.' : url, '🔗');
 };
-$('bSave').onclick = () => {
-  const f = document.querySelector('.q-sauvegarde');
-  const b = f && [...f.querySelectorAll('button')].find(x => /Réactiver|Reprendre|Sauvegarder/.test(x.textContent));
-  if (!b) { tab('p-partie'); return; } // aucun dossier lie : on ouvre la page des options
-  sauveAttente = true; b.click();
+// 💾 ouvre un petit menu a deux choix (sa demande) : Sauvegarder, ou Charger une partie
+const saveFerme = () => { $('saveP').hidden = true; $('bSave').setAttribute('aria-expanded', 'false'); };
+$('bSave').onclick = e => { e.stopPropagation(); $('saveP').hidden = !$('saveP').hidden; $('bSave').setAttribute('aria-expanded', !$('saveP').hidden); $('svMsg').textContent = ''; };
+document.addEventListener('click', e => { if (!$('saveP').hidden && !e.target.closest('#saveP')) saveFerme(); });
+// Sauvegarder : copie dans le dossier lie s'il y en a un, sinon telechargement d'un fichier
+$('svSave').onclick = () => {
+  const f = document.querySelector('.q-sauvegarde'), bs = f ? [...f.querySelectorAll('button')] : [];
+  const b = bs.find(x => /Réactiver|Reprendre|Sauvegarder maintenant/.test(x.textContent));
+  save();
+  if (b) { sauveAttente = true; b.click(); saveFerme(); return; }
+  const a = document.createElement('a'), jour = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: 'kweri', date: jour, donnees: {[KEY]: JSON.stringify(S)}}, null, 2)], {type: 'application/json'}));
+  a.download = 'kweri-partie-' + jour + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  saveFerme(); toast('Partie sauvegardée', 'Fichier ' + a.download + ' dans tes téléchargements.', '💾');
+};
+// Charger : lit un fichier de sauvegarde (celui du dossier, un export, ou un code RENARDK1 colle dans un fichier texte), dit toujours ce qui se passe
+function lirePartie(txt) {
+  let o = null; try { o = JSON.parse(txt); } catch (e) {}
+  if (o && o.donnees && typeof o.donnees === 'object') { const brut = o.donnees[KEY]; if (typeof brut !== 'string') throw new Error('Ce fichier ne contient pas de partie de Kweri.'); o = JSON.parse(brut); }
+  if (o && typeof o.xp === 'number' && o.done && typeof o.done === 'object') return o;
+  if (/RENARDK?1:/.test(txt)) return importCode(txt);
+  throw new Error('Ce fichier n\'est pas une sauvegarde de Kweri.');
+}
+$('svLoad').onclick = () => { $('svMsg').textContent = ''; $('svFile').click(); };
+$('svFile').onchange = () => {
+  const f = $('svFile').files[0]; $('svFile').value = ''; if (!f) return;
+  const r = new FileReader();
+  r.onerror = () => { $('svMsg').textContent = 'Impossible de lire ce fichier.'; };
+  r.onload = () => {
+    let n; try { n = lirePartie(String(r.result)); } catch (e) { $('svMsg').textContent = /Kweri/.test(e.message) ? e.message : 'Ce fichier n\'est pas une sauvegarde de Kweri.'; return; }
+    const nb = o => Object.keys(o.done || {}).length;
+    $('svMsg').innerHTML = `Remplacer ta partie (${nb(S)} mission${nb(S) > 1 ? 's' : ''}) par celle du fichier (${nb(n)} mission${nb(n) > 1 ? 's' : ''}, ${n.xp} XP) ?<div class="row" style="margin-top:8px"><button type="button" class="btn val" id="svOui">Charger</button><button type="button" class="btn ghost" id="svNon">Annuler</button></div>`;
+    $('svNon').onclick = () => { $('svMsg').textContent = ''; };
+    $('svOui').onclick = () => { S = Object.assign(fresh(), n); save(); saveFerme(); renderAll(); openEx(EX.some(e => e.id === S.cur) ? S.cur : EX[0].id); tab('p-mission'); toast('Partie chargée', nb(S) + ' mission' + (nb(S) > 1 ? 's' : '') + ', ' + S.xp + ' XP.', '📂'); };
+  };
+  r.readAsText(f);
 };
 addEventListener('load', () => { const f = document.querySelector('.q-sauvegarde'); if (!f) return; new MutationObserver(sauveEtat).observe(f, {childList: true, subtree: true}); sauveEtat(); });
 

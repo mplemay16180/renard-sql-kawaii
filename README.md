@@ -74,7 +74,7 @@ La zone de la requête est au-dessus du tableau de résultats. Quand une requêt
 - **🔍 Comprendre la recette** (dans le message de réussite) : montre comment le moteur a exécuté la requête, voir plus bas.
 - **Cœurs ❤️** : Kweri en a 5. Chaque erreur (non pardonnée par le Courage) en coûte un. Il en regagne un à chaque réussite du premier coup, et tous quand un gardien est vaincu. À zéro, il est sonné : la prochaine mission réussie rapporte la moitié des XP, puis il repart avec 3 cœurs. La tarte au miel de la boutique (30 noix) en redonne 2.
 - **🔗 Partager** (en-tête) : copie l'adresse du jeu.
-- **💾 Sauvegarder** (en-tête) : enregistre la partie dans le dossier lié, voir « Ma progression ».
+- **💾** (en-tête) : ouvre deux choix, **Sauvegarder** et **Charger une partie**, voir « Ma progression ».
 - **🔊 Son** (en-tête, fermé au départ) : une musique par région, celle des gardiens pendant les défis, et des effets sonores. Deux réglages séparés, musique et effets. La musique d'une région se télécharge à la première visite, puis reste disponible hors ligne.
 - **La flèche à côté de Kweri** : replie son panneau pour gagner de la largeur.
 
@@ -251,7 +251,7 @@ Ce qui n'existe pas ici : `GROUP BY ROLLUP`/`CUBE`, `PIVOT`, `PERCENTILE_CONT`, 
   - **Au cell** : **Sauvegarder vers…** ouvre le partage (Drive, Fichiers).
   - **Exporter mes données** / **Importer** : un fichier JSON, pour changer d'appareil.
   - Un rappel apparaît après 7 jours sans sauvegarde.
-  - Le bouton **💾** de l'en-tête sauvegarde tout de suite et confirme par un message. Une pastille orange signale que la copie dans le dossier est en pause : **Réactiver la copie** la relance.
+  - Le bouton **💾** de l'en-tête offre deux choix. **Sauvegarder** copie la partie dans le dossier lié, ou télécharge un fichier `kweri-partie-AAAA-MM-JJ.json` s'il n'y a pas de dossier. **Charger une partie** lit un fichier de sauvegarde, montre ce qu'il contient et demande de confirmer avant de remplacer la partie. Une pastille orange signale que la copie dans le dossier est en pause : **Réactiver la copie** la relance.
 - Le code de progression (même menu, un code qui commence par `RENARDK1:`) reste disponible en dépannage. C'est aussi le seul moyen de passer de la version Claude du jeu à l'application.
 - Si le dépôt quotidien change de nom ou d'adresse, les boutons de fichier disparaissent du menu, mais le jeu continue de fonctionner.
 - Le code de l'ancien Renard SQL (`RENARD1:`) s'importe aussi : les missions réussies sont reprises et converties en noix.
